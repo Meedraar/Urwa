@@ -514,56 +514,197 @@ async function initAdmin(user) {
 }
 
 async function studentLoad(user) {
-  const [enrollmentQ, programmeQ, attendanceQ, assignmentQ, hifdhQ, murajaahQ] = await Promise.all([
+  // Confirm the signed-in account is an approved student before showing portal data.
+  const profileQ = await supabase.from('profiles')
+    .select('id,full_name,email,role,status')
+    .eq('id', user.id).maybeSingle();
+  if (profileQ.error) fail(profileQ.error);
+  const profile = profileQ.data;
+  if (!profile || profile.role !== 'student' || profile.status !== 'approved') {
+    await supabase.auth.signOut();
+    window.location.replace('/portal/student/student-login.html');
+    return;
+  }
+
+  const [enrollmentQ, programmeQ, attendanceQ, hifdhQ, murajaahQ, announcementsQ] = await Promise.all([
     supabase.from('student_enrollments').select('*').eq('student_id', user.id).maybeSingle(),
-    supabase.from('student_programme_enrollments').select('id,programme,halaqa_id,teacher_id,schedule,status').eq('student_id', user.id).eq('status', 'approved'),
-    supabase.from('attendance').select('status').eq('student_id', user.id),
-    supabase.from('assignments').select('*').order('created_at', { ascending: false }),
-    supabase.from('hifdh_records').select('id').eq('student_id', user.id),
-    supabase.from('murajaah_records').select('id').eq('student_id', user.id)
+    supabase.from('student_programme_enrollments')
+      .select('id,programme,halaqa_id,teacher_id,schedule,status')
+      .eq('student_id', user.id).eq('status', 'approved'),
+    supabase.from('attendance').select('status,class_date').eq('student_id', user.id),
+    supabase.from('hifdh_records').select('id,surah,juz,recorded_on').eq('student_id', user.id),
+    supabase.from('murajaah_records').select('id,surah,juz,completed_on').eq('student_id', user.id),
+    supabase.from('announcements')
+      .select('id,title,message,audience,halaqa_id,published_at')
+      .or('audience.eq.all,audience.eq.students')
+      .order('published_at', { ascending: false }).limit(12)
   ]);
-  [enrollmentQ, programmeQ, attendanceQ, assignmentQ, hifdhQ, murajaahQ].forEach(q => { if (q.error) fail(q.error); });
+  [enrollmentQ, programmeQ, attendanceQ, hifdhQ, murajaahQ, announcementsQ]
+    .forEach(q => { if (q.error) fail(q.error); });
+
   const enrollment = enrollmentQ.data || {};
   const programmeEnrollments = programmeQ.data || [];
-  const halaqaIds = programmeEnrollments.map(e => e.halaqa_id).filter(Boolean);
-  const assignments = (assignmentQ.data || []).filter(a => halaqaIds.includes(a.halaqa_id));
-  const { data: studentHalaqas, error: studentHalaqaError } = halaqaIds.length
-    ? await supabase.from('halaqas').select('id,name').in('id', halaqaIds)
-    : { data: [], error: null };
-  if (studentHalaqaError) fail(studentHalaqaError);
-  const programmeSummary = programmeEnrollments.map(e => {
-    const h = (studentHalaqas || []).find(x => x.id === e.halaqa_id);
-    return e.programme + ' · ' + (h?.name || 'Halaqa not assigned') + ' · ' + e.schedule;
-  });
-  const halaqaName = programmeSummary.join(' | ') || 'Not assigned';
-  const timetableQ = halaqaIds.length
-    ? await supabase.from('halaqa_timetable').select('id,halaqa_id,title,day_of_week,start_time,end_time,location,meeting_link,notes').in('halaqa_id', halaqaIds).eq('is_active', true).order('day_of_week').order('start_time')
-    : { data: [], error: null };
-  if (timetableQ.error) fail(timetableQ.error);
-  const timetablePanel = $('#student-timetable-list');
-  if (timetablePanel) timetablePanel.innerHTML = (timetableQ.data || []).length
-    ? '<div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Halaqa</th><th>Details</th></tr></thead><tbody>' +
-      timetableQ.data.map(x => '<tr><td>' + esc(x.day_of_week) + '</td><td>' + esc(String(x.start_time).slice(0,5)) + '–' + esc(String(x.end_time).slice(0,5)) + '</td><td>' + esc(x.title) + '</td><td>' + esc((studentHalaqas || []).find(h => h.id === x.halaqa_id)?.name || '') + '</td><td>' + esc(x.location || '') + (x.meeting_link ? ' · <a href="' + esc(x.meeting_link) + '" target="_blank" rel="noopener">Join class</a>' : '') + (x.notes ? '<small>' + esc(x.notes) + '</small>' : '') + '</td></tr>').join('') +
-      '</tbody></table></div>'
-    : '<p>Your Abla has not published a timetable yet.</p>';
-  const announcementsQ = await supabase.from('announcements').select('id,title,message,audience,halaqa_id,published_at').or('audience.eq.all,audience.eq.students').order('published_at', { ascending: false });
-  if (announcementsQ.error) fail(announcementsQ.error);
-  const visibleAnnouncements = (announcementsQ.data || []).filter(x => !x.halaqa_id || halaqaIds.includes(x.halaqa_id));
-  const renderFeed = items => items.length ? items.map(x => '<article class="urwa-announcement-item"><div class="urwa-announcement-meta">' + date(x.published_at) + (x.halaqa_id ? ' · Your level' : ' · URWA') + '</div><h4>' + esc(x.title) + '</h4><p>' + esc(x.message) + '</p></article>').join('') : '<div class="urwa-empty"><strong>No updates yet</strong>New messages from URWA will appear here.</div>';
-  const communityFeed = $('#student-community-feed'); if (communityFeed) communityFeed.innerHTML = renderFeed(visibleAnnouncements.filter(x => x.halaqa_id));
-  const announcementFeed = $('#student-announcements-feed'); if (announcementFeed) announcementFeed.innerHTML = renderFeed(visibleAnnouncements);
-  const panel = $('#student-assignments-list');
-  if (panel) panel.innerHTML = assignments.length ? assignments.map(a =>
-    '<article><b>' + esc(a.title) + '</b><p>' + esc(a.assignment_type || 'Learning task') +
-    ' · Due ' + date(a.due_date) + '</p><p>' + esc(a.instructions || 'Follow your educator’s instructions.') +
-    '</p></article>').join('') : '<b>No assignments yet</b><p>Your educator’s assignments will appear here.</p>';
+  const legacyApproved = enrollment.status === 'approved' && enrollment.halaqa_id
+    ? [enrollment.halaqa_id] : [];
+  const halaqaIds = [...new Set([
+    ...programmeEnrollments.map(e => e.halaqa_id).filter(Boolean),
+    ...legacyApproved
+  ])];
+
+  const [halaqaQ, timetableQ, assignmentQ] = await Promise.all([
+    halaqaIds.length
+      ? supabase.from('halaqas').select('id,name').in('id', halaqaIds)
+      : Promise.resolve({ data: [], error: null }),
+    halaqaIds.length
+      ? supabase.from('halaqa_timetable')
+          .select('id,halaqa_id,title,day_of_week,start_time,end_time,location,meeting_link,notes')
+          .in('halaqa_id', halaqaIds).eq('is_active', true)
+          .order('day_of_week').order('start_time')
+      : Promise.resolve({ data: [], error: null }),
+    halaqaIds.length
+      ? supabase.from('assignments').select('id,halaqa_id,title,assignment_type,instructions,due_date,created_at')
+          .in('halaqa_id', halaqaIds).order('created_at', { ascending: false })
+      : Promise.resolve({ data: [], error: null })
+  ]);
+  [halaqaQ, timetableQ, assignmentQ].forEach(q => { if (q.error) fail(q.error); });
+
+  const halaqas = halaqaQ.data || [];
+  const timetable = timetableQ.data || [];
+  const assignments = assignmentQ.data || [];
   const attendance = attendanceQ.data || [];
-  const rate = attendance.length ? Math.round(attendance.filter(a => ['present', 'late'].includes(a.status)).length / attendance.length * 100) + '%' : 'No records';
-  status('student-live-overview', 'Your live learning overview',
-    (programmeSummary.join(' | ') || enrollment.programme || 'Programme awaiting confirmation') + ' · ' + halaqaName +
-    ' · Admission: ' + (enrollment.status || 'not submitted') + ' · Attendance: ' + rate +
-    ' · Assignments: ' + assignments.length + ' · Hifdh entries: ' + hifdhQ.data.length +
-    ' · Muraja’ah entries: ' + murajaahQ.data.length);
+  const hifdh = hifdhQ.data || [];
+  const murajaah = murajaahQ.data || [];
+  const announcements = (announcementsQ.data || []).filter(a =>
+    !a.halaqa_id || halaqaIds.includes(a.halaqa_id)
+  );
+
+  const halaqaName = id => halaqas.find(h => h.id === id)?.name || 'Halaqa';
+  const programmes = programmeEnrollments.map(e => ({
+    name: e.programme, halaqa: halaqaName(e.halaqa_id), schedule: e.schedule
+  }));
+  if (!programmes.length && enrollment.programme && enrollment.status === 'approved') {
+    programmes.push({
+      name: enrollment.programme,
+      halaqa: enrollment.halaqa_id ? halaqaName(enrollment.halaqa_id) : 'Halaqa not assigned',
+      schedule: enrollment.preferred_session || 'Schedule to be confirmed'
+    });
+  }
+
+  const setText = (id, value) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = String(value);
+  };
+  const setHTML = (id, value) => {
+    const node = document.getElementById(id);
+    if (node) node.innerHTML = value;
+  };
+
+  const fullName = profile.full_name || user.email?.split('@')[0] || 'Student';
+  const firstName = fullName.trim().split(/\\s+/)[0];
+  setText('student-name', firstName);
+  setText('topbar-student-name', fullName);
+  setText('student-avatar', firstName.charAt(0).toUpperCase() || 'S');
+
+  // Programme cards are based only on approved enrolments for this student.
+  setText('stat-classes', programmes.length);
+  setText('stat-assignments', assignments.length);
+  const attendanceRate = attendance.length
+    ? Math.round(attendance.filter(a => ['present', 'late'].includes(a.status)).length / attendance.length * 100)
+    : null;
+  setText('stat-progress', attendanceRate === null ? '—' : attendanceRate + '%');
+  const progressLabel = document.querySelector('#stat-progress')?.parentElement?.querySelector('span');
+  if (progressLabel) progressLabel.textContent = 'Attendance Rate';
+  setText('stat-certificates', '—');
+
+  const courseHTML = programmes.length ? programmes.map(p =>
+    '<article class="course-row"><div class="course-thumb">📖</div><div>' +
+    '<div class="course-name">' + esc(p.name) + '</div>' +
+    '<div class="course-meta"><span>' + esc(p.halaqa) + '</span><span class="status-pill">' + esc(p.schedule) + '</span></div>' +
+    '</div></article>'
+  ).join('') : '<div class="empty-state"><strong>No approved classes yet.</strong>Your approved URWA programmes will appear here.</div>';
+  setHTML('student-course-list', courseHTML);
+
+  // Attendance is a real recorded metric; do not fabricate a course-completion percentage.
+  const donut = document.getElementById('progress-donut');
+  if (donut) donut.style.background = 'conic-gradient(#0d684e 0 ' +
+    (attendanceRate ?? 0) + '%,#e8e1d4 ' + (attendanceRate ?? 0) + '% 100%)';
+  setText('progress-number', attendanceRate === null ? '—' : attendanceRate + '%');
+  setText('progress-completed', hifdh.length + ' Hifdh records');
+  setText('progress-current', murajaah.length + ' Muraja’ah records');
+  setText('progress-not-started', attendance.length + ' attendance records');
+
+  const renderAnnouncements = announcements.length ? announcements.slice(0, 5).map(a =>
+    '<article class="announcement"><div class="announcement-icon">⚑</div><div><strong>' +
+    esc(a.title) + '</strong><small>' + esc(a.message) + '</small></div><time>' +
+    date(a.published_at) + '</time></article>'
+  ).join('') : '<div class="empty-state"><strong>No announcements yet.</strong>Updates from URWA will appear here.</div>';
+  setHTML('student-announcements', renderAnnouncements);
+
+  // Submission state is scoped to the signed-in student.
+  const submissionsQ = assignments.length
+    ? await supabase.from('submissions').select('assignment_id,submitted_at').eq('student_id', user.id)
+    : { data: [], error: null };
+  if (submissionsQ.error) fail(submissionsQ.error);
+  const submittedIds = new Set((submissionsQ.data || []).map(s => s.assignment_id));
+  const pendingAssignments = assignments.filter(a => !submittedIds.has(a.id));
+  setText('stat-assignments', pendingAssignments.length);
+
+  setHTML('student-assignment-list', assignments.length ? assignments.slice(0, 5).map(a =>
+    '<article class="announcement"><div class="announcement-icon">▤</div><div><strong>' +
+    esc(a.title) + '</strong><small>' + esc(a.assignment_type || 'Learning task') +
+    ' · Due ' + date(a.due_date) + '</small></div><span class="status-pill">' +
+    (submittedIds.has(a.id) ? 'Submitted' : 'Pending') + '</span></article>'
+  ).join('') : '<div class="empty-state"><strong>No assignments yet.</strong>Your Abla’s assignments will appear here.</div>');
+
+  const timetableHTML = timetable.length
+    ? '<div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Halaqa</th><th>Details</th></tr></thead><tbody>' +
+      timetable.map(x => {
+        let join = '';
+        if (x.meeting_link) {
+          try {
+            const u = new URL(x.meeting_link);
+            if (['https:', 'http:'].includes(u.protocol)) join = ' · <a href="' + esc(u.href) + '" target="_blank" rel="noopener noreferrer">Join class</a>';
+          } catch (_) {}
+        }
+        return '<tr><td>' + esc(x.day_of_week) + '</td><td>' +
+          esc(String(x.start_time).slice(0,5)) + '–' + esc(String(x.end_time).slice(0,5)) +
+          '</td><td>' + esc(x.title) + '</td><td>' + esc(halaqaName(x.halaqa_id)) +
+          '</td><td>' + esc(x.location || '') + join +
+          (x.notes ? '<small>' + esc(x.notes) + '</small>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>'
+    : '<p class="empty-state">Your Abla has not published a timetable yet.</p>';
+  setHTML('student-timetable-list', timetableHTML);
+
+  const weekday = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+  const now = new Date().toTimeString().slice(0,5);
+  const todays = timetable.filter(x => x.day_of_week === weekday)
+    .sort((a,b) => String(a.start_time).localeCompare(String(b.start_time)));
+  const next = todays.find(x => String(x.start_time).slice(0,5) >= now) ||
+    timetable.find(x => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].indexOf(x.day_of_week) >
+      new Date().getDay());
+  if (next) {
+    const join = (() => {
+      try { const u = new URL(next.meeting_link); return ['https:','http:'].includes(u.protocol) ? '<a href="' + esc(u.href) + '" target="_blank" rel="noopener noreferrer">Join class →</a>' : ''; }
+      catch (_) { return ''; }
+    })();
+    setHTML('next-class-content',
+      '<div class="next-icon">▷</div><div><strong>' + esc(next.title) + '</strong><small>' +
+      esc(next.day_of_week) + ' · ' + esc(String(next.start_time).slice(0,5)) +
+      '–' + esc(String(next.end_time).slice(0,5)) + ' · ' + esc(halaqaName(next.halaqa_id)) +
+      (join ? '<br>' + join : '') + '</small></div>');
+  }
+
+  setHTML('student-upcoming-lessons', timetable.length
+    ? timetable.slice(0, 4).map(x => '<div class="announcement"><div class="announcement-icon">◷</div><div><strong>' +
+      esc(x.title) + '</strong><small>' + esc(x.day_of_week) + ' · ' +
+      esc(String(x.start_time).slice(0,5)) + '–' + esc(String(x.end_time).slice(0,5)) +
+      ' · ' + esc(halaqaName(x.halaqa_id)) + '</small></div></div>').join('')
+    : '<div class="empty-state"><strong>No upcoming lessons listed yet.</strong>Your Abla’s published timetable will appear here.</div>');
+
+  status('student-live-overview', 'Your dashboard is up to date',
+    programmes.length + ' approved programme(s) · ' + attendance.length +
+    ' attendance record(s) · ' + pendingAssignments.length + ' pending assignment(s) · ' +
+    hifdh.length + ' Hifdh record(s) · ' + murajaah.length + ' Muraja’ah record(s).');
 }
 
 async function teacherLoad(user) {
