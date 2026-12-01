@@ -12,4 +12,6 @@
 <section class="panel"><h2>Available Reports</h2><div class="report-grid"><div class="report"><h3>Student Performance</h3><p>Review student progress, participation and learning outcomes.</p><button onclick="alert('Connect student performance report.')">View Report</button></div><div class="report"><h3>Attendance Report</h3><p>Review attendance records by date, programme, Abla and halaqa.</p><button onclick="location.href='attendance.html'">Open Attendance</button></div><div class="report"><h3>Financial Report</h3><p>Review fee collections, balances and outstanding payments.</p><button onclick="location.href='fees.html'">Open Fee Management</button></div><div class="report"><h3>Admissions Report</h3><p>Review applications, department recommendations and decisions.</p><button onclick="location.href='admissions.html'">Open Admissions</button></div></div></section>
 <section class="panel"><h2>Report Results</h2><div class="empty" id="admin-reports-body">Choose a report period and generate a report to display results.</div></section></div></main></div>
 <script>document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===location.pathname.split('/').pop()));</script>  <script src="../../js/admin-shell.js" defer></script>
+
+<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
 </body></html>
