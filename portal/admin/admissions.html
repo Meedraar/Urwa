@@ -17,4 +17,6 @@
 document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===location.pathname.split('/').pop()));
 document.getElementById('topSearch').addEventListener('input',e=>{const search=document.getElementById('search');search.value=e.target.value;search.dispatchEvent(new Event('input'));});
 </script>  <script src="../../js/admin-shell.js" defer></script>
+
+<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
 </body></html>
