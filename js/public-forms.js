@@ -34,9 +34,20 @@ document.querySelectorAll('form[data-urwa-enquiry]').forEach((form) => {
     const phone = String(values.phone || '').trim();
     const message = String(values.message || values.goals || values.learning_goals || '').trim();
     const kind = form.dataset.urwaEnquiry || 'general';
+    const isEnrolment = kind === 'enrolment';
+    const enquiryMessage = message || (isEnrolment
+      ? [
+          'Enrolment enquiry',
+          `Programme: ${values.programme || 'Not specified'}`,
+          `Current level: ${values.level || 'Not specified'}`,
+          'Learning goals: Not provided'
+        ].join('\\n')
+      : '');
 
-    if (fullName.length < 2 || !email || message.length < 5) {
-      announce(form, 'Please provide your name, a valid email address and a message of at least 5 characters.', true);
+    if (fullName.length < 2 || !email || (!isEnrolment && message.length < 5)) {
+      announce(form, isEnrolment
+        ? 'Please provide your name and a valid email address.'
+        : 'Please provide your name, a valid email address and a message of at least 5 characters.', true);
       return;
     }
 
@@ -58,7 +69,7 @@ document.querySelectorAll('form[data-urwa-enquiry]').forEach((form) => {
         email,
         phone: phone || null,
         enquiry_type: String(values.type || values.enquiry_type || formLabels[kind] || kind).trim(),
-        message,
+        message: enquiryMessage,
         source: kind,
         metadata
       });
