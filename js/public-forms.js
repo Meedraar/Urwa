@@ -41,7 +41,7 @@ document.querySelectorAll('form[data-urwa-enquiry]').forEach((form) => {
           `Programme: ${values.programme || 'Not specified'}`,
           `Current level: ${values.level || 'Not specified'}`,
           'Learning goals: Not provided'
-        ].join('\\n')
+        ].join('\n')
       : '');
 
     if (fullName.length < 2 || !email || (!isEnrolment && message.length < 5)) {
