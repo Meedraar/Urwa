@@ -76,9 +76,14 @@ async function loadMember(root,user,profile){
  let chats=[], active=null, channel=null, roster=[];
 
  if(role==='student'){
-  const {data:enrollments,error}=await supabase.from('student_programme_enrollments').select('halaqa_id,programme,status').eq('student_id',user.id).eq('status','approved').not('halaqa_id','is',null);
-  if(error) throw error;
-  if(!enrollments?.length){select.innerHTML='<option>No halaqa assigned</option>';info.textContent='Your Abla will appear here after administration assigns your halaqa.';messages.innerHTML='<p class="hm-empty">You are not assigned to a halaqa yet.</p>';return;}
+  const [programmeQ,legacyQ]=await Promise.all([
+   supabase.from('student_programme_enrollments').select('halaqa_id,programme,status').eq('student_id',user.id).eq('status','approved').not('halaqa_id','is',null),
+   supabase.from('student_enrollments').select('halaqa_id,programme,status').eq('student_id',user.id).eq('status','approved').not('halaqa_id','is',null).maybeSingle()
+  ]);
+  if(programmeQ.error)throw programmeQ.error;if(legacyQ.error)throw legacyQ.error;
+  const enrollments=[...(programmeQ.data||[])];
+  if(legacyQ.data?.halaqa_id&&!enrollments.some(e=>e.halaqa_id===legacyQ.data.halaqa_id))enrollments.push(legacyQ.data);
+  if(!enrollments.length){select.innerHTML='<option>No halaqa assigned</option>';info.textContent='Your Abla will appear here after administration assigns your halaqa.';messages.innerHTML='<p class="hm-empty">You are not assigned to a halaqa yet.</p>';return;}
   const ids=[...new Set(enrollments.map(e=>e.halaqa_id))];
   const [{data:halaqas,error:he},{data:assignments,error:ae},{data:teachers,error:te}]=await Promise.all([
    supabase.from('halaqas').select('id,name').in('id',ids),
