@@ -602,8 +602,10 @@ async function studentLoad(user) {
   const fullName = profile.full_name || user.email?.split('@')[0] || 'Student';
   const firstName = fullName.trim().split(/\\s+/)[0];
   setText('student-name', firstName);
+  setText('student-profile-name', fullName);
   setText('topbar-student-name', fullName);
   setText('student-avatar', firstName.charAt(0).toUpperCase() || 'S');
+  setText('student-profile-avatar', firstName.charAt(0).toUpperCase() || 'S');
 
   // Programme cards are based only on approved enrolments for this student.
   setText('stat-classes', programmes.length);
