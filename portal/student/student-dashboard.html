@@ -1061,6 +1061,8 @@
       </div>
     </section>
 
+    <div id="student-live-overview" class="empty-state" role="status" aria-live="polite" style="padding:8px 3px;margin-bottom:10px"></div>
+
     <!-- STATISTICS -->
     <section class="stats">
 
@@ -1084,7 +1086,7 @@
         <div class="stat-icon">▥</div>
         <div>
           <strong id="stat-progress">—</strong>
-          <span>Overall Progress</span>
+          <span>Attendance Rate</span>
         </div>
       </article>
 
@@ -1369,25 +1371,11 @@
 
           <div class="chat-messages" id="chatMessages">
             <div class="empty-state">
-              Your class messages will appear here once messaging is connected.
+              Open the Messages page to view your class group and private conversations.
             </div>
           </div>
 
-          <form class="chat-compose" id="messageForm">
-            <input
-              type="text"
-              id="messageInput"
-              placeholder="Write a message..."
-              autocomplete="off"
-              required
-            >
-
-            <button class="send-message" type="submit">Send →</button>
-          </form>
-
-          <p class="chat-notice">
-            Keep conversations respectful and related to your learning.
-          </p>
+          <a class="view-all" href="messages.html">Open Messages →</a>
 
         </div>
 
@@ -1398,8 +1386,6 @@
   </main>
 
   <script>
-    // MOBILE SIDEBAR
-
     function toggleMenu() {
       document.body.classList.toggle("menu-open");
     }
@@ -1408,7 +1394,7 @@
       document.body.classList.remove("menu-open");
     }
 
-    document.addEventListener("keydown", function(event) {
+    document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeMenu();
     });
 
@@ -1416,60 +1402,24 @@
       link.addEventListener("click", closeMenu);
     });
 
-    // ACTIVE SIDEBAR LINK
-
     const currentPage = window.location.pathname.split("/").pop();
-
     document.querySelectorAll(".nav a").forEach(link => {
-      const linkPage = link.getAttribute("href").split("/").pop();
-
-      link.classList.toggle(
-        "active",
-        linkPage === currentPage
-      );
+      link.classList.toggle("active", link.getAttribute("href").split("/").pop() === currentPage);
     });
-
-    // CLASS GROUP / PRIVATE ABLA CHAT SELECTION
 
     function selectChat(type) {
       const isClass = type === "class";
-
       document.querySelectorAll(".chat-person").forEach((person,index) => {
-        person.classList.toggle(
-          "active",
-          index === (isClass ? 0 : 1)
-        );
+        person.classList.toggle("active", index === (isClass ? 0 : 1));
       });
-
-      document.getElementById("chatTitle").textContent =
-        isClass ? "My Class Group" : "My Educator / Abla";
-
-      document.getElementById("chatSubtitle").textContent =
-        isClass
-          ? "Messages with your classmates"
-          : "Private conversation with your educator";
-
-      document.getElementById("chatAvatar").textContent =
-        isClass ? "📖" : "A";
-
+      document.getElementById("chatTitle").textContent = isClass ? "My Class Group" : "My Educator / Abla";
+      document.getElementById("chatSubtitle").textContent = isClass
+        ? "Open Messages to continue with your classmates"
+        : "Open Messages for your private educator conversation";
+      document.getElementById("chatAvatar").textContent = isClass ? "📖" : "A";
       document.getElementById("chatMessages").innerHTML =
-        '<div class="empty-state">Your ' +
-        (isClass ? "class group" : "private") +
-        ' messages will appear here when messaging is connected.</div>';
+        '<div class="empty-state">Open the Messages page to continue this conversation.</div>';
     }
-
-    // MESSAGING PLACEHOLDER
-    // Connect this form to your Supabase messaging system before using it.
-
-    document.getElementById("messageForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const input = document.getElementById("messageInput");
-
-      if (input.value.trim()) {
-        alert("Messaging is not connected yet. Your message has not been sent.");
-      }
-    });
   </script>
 
   <!-- EXISTING URWA INTEGRATIONS -->
