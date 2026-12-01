@@ -6,12 +6,427 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Classes | URWA – Urwatul Wuthqaa</title>
-  <meta name="description" content="Learn about URWA class pathways, online learning and class placement.">
+  <meta name="description" content="Explore URWA class pathways, Qur'an learning and class placement.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="/css/urwa-theme.css?v=5">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/pages.css?v=10">
+  <link rel="stylesheet" href="/css/urwa-theme.css?v=10">
+
+  <style>
+    :root {
+      --green: #0e4a40;
+      --green-dark: #09372f;
+      --gold: #e0a526;
+      --cream: #fbf6e9;
+      --mint: #e3f0ea;
+      --text: #64756e;
+      --border: #e7e9e2;
+    }
+
+    /* PAGE FOUNDATION */
+    .classes-page {
+      background: var(--cream);
+      color: var(--green);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .classes-page .wrap {
+      max-width: 1200px;
+    }
+
+    .classes-page section {
+      padding: 35px 0;
+    }
+
+    /* HERO */
+    .classes-hero {
+      text-align: center;
+      padding: 65px 20px 45px;
+      background: var(--cream);
+    }
+
+    .classes-hero .eyebrow {
+      color: #b68a36;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      margin-bottom: 14px;
+    }
+
+    .classes-hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--green);
+      font-size: clamp(34px, 5vw, 52px);
+      margin: 0 0 15px;
+    }
+
+    .classes-hero p {
+      color: var(--text);
+      max-width: 700px;
+      margin: auto;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* SECTION INTRO */
+    .classes-intro {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 30px;
+    }
+
+    .classes-intro h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--green);
+      font-size: 29px;
+      margin: 0 0 10px;
+    }
+
+    .classes-intro p {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* PATHWAYS PANEL */
+    .pathways-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .pathways-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .pathway-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px 17px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 235px;
+      transition: .2s ease;
+    }
+
+    .pathway-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 22px rgba(14,74,64,.08);
+    }
+
+    .pathway-icon {
+      width: 61px;
+      height: 61px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 27px;
+      margin-bottom: 16px;
+    }
+
+    .pathway-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--green);
+      font-size: 19px;
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+
+    .pathway-card p {
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* PLACEMENT */
+    .placement-section {
+      background: #fff;
+    }
+
+    .placement-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .placement-box,
+    .placement-help {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .placement-box h2,
+    .placement-help h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--green);
+      margin: 0 0 14px;
+    }
+
+    .placement-box > p,
+    .placement-help > p {
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* STEPS */
+    .placement-steps {
+      list-style: none;
+      counter-reset: steps;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .placement-steps li {
+      counter-increment: steps;
+      position: relative;
+      padding: 0 0 20px 48px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .placement-steps li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 31px;
+      height: 31px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .placement-steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 34px;
+      bottom: 4px;
+      border-left: 1px solid #d4dfd8;
+    }
+
+    /* LEARNING GOALS */
+    .goal-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0;
+    }
+
+    .goal-list li {
+      color: var(--text);
+      font-size: 13px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .goal-list li span {
+      color: var(--gold);
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    .placement-help .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      border-radius: 7px;
+      padding: 13px 20px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .placement-help .btn:hover {
+      background: var(--green-dark);
+    }
+
+    /* CLASS INFORMATION */
+    .class-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--mint);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .class-note-icon {
+      font-size: 22px;
+      color: var(--green);
+    }
+
+    .class-note p {
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .class-note strong {
+      color: var(--green);
+    }
+
+    /* CTA */
+    .classes-cta {
+      background: var(--mint);
+      border-radius: 15px;
+      padding: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      margin-bottom: 45px;
+    }
+
+    .classes-cta .eyebrow {
+      color: #b68a36;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .classes-cta h2 {
+      color: var(--green);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 27px;
+      line-height: 1.4;
+      margin: 10px 0;
+    }
+
+    .classes-cta p {
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0;
+    }
+
+    .classes-cta .btn {
+      background: var(--green);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+    .classes-page footer {
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    .classes-page footer .brand {
+      color: #fff;
+    }
+
+    .classes-page footer .brand small {
+      color: #e3f0ea;
+    }
+
+    .classes-page footer p,
+    .classes-page footer a {
+      color: #d9e7e0;
+    }
+
+    .classes-page footer h4 {
+      color: #f0cb79;
+    }
+
+    .classes-page footer a:hover {
+      color: #f0cb79;
+    }
+
+    .classes-page footer .copy {
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: 18px;
+      color: #d9e7e0;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 950px) {
+      .pathways-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 700px) {
+      .placement-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .classes-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .classes-page section {
+        padding: 22px 0;
+      }
+
+      .classes-hero {
+        padding: 40px 18px 30px;
+      }
+
+      .pathways-panel {
+        padding: 12px;
+      }
+
+      .pathways-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .pathway-card {
+        min-height: auto;
+        padding: 23px 18px;
+      }
+
+      .placement-box,
+      .placement-help {
+        padding: 21px;
+      }
+
+      .classes-cta h2 {
+        font-size: 23px;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
@@ -31,6 +446,7 @@
     </a>
 
     <nav id="nav" aria-label="Main navigation">
+
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
 
@@ -54,10 +470,12 @@
       </details>
 
       <a href="contact.html">Contact</a>
+
     </nav>
 
     <div class="acts">
       <a class="btn gold" href="portal/student/index.html">Join Us</a>
+
       <button
         id="burger"
         type="button"
@@ -72,185 +490,244 @@
 </header>
 
 
-  <main id="main">
-<!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="wrap">
-      <h2>OUR CLASS SCHEDULE</h2>
-      <div class="kicker">A learning rhythm that fits real life.</div>
+<!-- MAIN -->
+<main id="main" class="classes-page">
 
-      <p class="lead">
-        Find out about URWA class pathways and session arrangements.
-        Current schedules and available spaces are shared by the administration.
-      </p>
+  <!-- HERO -->
+  <section class="classes-hero">
+
+    <div class="eyebrow">
+      URWATUL WUTHQAA · LEARNING & DEVELOPMENT
     </div>
+
+    <h1>Our Classes</h1>
+
+    <p>
+      A learning rhythm that fits real life.
+      Discover our Qur’an learning pathways and find
+      a suitable starting point for your journey.
+      We are here to guide you every step of the way.
+    </p>
+
   </section>
+
 
   <!-- CLASS PATHWAYS -->
   <section>
     <div class="wrap">
 
-      <div class="section-heading">
-        <h2>Class pathways</h2>
-        <p class="lead">
-          Our learning is organised around different goals and levels.
-          Ask the team about placement before joining a class.
-        </p>
-      </div>  
-  <div class="grid g4">
+      <div class="classes-intro">
 
-  <div class="card">
-    <h3>Qaida</h3>
-    <p>For beginners learning Arabic letters, pronunciation and the foundations of Qur’an reading.</p>
-  </div>
-
-  <div class="card">
-    <h3>Level 1 – Foundation</h3>
-    <p>Building strong foundations in Qur’an reading, fluency and basic Tajweed application.</p>
-  </div>
-
-  <div class="card">
-    <h3>Level 2 – Growth</h3>
-    <p>Developing reading confidence, improving Tajweed and strengthening Qur’an recitation skills.</p>
-  </div>
-
-  <div class="card">
-    <h3>Level 3 – Mastery</h3>
-    <p>Advancing Qur’an recitation, refining Tajweed and working towards excellence and consistency.</p>
-  </div>
-
-</div>
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CLASS PLACEMENT -->
-  <section class="alt">
-    <div class="wrap two">
-
-      <div>
-        <h2>How class placement works</h2>
-
-        <ol class="steps">
-          <li>Send an enrolment enquiry.</li>
-          <li>Share your learning goals and previous experience.</li>
-          <li>The team advises on the suitable programme or level.</li>
-          <li>Receive confirmed class details and next steps.</li>
-        </ol>
-      </div>
-
-      <div class="card">
-        <h3>Need help choosing?</h3>
+        <h2>Explore Our Class Pathways</h2>
 
         <p>
-          Tell us whether your goal is recitation, Tajweed,
-          memorisation or understanding the Qur’an.
-          We’ll guide you towards the appropriate enquiry route.
+          Our learning is organised around different
+          stages of development, helping students build
+          confidence, strengthen their recitation and
+          progress in their Qur’an journey.
         </p>
 
-        <a class="btn gold" href="enroll.html">
-          Start an enquiry
-        </a>
+      </div>
+
+      <div class="pathways-panel">
+
+        <div class="pathways-grid">
+
+          <!-- QAIDA -->
+          <article class="pathway-card">
+
+            <div class="pathway-icon">ا</div>
+
+            <h3>Qaida</h3>
+
+            <p>
+              For beginners learning Arabic letters,
+              pronunciation and the foundations
+              of Qur’an reading.
+            </p>
+
+          </article>
+
+
+          <!-- LEVEL 1 -->
+          <article class="pathway-card">
+
+            <div class="pathway-icon">١</div>
+
+            <h3>Level 1 – Foundation</h3>
+
+            <p>
+              Building strong foundations in Qur’an
+              reading, fluency and basic Tajweed
+              application.
+            </p>
+
+          </article>
+
+
+          <!-- LEVEL 2 -->
+          <article class="pathway-card">
+
+            <div class="pathway-icon">٢</div>
+
+            <h3>Level 2 – Growth</h3>
+
+            <p>
+              Developing reading confidence,
+              improving Tajweed and strengthening
+              Qur’an recitation skills.
+            </p>
+
+          </article>
+
+
+          <!-- LEVEL 3 -->
+          <article class="pathway-card">
+
+            <div class="pathway-icon">٣</div>
+
+            <h3>Level 3 – Mastery</h3>
+
+            <p>
+              Advancing Qur’an recitation, refining
+              Tajweed and working towards excellence
+              and consistency.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+      <!-- CLASS INFORMATION -->
+      <div class="class-note">
+
+        <div class="class-note-icon">✦</div>
+
+        <p>
+          <strong>Class schedules and availability:</strong>
+          Current timetables, session arrangements and
+          available spaces are shared by the URWA administration.
+          Please enquire for the latest information.
+        </p>
+
       </div>
 
     </div>
   </section>
 
-  <!-- CALL TO ACTION -->
-  <section>
+
+  <!-- CLASS PLACEMENT -->
+  <section class="placement-section">
     <div class="wrap">
 
-      <div class="band about-cta">
+      <div class="classes-intro">
+        <h2>Your Learning Journey Starts Here</h2>
+        <p>
+          We want every student to begin at a level
+          that supports their learning needs and goals.
+        </p>
+      </div>
 
-        <div>
-          <div class="kicker about-cta-kicker">
-            TAKE THE NEXT STEP
-          </div>
+      <div class="placement-layout">
 
-          <h2>
-            There is a place for you in the URWA community.
-          </h2>
+        <!-- PLACEMENT STEPS -->
+        <div class="placement-box">
+
+          <h2>How Class Placement Works</h2>
 
           <p>
-            Begin your learning journey with a programme
-            that supports your connection with the Qur’an.
+            Our enrolment process helps us understand
+            your experience and recommend an appropriate
+            learning pathway.
           </p>
+
+          <ol class="placement-steps">
+
+            <li>
+              Send an enrolment enquiry through our website.
+            </li>
+
+            <li>
+              Share your learning goals and previous experience.
+            </li>
+
+            <li>
+              The team advises on the suitable programme or level.
+            </li>
+
+            <li>
+              Receive confirmed class details and next steps.
+            </li>
+
+          </ol>
+
         </div>
 
-        <div class="about-cta-actions">
+
+        <!-- PLACEMENT HELP -->
+        <div class="placement-help">
+
+          <h3>Need Help Choosing?</h3>
+
+          <p>
+            Not sure where to begin? Tell us what you
+            would like to achieve through your learning.
+            Our team will guide you towards the appropriate
+            enquiry route.
+          </p>
+
+          <ul class="goal-list">
+
+            <li>
+              <span>✦</span>
+              Qur’an reading and recitation
+            </li>
+
+            <li>
+              <span>✦</span>
+              Tajweed and pronunciation
+            </li>
+
+            <li>
+              <span>✦</span>
+              Qur’an memorisation
+            </li>
+
+            <li>
+              <span>✦</span>
+              Understanding the Qur’an
+            </li>
+
+          </ul>
+
           <a class="btn gold" href="enroll.html">
-            Enquire about enrolment
+            Start an Enquiry
           </a>
+
         </div>
 
       </div>
 
     </div>
   </section>
+
 
 </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-
-    <div class="fg">
-
-      <div>
-        <a class="brand" href="index.html">
-          <img src="assets/logo.jpg" alt="URWA logo">
-          <span>
-            <b>URWA</b>
-            <small>URWATUL WUTHQAA</small>
-          </span>
-        </a>
-
-        <p class="footer-intro">
-          The Firmest Handhold. A Qur’an learning community
-          growing through knowledge, connection and service.
-        </p>
-      </div>
-
-      <div>
-        <h4>Discover</h4>
-        <a href="about.html">About Us</a>
-        <a href="programmes.html">Programmes</a>
-        <a href="classes.html">Classes</a>
-        <a href="teachers.html">Our Educators</a>
-      </div>
-
-      <div>
-        <h4>Take part</h4>
-        <a href="enroll.html">Enroll</a>
-        <a href="become-teacher.html">Become an Educator</a>
-        <a href="events.html">Events & Gatherings</a>
-        <a href="contact.html">Contact</a>
-      </div>
-
-      <div>
-        <h4>Portal</h4>
-        <a href="portal/student/student-login.html">Student Login</a>
-        <a href="portal/abla/teacher-login.html">Educator Login</a>
-        <a href="portal/student/index.html">Portal Home</a>
-      </div>
-
-    </div>
-
-    <div class="copy">
-      © <span id="yr"></span> Urwatul Wuthqaa (URWA).
-      The Firmest Handhold.
-    </div>
-
-  </div>
-</footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
 
 <!-- JAVASCRIPT -->
 <script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
+
+<script>
+  document.getElementById("yr").textContent =
+    new Date().getFullYear();
+</script>
 
 </body>
 </html>
