@@ -15,6 +15,46 @@
   <link rel="stylesheet" href="css/pages.css?v=10">
   <link rel="stylesheet" href="/css/urwa-theme.css?v=10">
   <link rel="stylesheet" href="css/events-page-layout.css?v=1">
+
+  <style>
+    .educator-application { min-width: 0; }
+    .educator-form { margin-top: 22px; }
+    .educator-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .educator-form label {
+      display: grid;
+      gap: 8px;
+      color: var(--green, #0e4a40);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .educator-form input,
+    .educator-form select,
+    .educator-form textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 13px 14px;
+      border: 1px solid #d9e2dc;
+      border-radius: 8px;
+      background: #fff;
+      color: #18342d;
+      font: inherit;
+    }
+    .educator-form input,
+    .educator-form select { min-height: 48px; }
+    .educator-form textarea { min-height: 110px; resize: vertical; }
+    .educator-form .full { grid-column: 1 / -1; }
+    .educator-form .btn { width: 100%; margin-top: 18px; cursor: pointer; }
+    .educator-login-link { margin-top: 18px; }
+    @media (max-width: 650px) {
+      .educator-form-grid { grid-template-columns: 1fr; }
+      .educator-form .full { grid-column: auto; }
+    }
+  </style>
 </head>
 
 <body>
@@ -122,10 +162,54 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card educator-application">
         <h3>Apply to teach with URWA</h3>
-        <p>Create your educator account and submit your teaching background securely. You will receive an email verification link, then your application will wait for administration approval.</p>
-        <a class="btn gold" href="portal/abla/teacher-register.html">Start Educator Application</a>
+        <p>Complete the form below to create your educator account and submit your teaching background. After email verification, your application will wait for URWA administration approval.</p>
+
+        <form id="teacherRegistrationForm" class="educator-form">
+          <div class="educator-form-grid">
+            <label>Full name
+              <input id="fullName" autocomplete="name" required>
+            </label>
+            <label>Email address
+              <input id="email" type="email" autocomplete="email" required>
+            </label>
+            <label>WhatsApp number
+              <input id="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>Area of interest
+              <select id="area" required>
+                <option value="">Choose an area</option>
+                <option>Qur’an Halaqa</option>
+                <option>Tajweed</option>
+                <option>Tafseer</option>
+                <option>Hifdh / Muraja’ah</option>
+                <option>Islamic Studies</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="full">Learning / teaching background
+              <textarea id="background" required placeholder="Qualifications, ijazah, teaching experience or relevant studies"></textarea>
+            </label>
+            <label class="full">Availability
+              <textarea id="availability" placeholder="Your available days and times"></textarea>
+            </label>
+            <label>Create password
+              <input id="password" type="password" minlength="8" autocomplete="new-password" required>
+            </label>
+            <label>Confirm password
+              <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+            </label>
+          </div>
+
+          <div class="notice">
+            Your account status will remain Pending until an administrator approves your application. Registration does not automatically grant teaching access.
+          </div>
+
+          <button class="btn gold" type="submit">Submit Educator Application</button>
+        </form>
+
+        <p class="educator-login-link">Already registered? <a href="portal/abla/teacher-login.html">Sign in</a></p>
       </div>
       </div>
 
@@ -193,6 +277,7 @@
 <!-- JAVASCRIPT -->
 <script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
+<script type="module" src="js/supabase-auth.js"></script>
 
 
 <link rel="stylesheet" href="/css/urwa-unified.css?v=1">
