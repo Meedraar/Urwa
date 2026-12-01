@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,56 +6,339 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Become an Educator | URWA – Urwatul Wuthqaa</title>
-  <meta name="description" content="Express interest in teaching or supporting Qur’an learning with URWA.">
+  <meta name="description" content="Apply to teach or support Qur’an learning with URWA.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css?v=10">
   <link rel="stylesheet" href="css/pages.css?v=10">
   <link rel="stylesheet" href="/css/urwa-theme.css?v=10">
   <link rel="stylesheet" href="css/events-page-layout.css?v=1">
+  <link rel="stylesheet" href="/css/urwa-unified.css?v=1">
 
   <style>
-    :root { --educator-green: #0e4a40; --educator-deep: #08372f; --educator-gold: #e0a526; --educator-cream: #fbf6e9; }
-    body { background: #fbfaf6; }
-    .educator-hero { position: relative; overflow: hidden; padding: clamp(64px, 8vw, 108px) 0; background: radial-gradient(circle at 82% 18%, rgba(224,165,38,.19), transparent 25%), linear-gradient(125deg, #08372f 0%, #0e4a40 62%, #155d50 100%); color: #fff; }
-    .educator-hero:after { content: "۞"; position: absolute; right: 7%; bottom: -100px; font-family: Georgia,serif; font-size: clamp(230px, 32vw, 430px); line-height: 1; color: rgba(255,255,255,.045); pointer-events: none; }
-    .educator-hero .wrap { position: relative; z-index: 1; max-width: 1160px; }
-    .educator-hero .kicker { display: inline-flex; align-items: center; gap: 10px; color: #f3c85d; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
-    .educator-hero .kicker:before { content: ""; width: 28px; height: 2px; background: #e0a526; }
-    .educator-hero h1 { max-width: 760px; margin: 18px 0 16px; color: #fff; font-family: "Playfair Display", Georgia, serif; font-size: clamp(38px, 6vw, 68px); line-height: 1.08; font-weight: 600; }
-    .educator-hero .lead { max-width: 650px; margin: 0; color: rgba(255,255,255,.82); font-size: clamp(16px, 2vw, 18px); line-height: 1.8; }
-    .educator-main { padding: 64px 0 86px; }
-    .educator-layout { display: grid; grid-template-columns: minmax(260px,.78fr) minmax(0,1.35fr); gap: clamp(28px,5vw,64px); align-items: start; max-width: 1160px; }
-    .educator-intro { position: sticky; top: 30px; padding: 10px 4px; }
-    .educator-eyebrow { color: #a87508; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .educator-intro h2, .educator-application h2 { margin: 12px 0 16px; color: var(--educator-deep); font-family: "Playfair Display", Georgia, serif; font-size: clamp(27px,3vw,36px); line-height: 1.2; }
-    .educator-intro > p { color: #586b63; line-height: 1.85; }
-    .educator-points { display: grid; gap: 17px; margin: 28px 0; padding: 0; list-style: none; }
-    .educator-points li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; color: #314c42; line-height: 1.6; }
-    .educator-point-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #e7f0e9; color: var(--educator-green); font-size: 17px; }
-    .educator-note { padding: 17px 19px; border-left: 3px solid var(--educator-gold); border-radius: 0 12px 12px 0; background: #f5f0e3; color: #665b40; font-size: 13px; line-height: 1.7; }
-    .educator-application { min-width: 0; padding: clamp(24px,4vw,42px); border: 1px solid #e7e9df; border-radius: 20px; background: #fff; box-shadow: 0 18px 55px rgba(20,54,42,.09); }
-    .educator-application-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; margin-bottom: 25px; }
-    .educator-application-head p { max-width: 540px; margin: 0; color: #6b7972; font-size: 14px; line-height: 1.7; }
-    .educator-step { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #e7d7a7; border-radius: 999px; background: #fbf6e9; color: #87610d; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
-    .educator-form { margin-top: 25px; }
-    .educator-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px 16px; }
-    .educator-form label { display: grid; gap: 8px; color: #254b3e; font-weight: 700; font-size: 13px; }
-    .educator-form input, .educator-form select, .educator-form textarea { width: 100%; min-width: 0; box-sizing: border-box; padding: 14px 15px; border: 1px solid #dce5de; border-radius: 10px; outline: none; background: #fcfdfb; color: #18342d; font: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s, background .2s; }
-    .educator-form input, .educator-form select { min-height: 50px; }
-    .educator-form textarea { min-height: 118px; resize: vertical; line-height: 1.6; }
-    .educator-form input:focus, .educator-form select:focus, .educator-form textarea:focus { border-color: #23816b; background: #fff; box-shadow: 0 0 0 3px rgba(35,129,107,.12); }
-    .educator-form input::placeholder, .educator-form textarea::placeholder { color: #9aa79f; }
-    .educator-form .full { grid-column: 1 / -1; }
-    .educator-form .notice { margin-top: 22px; padding: 15px 17px; border: 1px solid #eadcae; border-radius: 11px; background: #fffbef; color: #6b5a2d; font-size: 13px; line-height: 1.65; }
-    .educator-form .btn { width: 100%; min-height: 54px; margin-top: 18px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 800; letter-spacing: .02em; box-shadow: 0 8px 18px rgba(169,119,15,.17); }
-    .educator-login-link { margin: 20px 0 0; text-align: center; color: #748078; font-size: 13px; }
-    .educator-login-link a { color: var(--educator-green); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
-    .educator-form-footnote { margin: 12px 0 0; color: #89948d; font-size: 11px; line-height: 1.6; text-align: center; }
-    @media (max-width: 850px) { .educator-layout { grid-template-columns: 1fr; } .educator-intro { position: static; } .educator-points { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 600px) { .educator-main { padding: 38px 0 55px; } .educator-form-grid { grid-template-columns: 1fr; } .educator-form .full { grid-column: auto; } .educator-application-head { display: block; } .educator-step { display: inline-flex; margin-top: 15px; } .educator-points { grid-template-columns: 1fr; } }
+    /* PAGE LAYOUT */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      flex-shrink: 0;
+    }
+
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* COMPACT HERO */
+    .educator-hero {
+      padding: 18px 0 12px;
+      text-align: center;
+    }
+
+    .educator-hero .kicker {
+      margin-bottom: 5px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .educator-hero h2 {
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3vw, 32px);
+    }
+
+    .educator-hero .lead {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* TWO-COLUMN CONTENT */
+    .educator-content {
+      flex: 1;
+      padding: 10px 0 16px;
+    }
+
+    .educator-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .educator-info {
+      padding: 10px 4px;
+    }
+
+    .educator-info h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(21px, 2.3vw, 28px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .educator-info p {
+      font-size: 13px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .educator-info h4 {
+      margin: 16px 0 8px;
+      font-size: 14px;
+    }
+
+    .educator-info .info-list {
+      margin: 0;
+      padding-left: 19px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .educator-info .notice {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold, #e0a526);
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    /* APPLICATION CARD */
+    .educator-application {
+      min-width: 0;
+      padding: 20px !important;
+      border-radius: 14px;
+    }
+
+    .educator-application h3 {
+      margin: 0 0 5px;
+      font-size: 21px;
+    }
+
+    .educator-application > p {
+      margin: 0 0 13px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .educator-form {
+      margin-top: 10px;
+    }
+
+    .educator-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 13px;
+    }
+
+    .educator-form label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      color: var(--green, #0e4a40);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .educator-form input,
+    .educator-form select,
+    .educator-form textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border: 1px solid #d9e2dc;
+      border-radius: 7px;
+      background: #fff;
+      color: #18342d;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .educator-form input,
+    .educator-form select {
+      min-height: 39px;
+    }
+
+    .educator-form textarea {
+      min-height: 58px;
+      height: 58px;
+      resize: vertical;
+    }
+
+    .educator-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .educator-form .notice {
+      margin-top: 11px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .educator-form .btn {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 12px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .educator-login-link {
+      margin: 10px 0 0 !important;
+      text-align: center;
+      font-size: 11px !important;
+    }
+
+    /* SLIM FOOTER */
+    footer {
+      flex-shrink: 0;
+      padding: 9px 0 !important;
+    }
+
+    footer .fg {
+      display: none !important;
+    }
+
+    footer .copy {
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    /* STANDARD LAPTOP HEIGHTS */
+    @media (min-width: 900px) and (min-height: 750px) {
+      .educator-hero {
+        padding-top: 22px;
+        padding-bottom: 15px;
+      }
+
+      .educator-content {
+        padding-top: 12px;
+        padding-bottom: 20px;
+      }
+
+      .educator-application {
+        padding: 24px !important;
+      }
+
+      .educator-form-grid {
+        gap: 12px 15px;
+      }
+
+      .educator-form textarea {
+        min-height: 65px;
+        height: 65px;
+      }
+    }
+
+    /* SMALL LAPTOPS */
+    @media (max-height: 749px) and (min-width: 901px) {
+      .educator-hero {
+        padding-top: 9px;
+        padding-bottom: 5px;
+      }
+
+      .educator-hero h2 {
+        font-size: 24px;
+      }
+
+      .educator-content {
+        padding-top: 4px;
+        padding-bottom: 7px;
+      }
+
+      .educator-layout {
+        gap: 20px;
+      }
+
+      .educator-application {
+        padding: 14px !important;
+      }
+
+      .educator-form-grid {
+        gap: 7px 10px;
+      }
+
+      .educator-form textarea {
+        min-height: 45px;
+        height: 45px;
+      }
+
+      .educator-info .notice {
+        margin-top: 10px;
+      }
+    }
+
+    /* TABLET AND MOBILE */
+    @media (max-width: 900px) {
+      .educator-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .educator-info {
+        padding: 8px 0;
+      }
+
+      .educator-info h3 {
+        font-size: 23px;
+      }
+
+      .educator-info .notice {
+        margin-top: 10px;
+      }
+
+      .educator-content {
+        padding-top: 5px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .educator-hero {
+        padding: 16px 0 10px;
+      }
+
+      .educator-hero h2 {
+        font-size: 24px;
+      }
+
+      .educator-hero .lead {
+        font-size: 12px;
+      }
+
+      .educator-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .educator-form .full {
+        grid-column: auto;
+      }
+
+      .educator-application {
+        padding: 16px !important;
+      }
+
+      .educator-info .info-list {
+        line-height: 1.7;
+      }
+
+      footer {
+        margin-top: 12px;
+      }
+    }
   </style>
 </head>
 
@@ -117,53 +400,79 @@
   </div>
 </header>
 
-<!-- MAIN CONTENT -->
+<!-- MAIN -->
 <main id="main">
+
   <section class="educator-hero">
     <div class="wrap">
-      <div class="kicker">JOIN THE URWA EDUCATOR COMMUNITY</div>
-      <h1>Share knowledge.<br> Nurture growth.</h1>
-      <p class="lead">Help create a space where sisters grow in Qur’an, strengthen their understanding and pass on beneficial knowledge with sincerity.</p>
+      <div class="kicker">BECOME AN EDUCATOR</div>
+      <h2>Share knowledge. Nurture growth.</h2>
+      <p class="lead">
+        If you are interested in contributing to Qur’an education at URWA,
+        introduce yourself and tell us about your teaching background.
+      </p>
     </div>
   </section>
 
-  <section class="educator-main">
+  <section class="educator-content">
     <div class="wrap educator-layout">
-      <aside class="educator-intro">
-        <div class="educator-eyebrow">A meaningful contribution</div>
-        <h2>Teach with purpose. Serve with sincerity.</h2>
-        <p>URWA welcomes applications from sisters who are passionate about beneficial Islamic learning and supporting a thoughtful, caring learning community.</p>
-        <ul class="educator-points">
-          <li><span class="educator-point-icon" aria-hidden="true">✦</span><span><strong>Share your knowledge</strong><br>Tell us the subjects you are qualified or interested to teach.</span></li>
-          <li><span class="educator-point-icon" aria-hidden="true">▤</span><span><strong>Tell us your experience</strong><br>Include your studies, ijazah, qualifications or halaqa experience where applicable.</span></li>
-          <li><span class="educator-point-icon" aria-hidden="true">◷</span><span><strong>Let us know your availability</strong><br>Share the days and times you may be available to contribute.</span></li>
-        </ul>
-        <div class="educator-note">Submitting an application does not guarantee an appointment. Teaching opportunities and selection requirements are determined by the URWA administration.</div>
-      </aside>
 
-      <div class="educator-application">
-        <div class="educator-application-head">
-          <div>
-            <div class="educator-eyebrow">Educator application</div>
-            <h2>Begin your application</h2>
-            <p>Complete the details below to create your educator account and share your teaching background. After email verification, your application will be reviewed by the administration.</p>
-          </div>
-          <span class="educator-step">APPLICATION · 01</span>
+      <!-- LEFT INFORMATION -->
+      <div class="educator-info">
+        <h3>Contribute to the URWA learning community</h3>
+
+        <p>
+          URWA values sincerity, responsibility, good character and a
+          commitment to beneficial learning. Teaching opportunities
+          and selection requirements are determined by the administration.
+        </p>
+
+        <h4>What to include</h4>
+
+        <ul class="info-list">
+          <li>Your areas of study and teaching interest.</li>
+          <li>Relevant qualifications, ijazah or learning background.</li>
+          <li>Previous teaching or halaqa experience.</li>
+          <li>Your availability and preferred format.</li>
+        </ul>
+
+        <div class="notice">
+          An enquiry is not an appointment or confirmation of a teaching role.
+          Please share only information you are comfortable submitting.
         </div>
+      </div>
+
+      <!-- RIGHT APPLICATION FORM -->
+      <div class="card educator-application">
+        <h3>Apply to teach with URWA</h3>
+
+        <p>
+          Create your educator account and submit your teaching background.
+          After email verification, your application will await administration approval.
+        </p>
 
         <form id="teacherRegistrationForm" class="educator-form">
+
           <div class="educator-form-grid">
-            <label>Full name
-              <input id="fullName" autocomplete="name" placeholder="Enter your full name" required>
+
+            <label>
+              Full name
+              <input id="fullName" name="fullName" autocomplete="name" required>
             </label>
-            <label>Email address
-              <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+            <label>
+              Email address
+              <input id="email" name="email" type="email" autocomplete="email" required>
             </label>
-            <label>WhatsApp number
-              <input id="phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" required>
+
+            <label>
+              WhatsApp number
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
             </label>
-            <label>Area of interest
-              <select id="area" required>
+
+            <label>
+              Area of interest
+              <select id="area" name="area" required>
                 <option value="">Choose an area</option>
                 <option>Qur’an Halaqa</option>
                 <option>Tajweed</option>
@@ -173,39 +482,87 @@
                 <option>Other</option>
               </select>
             </label>
-            <label class="full">Learning / teaching background
-              <textarea id="background" required placeholder="Share your qualifications, ijazah, teaching experience or relevant studies..."></textarea>
+
+            <label class="full">
+              Learning / teaching background
+              <textarea
+                id="background"
+                name="background"
+                required
+                placeholder="Qualifications, ijazah, teaching experience or relevant studies"></textarea>
             </label>
-            <label class="full">Availability <span style="font-weight:400;color:#89948d">(optional)</span>
-              <textarea id="availability" placeholder="For example: weekdays in the morning, weekends, or selected evenings..."></textarea>
+
+            <label class="full">
+              Availability
+              <textarea
+                id="availability"
+                name="availability"
+                placeholder="Your available days and times"></textarea>
             </label>
-            <label>Create password
-              <input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+
+            <label>
+              Create password
+              <input
+                id="password"
+                name="password"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required>
             </label>
-            <label>Confirm password
-              <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter your password" required>
+
+            <label>
+              Confirm password
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required>
             </label>
+
           </div>
 
-          <div class="notice">Your account will remain <strong>Pending</strong> until an administrator approves your application. Registration does not automatically grant teaching access.</div>
-          <button class="btn gold" type="submit">Submit educator application <span aria-hidden="true">→</span></button>
-          <p class="educator-form-footnote">Your information will be submitted securely through the URWA registration system.</p>
+          <div class="notice">
+            Your account status will remain Pending until an administrator
+            approves your application. Registration does not automatically
+            grant teaching access.
+          </div>
+
+          <button class="btn gold" type="submit">
+            Submit Educator Application
+          </button>
+
         </form>
 
-        <p class="educator-login-link">Already have an educator account? <a href="portal/abla/teacher-login.html">Sign in here</a></p>
+        <p class="educator-login-link">
+          Already registered?
+          <a href="portal/abla/teacher-login.html">Sign in</a>
+        </p>
       </div>
+
     </div>
   </section>
+
 </main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="copy">
+      © <span id="yr"></span> Urwatul Wuthqaa (URWA).
+      The Firmest Handhold.
+    </div>
+  </div>
+</footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- JAVASCRIPT -->
 <script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
 <script type="module" src="js/supabase-auth.js"></script>
 
-
-<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
 </body>
 </html>
+```
