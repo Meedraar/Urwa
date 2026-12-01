@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,10 +10,333 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css?v=10">
   <link rel="stylesheet" href="css/pages.css?v=10">
   <link rel="stylesheet" href="/css/urwa-theme.css?v=10">
   <link rel="stylesheet" href="css/events-page-layout.css?v=1">
+  <link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      flex-shrink: 0;
+    }
+
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* COMPACT HERO */
+    .enrol-hero {
+      padding: 18px 0 12px;
+      text-align: center;
+    }
+
+    .enrol-hero .kicker {
+      margin-bottom: 5px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .enrol-hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3vw, 32px);
+    }
+
+    .enrol-hero .lead {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* MAIN TWO-COLUMN LAYOUT */
+    .enrol-content {
+      flex: 1;
+      padding: 10px 0 16px;
+    }
+
+    .enrol-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* LEFT INFORMATION */
+    .enrol-info {
+      padding: 10px 4px;
+    }
+
+    .enrol-info h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(21px, 2.3vw, 28px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .enrol-info p {
+      font-size: 13px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .enrol-info .info-list {
+      margin: 0;
+      padding-left: 19px;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .enrol-info .notice {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold, #e0a526);
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    /* FORM CARD */
+    .enrol-card {
+      min-width: 0;
+      padding: 20px !important;
+      border-radius: 14px;
+    }
+
+    .enrol-card h2 {
+      margin: 0 0 5px;
+      font-size: 21px;
+    }
+
+    .enrol-card > p {
+      margin: 0 0 13px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .enrol-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 13px;
+      margin-top: 10px;
+    }
+
+    .enrol-form label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      color: var(--green, #0e4a40);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .enrol-form input,
+    .enrol-form select,
+    .enrol-form textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border: 1px solid #d9e2dc;
+      border-radius: 7px;
+      background: #fff;
+      color: #18342d;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .enrol-form input,
+    .enrol-form select {
+      min-height: 39px;
+    }
+
+    .enrol-form textarea {
+      min-height: 58px;
+      height: 58px;
+      resize: vertical;
+    }
+
+    .enrol-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .enrol-form .check {
+      display: flex;
+      grid-column: 1 / -1;
+      grid-template-columns: auto 1fr;
+      align-items: flex-start;
+      gap: 9px;
+      font-weight: 500;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .enrol-form .check input {
+      width: 16px;
+      min-width: 16px;
+      height: 16px;
+      min-height: 16px;
+      margin: 1px 0 0;
+      accent-color: var(--green, #0e4a40);
+    }
+
+    .enrol-form button {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 42px;
+      margin-top: 2px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* SLIM FOOTER */
+    footer {
+      flex-shrink: 0;
+      padding: 9px 0 !important;
+    }
+
+    footer .fg {
+      display: none !important;
+    }
+
+    footer .copy {
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    /* TALLER LAPTOPS */
+    @media (min-width: 900px) and (min-height: 750px) {
+      .enrol-hero {
+        padding-top: 22px;
+        padding-bottom: 15px;
+      }
+
+      .enrol-content {
+        padding-top: 12px;
+        padding-bottom: 20px;
+      }
+
+      .enrol-card {
+        padding: 24px !important;
+      }
+
+      .enrol-form {
+        gap: 12px 15px;
+      }
+
+      .enrol-form textarea {
+        min-height: 65px;
+        height: 65px;
+      }
+    }
+
+    /* SHORTER LAPTOPS */
+    @media (max-height: 749px) and (min-width: 901px) {
+      .enrol-hero {
+        padding-top: 9px;
+        padding-bottom: 5px;
+      }
+
+      .enrol-hero h1 {
+        font-size: 24px;
+      }
+
+      .enrol-content {
+        padding-top: 4px;
+        padding-bottom: 7px;
+      }
+
+      .enrol-layout {
+        gap: 20px;
+      }
+
+      .enrol-card {
+        padding: 14px !important;
+      }
+
+      .enrol-form {
+        gap: 7px 10px;
+      }
+
+      .enrol-form textarea {
+        min-height: 45px;
+        height: 45px;
+      }
+
+      .enrol-info .notice {
+        margin-top: 10px;
+      }
+    }
+
+    /* TABLET */
+    @media (max-width: 900px) {
+      .enrol-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .enrol-info {
+        padding: 8px 0;
+      }
+
+      .enrol-info h2 {
+        font-size: 23px;
+      }
+
+      .enrol-info .notice {
+        margin-top: 10px;
+      }
+
+      .enrol-content {
+        padding-top: 5px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .enrol-hero {
+        padding: 16px 0 10px;
+      }
+
+      .enrol-hero h1 {
+        font-size: 24px;
+      }
+
+      .enrol-hero .lead {
+        font-size: 12px;
+      }
+
+      .enrol-card {
+        padding: 16px !important;
+      }
+
+      .enrol-form {
+        grid-template-columns: 1fr;
+      }
+
+      .enrol-form .full,
+      .enrol-form .check,
+      .enrol-form button {
+        grid-column: auto;
+      }
+
+      footer {
+        margin-top: 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -78,10 +400,9 @@
 <!-- MAIN CONTENT -->
 <main id="main">
 
-  <!-- PAGE HERO -->
-  <section class="page-hero">
+  <!-- COMPACT HERO -->
+  <section class="enrol-hero">
     <div class="wrap">
-
       <div class="kicker">ENROL NOW</div>
 
       <h1>Begin your Qur’an learning journey.</h1>
@@ -90,15 +411,15 @@
         Tell us a little about your learning goals. The URWA team can guide
         you on programme suitability, class placement and current availability.
       </p>
-
     </div>
   </section>
 
-  <!-- ENROLMENT FORM -->
-  <section>
-    <div class="wrap two">
+  <!-- ENROLMENT CONTENT -->
+  <section class="enrol-content">
+    <div class="wrap enrol-layout">
 
-      <div>
+      <!-- LEFT INFORMATION -->
+      <div class="enrol-info">
         <h2>Enrolment enquiry</h2>
 
         <p>
@@ -119,32 +440,34 @@
         </div>
       </div>
 
-      <!-- STUDENT FORM -->
-      <div class="card">
-
+      <!-- RIGHT STUDENT FORM -->
+      <div class="card enrol-card">
         <h2>Student enquiry form</h2>
 
-        <form
-          class="form" data-urwa-enquiry="enrolment">
+        <p>
+          Complete the details below and the URWA team will contact you.
+        </p>
+
+        <form class="form enrol-form" data-urwa-enquiry="enrolment">
 
           <label>
             Full name
-            <input type="text" name="name" required>
+            <input type="text" name="name" autocomplete="name" required>
           </label>
 
           <label>
             Email
-            <input type="email" name="email" required>
+            <input type="email" name="email" autocomplete="email" required>
           </label>
 
           <label>
             Phone / WhatsApp
-            <input type="tel" name="phone" required>
+            <input type="tel" name="phone" autocomplete="tel" required>
           </label>
 
           <label>
             Country / time zone
-            <input type="text" name="location">
+            <input type="text" name="location" placeholder="e.g. Kenya (EAT)">
           </label>
 
           <label>
@@ -155,8 +478,6 @@
               <option value="Tajweed">Tajweed</option>
               <option value="Tafseer">Tafseer</option>
               <option value="Hifdh Hub">Hifdh Hub</option>
-              <option value="Online Halaqa">Online Halaqa</option>
-              <option value="Not sure">Not sure yet</option>
             </select>
           </label>
 
@@ -174,12 +495,12 @@
 
           <label class="full">
             Learning goals
-            <textarea name="goals" rows="4"></textarea>
+            <textarea name="goals" rows="3" placeholder="What would you like to achieve?"></textarea>
           </label>
 
-          <label class="check full">
+          <label class="check">
             <input type="checkbox" name="consent" required>
-            I agree that URWA may contact me about this enquiry.
+            <span>I agree that URWA may contact me about this enquiry.</span>
           </label>
 
           <button class="btn gold" type="submit">
@@ -187,64 +508,20 @@
           </button>
 
         </form>
-
       </div>
+
     </div>
   </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- SLIM FOOTER -->
 <footer>
   <div class="wrap">
-
-    <div class="fg">
-
-      <div>
-        <a class="brand" href="index.html">
-          <img src="assets/logo.jpg" alt="URWA logo">
-          <span>
-            <b>URWA</b>
-            <small>URWATUL WUTHQAA</small>
-          </span>
-        </a>
-
-        <p class="footer-intro">
-          The Firmest Handhold. A Qur’an learning community
-          growing through knowledge, connection and service.
-        </p>
-      </div>
-
-      <div>
-        <h4>Discover</h4>
-        <a href="about.html">About Us</a>
-        <a href="programmes.html">Programmes</a>
-        <a href="classes.html">Classes</a>
-        <a href="teachers.html">Our Educators</a>
-      </div>
-
-      <div>
-        <h4>Take part</h4>
-        <a href="enroll.html">Enroll</a>
-        <a href="become-teacher.html">Become an Educator</a>
-        <a href="events.html">Events & Gatherings</a>
-        <a href="contact.html">Contact</a>
-      </div>
-
-      <div>
-        <h4>Portal</h4>
-        <a href="portal/student/student-login.html">Student Login</a>
-        <a href="portal/abla/teacher-login.html">Educator Login</a>
-        <a href="portal/student/index.html">Portal Home</a>
-      </div>
-
-    </div>
-
     <div class="copy">
       © <span id="yr"></span> Urwatul Wuthqaa (URWA).
       The Firmest Handhold.
     </div>
-
   </div>
 </footer>
 
@@ -255,7 +532,5 @@
 <script src="js/main.js" defer></script>
 <script type="module" src="js/public-forms.js"></script>
 
-
-<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
 </body>
 </html>

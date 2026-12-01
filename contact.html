@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,197 +10,526 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css?v=10">
   <link rel="stylesheet" href="css/pages.css?v=10">
   <link rel="stylesheet" href="/css/urwa-theme.css?v=10">
   <link rel="stylesheet" href="css/events-page-layout.css?v=1">
+  <link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      flex-shrink: 0;
+    }
+
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* COMPACT HERO */
+    .contact-hero {
+      padding: 18px 0 12px;
+      text-align: center;
+    }
+
+    .contact-hero .kicker {
+      margin-bottom: 5px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .contact-hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3vw, 32px);
+    }
+
+    .contact-hero .lead {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* TWO-COLUMN CONTENT */
+    .contact-content {
+      flex: 1;
+      padding: 10px 0 16px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* LEFT INFORMATION */
+    .contact-info {
+      padding: 10px 4px;
+    }
+
+    .contact-info > h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(21px, 2.3vw, 28px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .contact-info > p {
+      font-size: 13px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-list .card {
+      padding: 13px 15px;
+      border-radius: 9px;
+    }
+
+    .contact-list h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+
+    .contact-list p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* RIGHT FORM */
+    .contact-form-card {
+      min-width: 0;
+      padding: 20px !important;
+      border-radius: 14px;
+    }
+
+    .contact-form-card h2 {
+      margin: 0 0 5px;
+      font-size: 21px;
+    }
+
+    .contact-form-card > p {
+      margin: 0 0 13px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 13px;
+      margin-top: 10px;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      color: var(--green, #0e4a40);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border: 1px solid #d9e2dc;
+      border-radius: 7px;
+      background: #fff;
+      color: #18342d;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .contact-form input,
+    .contact-form select {
+      min-height: 39px;
+    }
+
+    .contact-form textarea {
+      min-height: 90px;
+      height: 90px;
+      resize: vertical;
+    }
+
+    .contact-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .contact-form button {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 42px;
+      margin-top: 2px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .contact-form-card .form-note {
+      margin: 10px 0 0;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #65756d;
+    }
+
+    /* SLIM FOOTER */
+    .contact-footer {
+      flex-shrink: 0;
+      padding: 9px 0 !important;
+    }
+
+    .contact-footer .fg {
+      display: none !important;
+    }
+
+    .contact-footer .copy {
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    /* TALLER LAPTOPS */
+    @media (min-width: 900px) and (min-height: 750px) {
+      .contact-hero {
+        padding-top: 22px;
+        padding-bottom: 15px;
+      }
+
+      .contact-content {
+        padding-top: 12px;
+        padding-bottom: 20px;
+      }
+
+      .contact-form-card {
+        padding: 24px !important;
+      }
+
+      .contact-form {
+        gap: 12px 15px;
+      }
+
+      .contact-form textarea {
+        min-height: 100px;
+        height: 100px;
+      }
+    }
+
+    /* SHORTER LAPTOPS */
+    @media (max-height: 749px) and (min-width: 901px) {
+      .contact-hero {
+        padding-top: 9px;
+        padding-bottom: 5px;
+      }
+
+      .contact-hero h1 {
+        font-size: 24px;
+      }
+
+      .contact-content {
+        padding-top: 4px;
+        padding-bottom: 7px;
+      }
+
+      .contact-layout {
+        gap: 20px;
+      }
+
+      .contact-form-card {
+        padding: 14px !important;
+      }
+
+      .contact-form {
+        gap: 7px 10px;
+      }
+
+      .contact-form textarea {
+        min-height: 65px;
+        height: 65px;
+      }
+
+      .contact-list {
+        gap: 7px;
+      }
+
+      .contact-list .card {
+        padding: 10px 12px;
+      }
+    }
+
+    /* TABLET */
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .contact-info {
+        padding: 8px 0;
+      }
+
+      .contact-info > h2 {
+        font-size: 23px;
+      }
+
+      .contact-content {
+        padding-top: 5px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .contact-hero {
+        padding: 16px 0 10px;
+      }
+
+      .contact-hero h1 {
+        font-size: 24px;
+      }
+
+      .contact-hero .lead {
+        font-size: 12px;
+      }
+
+      .contact-form-card {
+        padding: 16px !important;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form .full,
+      .contact-form button {
+        grid-column: auto;
+      }
+
+      .contact-form textarea {
+        min-height: 100px;
+      }
+
+      .contact-footer {
+        margin-top: 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="wrap bar">
+<!-- HEADER -->
+<header class="site-header">
+  <div class="wrap bar">
 
-      <a class="brand" href="index.html" aria-label="URWA home">
-        <img src="assets/logo.jpg" alt="URWA logo">
-        <span>
-          <b>URWA</b>
-          <small>URWATUL WUTHQAA</small>
-        </span>
-      </a>
+    <a class="brand" href="index.html" aria-label="URWA home">
+      <img src="assets/logo.jpg" alt="URWA logo">
+      <span>
+        <b>URWA</b>
+        <small>URWATUL WUTHQAA</small>
+      </span>
+    </a>
 
-      <nav id="nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About URWA</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About URWA</a>
 
-        <details>
-          <summary>Learning</summary>
-          <div class="dd">
-            <a href="programmes.html">Programmes</a>
-            <a href="classes.html">Classes</a>
-            <a href="teachers.html">Our Educators</a>
+      <details>
+        <summary>Learning</summary>
+        <div class="dd">
+          <a href="programmes.html">Programmes</a>
+          <a href="classes.html">Classes</a>
+          <a href="teachers.html">Our Educators</a>
+        </div>
+      </details>
+
+      <a href="events.html">Events</a>
+
+      <details>
+        <summary>Get involved</summary>
+        <div class="dd">
+          <a href="enroll.html">Enroll</a>
+          <a href="become-teacher.html">Become an Educator</a>
+        </div>
+      </details>
+
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+
+    <div class="acts">
+      <a class="btn gold" href="portal/student/index.html">Join Us</a>
+
+      <button
+        id="burger"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="nav"
+        aria-expanded="false"
+      >☰</button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- COMPACT HERO -->
+  <section class="contact-hero">
+    <div class="wrap">
+      <div class="kicker">CONTACT URWA</div>
+
+      <h1>We’d love to hear from you.</h1>
+
+      <p class="lead">
+        For questions about programmes, enrolment, events, partnerships
+        or teaching opportunities, send an enquiry to the URWA team.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT CONTENT -->
+  <section class="contact-content">
+    <div class="wrap contact-layout">
+
+      <!-- LEFT CONTACT INFORMATION -->
+      <div class="contact-info">
+        <h2>Get in touch</h2>
+
+        <p>
+          Use the enquiry form to tell us what you need help with.
+          Your message will be submitted to URWA for review, and our team
+          will contact you using the details you provide.
+        </p>
+
+        <div class="contact-list">
+
+          <div class="card">
+            <h3>Programme enquiries</h3>
+            <p>Ask about Qur’an Halaqa, Tajweed, Tafseer and Hifdh Hub.</p>
           </div>
-        </details>
 
-        <a href="events.html">Events</a>
-
-        <details>
-          <summary>Get involved</summary>
-          <div class="dd">
-            <a href="enroll.html">Enroll</a>
-            <a href="become-teacher.html">Become an Educator</a>
+          <div class="card">
+            <h3>General enquiries</h3>
+            <p>Questions about URWA, events, partnerships and community initiatives.</p>
           </div>
-        </details>
 
-        <a href="contact.html" aria-current="page">Contact</a>
-      </nav>
+          <div class="card">
+            <h3>Educator enquiries</h3>
+            <p>For those interested in contributing as an educator.</p>
+          </div>
 
-      <div class="acts">
-        <a class="btn gold" href="portal/student/index.html">Join Us</a>
+        </div>
+      </div>
 
-        <button
-          id="burger"
-          type="button"
-          aria-label="Open navigation"
-          aria-controls="nav"
-          aria-expanded="false"
-        >☰</button>
+      <!-- RIGHT ENQUIRY FORM -->
+      <div class="card contact-form-card">
+        <h2>Send an enquiry</h2>
+
+        <p>
+          Complete the form below and our team will review your message.
+        </p>
+
+        <form class="form contact-form" data-urwa-enquiry="contact">
+
+          <label>
+            Full name
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              required
+            >
+          </label>
+
+          <label>
+            Email address
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label>
+            Phone / WhatsApp
+            <input
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+            >
+          </label>
+
+          <label>
+            Enquiry type
+            <select name="type">
+              <option>General enquiry</option>
+              <option>Programme information</option>
+              <option>Enrolment</option>
+              <option>Events</option>
+              <option>Teaching opportunity</option>
+            </select>
+          </label>
+
+          <label class="full">
+            Message
+            <textarea name="message" rows="4" required placeholder="How can we help you?"></textarea>
+          </label>
+
+          <button class="btn gold" type="submit">
+            Submit enquiry
+          </button>
+
+        </form>
+
+        <p class="form-note">
+          Please do not include passwords, payment details or other
+          highly sensitive personal information in your enquiry.
+        </p>
       </div>
 
     </div>
-  </header>
+  </section>
 
-  <main id="main">
+</main>
 
-    <!-- PAGE HERO -->
-    <section class="page-hero">
-      <div class="wrap">
+<!-- SLIM FOOTER -->
+<footer class="contact-footer">
+  <div class="wrap">
+    <div class="copy">
+      © <span id="yr"></span> Urwatul Wuthqaa (URWA).
+      The Firmest Handhold.
+    </div>
+  </div>
+</footer>
 
-        <h2>We’d love to hear from you.</h2>
-        <p class="lead">
-          For questions about programmes, enrolment, events, partnerships
-          or teaching opportunities, send an enquiry to the URWA team.
-        </p>
+<div id="toast" role="status" aria-live="polite"></div>
 
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section>
-      <div class="wrap two">
-
-        <!-- LEFT: CONTACT INFORMATION -->
-        <div>
-          <h2>Get in touch</h2>
-
-          <p>
-            Use the enquiry form to tell us what you need help with.
-            Your message will be submitted to URWA for review, and our team
-            will contact you using the details you provide.
-          </p>
-
-          <div class="contact-list">
-
-            <div class="card">
-              <h3>Programme enquiries</h3>
-              <p>Ask about Qur’an Halaqa, Tajweed, Tafseer and Hifdh Hub.</p>
-            </div>
-
-            <div class="card">
-              <h3>General enquiries</h3>
-              <p>Questions about URWA, events, partnerships and community initiatives.</p>
-            </div>
-
-            <div class="card">
-              <h3>Educator enquiries</h3>
-              <p>For those interested in contributing as an educator.</p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- RIGHT: ENQUIRY FORM -->
-        <div class="card">
-
-          <h2>Send an enquiry</h2>
-
-          <form
-            class="form" data-urwa-enquiry="contact"
-          >
-
-            <label>
-              Full name
-              <input
-                type="text"
-                name="name"
-                autocomplete="name"
-                required
-              >
-            </label>
-
-            <label>
-              Email address
-              <input
-                type="email"
-                name="email"
-                autocomplete="email"
-                required
-              >
-            </label>
-
-            <label>
-              Phone / WhatsApp
-              <input
-                type="tel"
-                name="phone"
-                autocomplete="tel"
-              >
-            </label>
-
-            <label>
-              Enquiry type
-              <select name="type">
-                <option>General enquiry</option>
-                <option>Programme information</option>
-                <option>Enrolment</option>
-                <option>Events</option>
-                <option>Teaching opportunity</option>
-              </select>
-            </label>
-
-            <label class="full">
-              Message
-              <textarea name="message" rows="5" required></textarea>
-            </label>
-
-            <button class="btn gold" type="submit">
-              Submit enquiry
-            </button>
-
-          </form>
-
-          <p class="form-note">
-            Please do not include passwords, payment details or other
-            highly sensitive personal information in your enquiry.
-          </p>
-
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <script src="js/navigation.js" defer></script>
-  <script src="js/main.js" defer></script>
+<!-- JAVASCRIPT -->
+<script src="js/navigation.js" defer></script>
+<script src="js/main.js" defer></script>
 <script type="module" src="js/public-forms.js"></script>
 
-
-<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
 </body>
 </html>
