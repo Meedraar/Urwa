@@ -100,3 +100,19 @@ pre,code{max-width:100%;overflow-x:auto}
 @media(hover:none){
   .card:hover,.btn:hover{transform:none}
 }
+
+/* Compact mobile navigation for the Story, Mission and Events pages */
+.mobile-menu-toggle{display:none}
+@media(max-width:760px){
+  .navbar{height:auto!important;min-height:66px!important;position:relative;z-index:200}
+  .navbar .nav-inner{width:calc(100% - 28px)!important;min-height:66px!important;height:auto!important;display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;padding:8px 0!important}
+  .navbar .brand{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;flex:1 1 auto!important}
+  .navbar .brand-logo{display:block!important;width:44px!important;height:44px!important;max-width:44px!important;flex:0 0 44px!important;object-fit:contain!important}
+  .navbar .brand-name{font-size:clamp(14px,4vw,17px)!important;line-height:1.15!important;white-space:nowrap!important}
+  .navbar .brand-tagline{font-size:8px!important;letter-spacing:1.25px!important;white-space:nowrap!important}
+  .navbar .mobile-menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important;border:1px solid var(--border,#e8e9e1)!important;border-radius:9px!important;background:#fff!important;color:var(--green,#0e4a40)!important;font-size:25px!important;line-height:1!important;cursor:pointer!important}
+  .navbar .nav-links{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;max-height:calc(100vh - 90px)!important;overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:10px 18px 16px!important;background:#fff!important;border-top:1px solid var(--border,#e8e9e1)!important;border-bottom:1px solid var(--border,#e8e9e1)!important;box-shadow:0 12px 24px rgba(8,55,47,.13)!important;font-size:14px!important}
+  .navbar .nav-links.is-open{display:flex!important}
+  .navbar .nav-links>a{display:flex!important;align-items:center!important;min-height:46px!important;padding:9px 5px!important;border-bottom:1px solid rgba(8,55,47,.07)!important}
+  .navbar .nav-links .join-button{justify-content:center!important;margin-top:10px!important;border:0!important}
+}
