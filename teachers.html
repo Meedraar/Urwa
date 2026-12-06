@@ -753,5 +753,43 @@
 
 
 <link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+<script>
+(() => {
+  const header = document.querySelector(".site-header, .navbar, header");
+  if (!header) return;
+  const nav = header.querySelector("#nav, #mainNav, .nav-links, nav");
+  const toggle = header.querySelector("#burger, #menuToggle, .mobile-menu-toggle");
+  if (!nav || !toggle || toggle.dataset.urwaBound === "true") return;
+  toggle.dataset.urwaBound = "true";
+  nav.id = nav.id || "urwaMobileNavigation";
+  toggle.setAttribute("aria-controls", nav.id);
+  const close = () => {
+    nav.classList.remove("open", "is-open");
+    document.body.classList.remove("urwa-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+    toggle.textContent = "☰";
+  };
+  const open = () => {
+    nav.classList.add("open");
+    document.body.classList.add("urwa-menu-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close navigation");
+    toggle.textContent = "×";
+  };
+  toggle.addEventListener("click", () => nav.classList.contains("open") || nav.classList.contains("is-open") ? close() : open());
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) close();
+  });
+  nav.querySelectorAll("details > summary").forEach(summary => {
+    summary.addEventListener("click", () => {
+      const current = summary.parentElement;
+      nav.querySelectorAll("details[open]").forEach(item => { if (item !== current) item.removeAttribute("open"); });
+    });
+  });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 760) close(); });
+})();
+</script>
 </body>
 </html>
