@@ -469,5 +469,15 @@ document.addEventListener('click',function(event){
 </script>
 
 <link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+<script>
+(() => {
+ const close=()=>document.body.classList.remove("menu-open");
+ document.addEventListener("click",event=>{
+  if(!document.body.classList.contains("menu-open"))return;
+  if(!event.target.closest(".sidebar")&&!event.target.closest(".menu-btn"))close();
+ });
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+})();
+</script>
 </body>
 </html>
