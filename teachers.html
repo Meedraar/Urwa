@@ -4,7 +4,7 @@
 <title>Our Ablas | URWA</title>
 <meta name="description" content="Meet the Ablas of Urwatul Wuthqa through portraits inspired by the meanings of their names.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="/css/urwa-theme.css?v=10"><link rel="stylesheet" href="/css/urwa-unified.css?v=4">
 <style>
 :root{--portrait-cream:#f6eddd;--portrait-green:#062f29;--portrait-gold:#d9a63b}
@@ -18,7 +18,7 @@ html,body{margin:0;background:var(--portrait-cream)}
 .abla-rim{position:absolute;inset:7px;border:2px solid rgba(255,230,166,.95);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(4,48,40,.65);pointer-events:none}
 .abla-plaque{position:static;z-index:2;box-sizing:border-box;width:100%;height:112px;min-height:112px;padding:7px 5px;display:flex;flex-direction:column;flex-shrink:0;justify-content:center;align-items:center;text-align:center;color:#fff0c8;background:linear-gradient(180deg,#064337,#021f1a);border:2px solid var(--portrait-gold);border-radius:14px 14px 22px 22px;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:visible}
 .abla-name{box-sizing:border-box;flex:0 0 35px;width:100%;height:35px;min-height:35px;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
-.abla-arabic{box-sizing:border-box;display:block;flex:0 0 20px;width:100%;height:20px;min-height:20px;margin-top:3px;color:#f0ce80;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:15px;line-height:20px;text-align:center;direction:rtl;unicode-bidi:isolate;white-space:normal;visibility:visible;opacity:1;overflow:visible}
+.abla-arabic{box-sizing:border-box;display:flex;flex:0 0 25px;width:100%;height:25px;min-height:25px;margin-top:2px;padding:0 2px;color:#f7d98e;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:17px;font-weight:600;line-height:25px;align-items:center;justify-content:center;text-align:center;direction:rtl;unicode-bidi:isolate;white-space:normal;visibility:visible;opacity:1;overflow:visible;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .abla-meaning{box-sizing:border-box;flex:0 0 24px;width:98%;height:24px;min-height:24px;margin-top:4px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:9px;line-height:1.25;letter-spacing:.1px;text-align:center;overflow:hidden}
 @media(max-width:1200px){.abla-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.abla-medallion{width:min(100%,190px)}}
 @media(max-width:900px){.abla-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
@@ -72,6 +72,17 @@ const educators = [
   function getNameArtwork(name) {
     const key = name.toLowerCase().replace(/[^a-z]/g, "");
     const art = {
+      // Explicit Arabic spellings/transliterations for every educator whose label was blank.
+      aisha: { arabic:"عائشة", motif:"flower", caption:"A graceful bloom.", label:"A graceful bloom", colors:["#123e38","#d9a9c2"] },
+      aishahassan: { arabic:"عائشة حسن", motif:"flower", caption:"A graceful bloom.", label:"A graceful bloom", colors:["#123e38","#d9a9c2"] },
+      aishaniqabi: { arabic:"عائشة", motif:"flower", caption:"A graceful bloom.", label:"A graceful bloom", colors:["#123e38","#d9a9c2"] },
+      ayan: { arabic:"أَيَان", motif:"sunrise", caption:"A sunrise — new beginnings, hope and possibility.", label:"A new dawn", colors:["#493324","#e9b76a"] },
+      sahlan: { arabic:"سَهْلَان", motif:"grain", caption:"Golden grain — nourishment, generosity and growth.", label:"Nourishment & growth", colors:["#35452b","#e5c47a"] },
+      malyun: { arabic:"مَلْيُون", motif:"water", caption:"Flowing water — calm, movement and renewal.", label:"Calm & renewal", colors:["#0b3044","#91c9d1"] },
+      nasteha: { arabic:"نَاسْتِهَا", motif:"gem", caption:"A precious gem — value, sincerity and clarity.", label:"Sincerity & clarity", colors:["#183c4b","#8dc8c2"] },
+      nuhaila: { arabic:"نُهَيْلَة", motif:"star", caption:"A guiding star — hope, direction and aspiration.", label:"Hope & direction", colors:["#183b49","#e9c66c"] },
+      ubah: { arabic:"أُبَة", motif:"cloud", caption:"A soft cloud — gentleness and quiet grace.", label:"Gentleness & grace", colors:["#315b61","#f4eee1"] },
+      nasia: { arabic:"نَاسِيَا", motif:"flower", caption:"A flowering bloom — beauty and flourishing.", label:"Beauty & flourishing", colors:["#17483d","#d8a2a6"] },
       asmaa: { arabic:"أسماء", motif:"lantern", caption:"Loftiness and nobility — a lantern of knowledge and guidance.", label:"Light, guidance & nobility", colors:["#062f29","#d9a63b"] },
       warda: { arabic:"وردة", motif:"rose", caption:"A rose — beauty, softness and strength.", label:"A rose of beauty & strength", colors:["#082f29","#d64c59"] },
       noor: { arabic:"نور", motif:"lantern", caption:"Light and clarity — a symbol of guidance and hope.", label:"Light, guidance & clarity", colors:["#062f29","#e8b94e"] },
