@@ -7,16 +7,22 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="/css/urwa-theme.css?v=10"><link rel="stylesheet" href="/css/urwa-unified.css?v=4">
 <style>
-:root{--portrait-cream:#f6eddd;--portrait-green:#07382f;--portrait-gold:#d9a63b}
+:root{--portrait-cream:#f6eddd;--portrait-green:#062f29;--portrait-gold:#d9a63b}
 html,body{margin:0;background:var(--portrait-cream)}
 .site-header{position:relative}
 .abla-gallery{min-height:100vh;padding:30px clamp(16px,3vw,42px) 54px;background:var(--portrait-cream)}
-.abla-grid{width:min(100%,1240px);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
-.abla-portrait{display:flex;justify-content:center;align-items:center;min-width:0;margin:0;padding:12px;background:#fffaf0;border:1px solid rgba(190,145,55,.42);border-radius:18px;box-shadow:0 5px 16px rgba(48,38,15,.07);overflow:hidden}
-.abla-portrait img{display:block;width:min(100%,238px);aspect-ratio:1;height:auto;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(37,29,12,.13))}
-@media(max-width:1000px){.abla-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
-@media(max-width:700px){.abla-gallery{padding:20px 14px 34px}.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.abla-portrait{padding:8px;border-radius:14px}.abla-portrait img{width:min(100%,210px)}}
-@media(max-width:380px){.abla-grid{grid-template-columns:1fr}.abla-portrait img{width:min(100%,230px)}}
+.abla-grid{width:min(100%,1320px);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.abla-card{min-width:0;display:flex;align-items:center;justify-content:center;padding:12px;background:linear-gradient(145deg,#fffaf0,#f4ead8);border:1px solid rgba(190,145,55,.55);border-radius:18px;box-shadow:0 7px 18px rgba(48,38,15,.09)}
+.abla-medallion{position:relative;width:min(100%,270px);aspect-ratio:1;border-radius:50%;isolation:isolate}
+.abla-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;border:7px solid var(--portrait-gold);box-shadow:inset 0 0 0 4px #fff1c9,0 5px 16px rgba(25,30,19,.2)}
+.abla-rim{position:absolute;inset:8px;border:2px solid rgba(255,230,166,.95);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(4,48,40,.65);pointer-events:none}
+.abla-plaque{position:absolute;z-index:2;left:4%;right:4%;bottom:3%;min-height:34%;padding:12px 12px 13px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff0c8;background:linear-gradient(180deg,#064337,#021f1a);border:2px solid var(--portrait-gold);border-radius:16px 16px 25px 25px;box-shadow:0 5px 12px rgba(0,0,0,.24)}
+.abla-name{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(16px,1.55vw,23px);line-height:1.15}
+.abla-arabic{font-family:serif;color:#f0ce80;font-size:clamp(15px,1.4vw,20px);line-height:1.3;margin-top:3px}
+.abla-meaning{font-family:Georgia,serif;font-size:clamp(9px,.85vw,12px);line-height:1.25;letter-spacing:.15px;margin-top:5px;max-width:98%}
+@media(max-width:1050px){.abla-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.abla-medallion{width:min(100%,250px)}}
+@media(max-width:700px){.abla-gallery{padding:20px 14px 34px}.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.abla-card{padding:8px;border-radius:14px}.abla-medallion{width:100%}.abla-plaque{padding:9px 7px 10px;min-height:37%}.abla-name{font-size:clamp(14px,3.3vw,18px)}.abla-arabic{font-size:15px}.abla-meaning{font-size:9px}}
+@media(max-width:380px){.abla-grid{grid-template-columns:1fr}.abla-medallion{width:min(100%,260px)}}
 </style></head><body>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="index.html" aria-label="URWA home"><img src="assets/logo.jpg" alt="URWA logo"><span><b>URWA</b><small>URWATUL WUTHQAA</small></span></a>
@@ -108,72 +114,61 @@ const educators = [
     return art[key] || art[matchedKey] || { arabic:"", motif:"flower", caption:"A symbolic floral portrait created for her URWA profile.", label:"A graceful bloom", colors:["#123e34","#d9b76a"] };
   }
 
-  function makeNamePortrait(name, artwork) {
-    const [base, gold] = artwork.colors;
-    const drawings = {
-      rose: `<g transform="translate(120 105)"><path d="M0 25 C-8 52 -13 68 -4 91 M-4 63 C-34 43 -42 57 -12 75 M-4 75 C24 48 40 62 3 87" fill="none" stroke="#9cbd79" stroke-width="6" stroke-linecap="round"/><path d="M0 12 C-48 8 -43 -31 -13 -29 C-35 -58 2 -70 16 -39 C38 -62 61 -28 32 -10 C63 10 30 39 8 19 C-12 43 -44 30 -25 8Z" fill="#c92f48" stroke="#f4b1a4" stroke-width="3"/><path d="M0 -22 C-18 -7 -10 11 7 12 C27 0 17 -20 0 -22Z" fill="#f47a78"/></g>`,
-      lantern: `<g transform="translate(120 104)" stroke="#e7bd62" stroke-width="4" stroke-linejoin="round"><path d="M-22 -42 Q0 -65 22 -42 L17 -28 H-17Z" fill="#d9a33e"/><path d="M-17 -28 H17 L29 39 Q0 57 -29 39Z" fill="#f2c45d" fill-opacity=".25"/><path d="M-12 -22 V32 M0 -25 V39 M12 -22 V32" stroke="#f6df9b" stroke-width="2"/><path d="M-29 39 Q0 55 29 39 L18 52 H-18Z" fill="#d9a33e"/><path d="M0 -65 V-78 M-7 -78 H7" fill="none"/></g>`,
-      moon: `<g><path d="M146 45 C85 43 70 126 123 154 C157 172 195 147 197 112 C177 132 143 124 132 99 C120 75 131 55 146 45Z" fill="#f1d58d" stroke="#fff0c8" stroke-width="3"/><g fill="#f6d88d"><path d="M65 65l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M190 47l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><circle cx="82" cy="139" r="3"/><circle cx="177" cy="166" r="3"/></g></g>`,
-      stars: `<g fill="#f3cf79" stroke="#fff0bd" stroke-width="1.5"><path d="M75 55l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/><path d="M157 45l6 17 17 6-17 6-6 17-6-17-17-6 17-6z"/><path d="M175 128l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M105 143l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M127 89L158 68 175 143 105 143 127 89Z" fill="none" stroke="#d4ad55" stroke-width="2"/></g>`,
-      herb: `<g transform="translate(120 110)" fill="#78a95e" stroke="#d6e5a9" stroke-width="2"><path d="M0 75 Q-7 5 0 -49" fill="none" stroke="#b5c77d" stroke-width="5"/><ellipse cx="-22" cy="-24" rx="15" ry="31" transform="rotate(-42 -22 -24)"/><ellipse cx="23" cy="-40" rx="15" ry="32" transform="rotate(42 23 -40)"/><ellipse cx="-25" cy="20" rx="14" ry="28" transform="rotate(-55 -25 20)"/><ellipse cx="25" cy="3" rx="14" ry="28" transform="rotate(52 25 3)"/><circle cx="0" cy="-54" r="9" fill="#f3e5b6"/></g>`,
-      palm: `<g transform="translate(120 110)"><path d="M-5 80 Q8 24 0 -20 L14 80Z" fill="#d1a15b"/><g fill="#8eae68" stroke="#c8d59a" stroke-width="2"><path d="M0 -20 Q-75 -76 -82 -26 Q-35 -34 0 -20Z"/><path d="M0 -20 Q-50 -100 -20 -103 Q-5 -60 0 -20Z"/><path d="M0 -20 Q15 -108 40 -92 Q25 -52 0 -20Z"/><path d="M0 -20 Q85 -76 82 -26 Q35 -34 0 -20Z"/><path d="M0 -20 Q60 -55 72 0 Q30 -12 0 -20Z"/></g></g>`,
-      blossom: `<g transform="translate(120 104)" fill="#fff0db" stroke="#e6c98b" stroke-width="2"><ellipse cy="-30" rx="17" ry="31"/><ellipse cy="-30" rx="17" ry="31" transform="rotate(72)"/><ellipse cy="-30" rx="17" ry="31" transform="rotate(144)"/><ellipse cy="-30" rx="17" ry="31" transform="rotate(216)"/><ellipse cy="-30" rx="17" ry="31" transform="rotate(288)"/><circle r="13" fill="#e5ae43"/></g>`,
-      pearl: `<g transform="translate(120 111)"><path d="M-65 18 Q-38 76 0 80 Q38 76 65 18 L42 -17 H-42Z" fill="#b6a78b" stroke="#ead7ad" stroke-width="4"/><path d="M-65 18 Q0 -8 65 18 Q42 46 0 48 Q-42 46 -65 18Z" fill="#e8dcc5" stroke="#fff4df" stroke-width="3"/><circle cx="0" cy="-4" r="27" fill="#f4ead9" stroke="#fff" stroke-width="4"/><circle cx="-9" cy="-14" r="8" fill="#fff" opacity=".8"/></g>`,
-      lion: `<g transform="translate(120 106)"><circle r="53" fill="#b87837" stroke="#f0c56d" stroke-width="5"/><circle r="37" fill="#f1d59a"/><path d="M-29 -5 Q-20 -34 0 -23 Q20 -34 29 -5 L22 25 Q0 43 -22 25Z" fill="#e6b75e"/><circle cx="-13" cy="-3" r="4" fill="#39291d"/><circle cx="13" cy="-3" r="4" fill="#39291d"/><path d="M-8 13 Q0 22 8 13" fill="none" stroke="#39291d" stroke-width="4" stroke-linecap="round"/><path d="M-39 -39l-8 -22 25 12 M39 -39l8 -22 -25 12" fill="#c88b4b" stroke="#f0c56d" stroke-width="4"/></g>`,
-      crown: `<g transform="translate(120 109)"><path d="M-67 33 L-80 -26 -35 1 0 -50 35 1 80 -26 67 33Z" fill="#e7b63f" stroke="#ffe29a" stroke-width="5" stroke-linejoin="round"/><path d="M-67 42 H67 V56 H-67Z" fill="#c58a2d"/><circle cx="-80" cy="-26" r="8" fill="#f6d987"/><circle cy="-50" r="9" fill="#f6d987"/><circle cx="80" cy="-26" r="8" fill="#f6d987"/><circle cx="-26" cy="12" r="7" fill="#db6670"/><circle cx="26" cy="12" r="7" fill="#7fb7c4"/></g>`,
-      water: `<g transform="translate(120 109)" fill="none" stroke="#75c7d4" stroke-width="10" stroke-linecap="round"><path d="M-78 18 Q-45 -12 -12 18 T54 18 T105 18"/><path d="M-88 48 Q-55 18 -22 48 T44 48 T100 48" stroke="#d3edf0" stroke-width="6"/><path d="M-22 -25 Q-4 -62 12 -25 Q25 0 -5 7 Q-32 4 -22 -25Z" fill="#8bd4e0" stroke="#d7f2ef" stroke-width="3"/></g>`,
-      tree: `<g transform="translate(120 110)"><path d="M-10 77 L-5 4 H12 L18 77Z" fill="#986b3f"/><g fill="#6eaa65" stroke="#b5cf8d" stroke-width="3"><circle cx="0" cy="-27" r="35"/><circle cx="-27" cy="-4" r="27"/><circle cx="27" cy="-4" r="27"/><circle cx="0" cy="8" r="28"/></g><g fill="#d7e3a3"><circle cx="-14" cy="-36" r="5"/><circle cx="18" cy="-12" r="4"/><circle cx="-30" cy="2" r="4"/></g></g>`,
-      daisy: `<g transform="translate(120 105)" fill="#fff2dc" stroke="#e8d3a4" stroke-width="2"><ellipse cy="-32" rx="13" ry="29"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(45)"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(90)"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(135)"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(180)"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(225)"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(270)"/><ellipse cy="-32" rx="13" ry="29" transform="rotate(315)"/><circle r="17" fill="#eeb84e"/></g>`,
-      dove: `<g transform="translate(120 108)" fill="#f4efe3" stroke="#d5c8a8" stroke-width="3"><path d="M-60 8 Q-40 -18 -8 -7 Q10 -58 48 -43 Q30 -19 21 -5 Q63 -8 75 17 Q39 35 3 21 Q-18 49 -50 33Z"/><path d="M-5 -6 Q-42 -68 -58 -36 Q-45 -5 -5 14Z" fill="#fffaf0"/><path d="M47 -43 L65 -51 L55 -34Z" fill="#e4ad43"/><circle cx="42" cy="-24" r="3" fill="#274238" stroke="none"/></g>`,
-      sunrise: `<g transform="translate(120 120)"><path d="M-78 30 A78 78 0 0 1 78 30Z" fill="#e8ae58"/><path d="M-92 30 H92" stroke="#f6e3b7" stroke-width="5"/><g stroke="#f3c76f" stroke-width="5" stroke-linecap="round"><path d="M0 -84 V-65 M-65 -55 L-51 -42 M65 -55 L51 -42 M-88 0 H-69 M88 0 H69"/></g><path d="M-95 49 Q-40 30 0 49 T95 49" fill="none" stroke="#9ec2a2" stroke-width="5"/></g>`,
-      laurel: `<g transform="translate(120 110)" fill="none" stroke="#d9b65f" stroke-width="5"><path d="M-56 63 Q-105 -4 -39 -67 Q-5 -80 0 -73 Q-5 5 -56 63Z"/><path d="M56 63 Q105 -4 39 -67 Q5 -80 0 -73 Q5 5 56 63Z"/><g fill="#9eb879" stroke="#d9b65f" stroke-width="2"><ellipse cx="-42" cy="35" rx="10" ry="22" transform="rotate(-45 -42 35)"/><ellipse cx="-55" cy="0" rx="10" ry="22" transform="rotate(-30 -55 0)"/><ellipse cx="-42" cy="-34" rx="10" ry="22" transform="rotate(-15 -42 -34)"/><ellipse cx="42" cy="35" rx="10" ry="22" transform="rotate(45 42 35)"/><ellipse cx="55" cy="0" rx="10" ry="22" transform="rotate(30 55 0)"/><ellipse cx="42" cy="-34" rx="10" ry="22" transform="rotate(15 42 -34)"/></g></g>`,
-      lily: `<g transform="translate(120 107)" fill="#fff8e9" stroke="#e8d5ad" stroke-width="3"><path d="M0 28 Q-49 -10 -26 -49 Q-4 -38 0 28Z"/><path d="M0 28 Q49 -10 26 -49 Q4 -38 0 28Z"/><path d="M0 28 Q-28 -45 0 -66 Q28 -45 0 28Z"/><path d="M0 28 Q-60 13 -58 -19 Q-24 -25 0 28Z"/><path d="M0 28 Q60 13 58 -19 Q24 -25 0 28Z"/><path d="M0 28 V86" fill="none" stroke="#8ab16d" stroke-width="6"/><circle cy="13" r="9" fill="#e4b34e"/></g>`,
-      spring: `<g transform="translate(120 108)"><path d="M0 85 Q-8 25 0 -5" stroke="#91b66d" stroke-width="6" fill="none"/><g fill="#e9a6a0" stroke="#f4d4b7" stroke-width="2"><circle cx="-28" cy="-26" r="17"/><circle cx="-28" cy="-26" r="7" fill="#e6bd64"/><circle cx="28" cy="-5" r="17"/><circle cx="28" cy="-5" r="7" fill="#e6bd64"/><circle cx="0" cy="-54" r="18"/><circle cx="0" cy="-54" r="7" fill="#e6bd64"/></g><path d="M0 42 Q-43 9 -48 36 Q-25 57 0 42 M0 54 Q35 15 48 36 Q30 64 0 54" fill="#83a96d"/></g>`,
-      lotus: `<g transform="translate(120 117)" fill="#d8a9c2" stroke="#f2d8e5" stroke-width="3"><path d="M0 31 Q-64 -5 -48 -55 Q-14 -40 0 31Z"/><path d="M0 31 Q64 -5 48 -55 Q14 -40 0 31Z"/><path d="M0 31 Q-35 -55 0 -75 Q35 -55 0 31Z"/><path d="M-55 36 Q-20 0 0 36 Q20 0 55 36 Q0 73 -55 36Z" fill="#a96f96"/></g>`,
-      olive: `<g transform="translate(120 105)" fill="#93aa62" stroke="#d4d59a" stroke-width="2"><path d="M-65 58 Q0 0 65 -65" fill="none" stroke="#b8a56a" stroke-width="5"/><ellipse cx="-38" cy="26" rx="12" ry="25" transform="rotate(-45 -38 26)"/><ellipse cx="-9" cy="4" rx="12" ry="25" transform="rotate(40 -9 4)"/><ellipse cx="20" cy="-25" rx="12" ry="25" transform="rotate(-45 20 -25)"/><ellipse cx="43" cy="-49" rx="12" ry="25" transform="rotate(40 43 -49)"/><ellipse cx="4" cy="34" rx="8" ry="13" fill="#b4a65c"/></g>`,
-      grain: `<g transform="translate(120 105)" stroke="#e4c06e" stroke-width="4" fill="#d7b76b"><path d="M0 86 Q-3 5 0 -60" fill="none"/><g><ellipse cx="-14" cy="-42" rx="8" ry="17" transform="rotate(-40 -14 -42)"/><ellipse cx="14" cy="-53" rx="8" ry="17" transform="rotate(40 14 -53)"/><ellipse cx="-15" cy="-13" rx="8" ry="17" transform="rotate(-40 -15 -13)"/><ellipse cx="15" cy="-25" rx="8" ry="17" transform="rotate(40 15 -25)"/><ellipse cx="-13" cy="16" rx="8" ry="17" transform="rotate(-40 -13 16)"/></g></g>`,
-      flower: `<g transform="translate(120 106)" fill="#e9a8a6" stroke="#f5d5c5" stroke-width="3"><ellipse cy="-29" rx="15" ry="30"/><ellipse cy="-29" rx="15" ry="30" transform="rotate(60)"/><ellipse cy="-29" rx="15" ry="30" transform="rotate(120)"/><ellipse cy="-29" rx="15" ry="30" transform="rotate(180)"/><ellipse cy="-29" rx="15" ry="30" transform="rotate(240)"/><ellipse cy="-29" rx="15" ry="30" transform="rotate(300)"/><circle r="14" fill="#edbd55"/></g>`,
-      sun: `<g transform="translate(120 108)" fill="#f0c45f" stroke="#ffe6a1" stroke-width="3"><circle r="43"/><g stroke="#f0c45f" stroke-width="8" stroke-linecap="round"><path d="M0 -70 V-88 M0 70 V88 M-70 0 H-88 M70 0 H88 M-50 -50 L-64 -64 M50 50 L64 64 M50 -50 L64 -64 M-50 50 L-64 64"/></g><circle r="25" fill="#ffe5a0"/></g>`,
-      butterfly: `<g transform="translate(120 105)" stroke="#f2d7df" stroke-width="3"><path d="M0 0 Q-75 -88 -68 -16 Q-48 30 0 7 Q48 30 68 -16 Q75 -88 0 0Z" fill="#c69ac2"/><path d="M0 0 Q-60 18 -42 70 Q-8 79 0 10 Q8 79 42 70 Q60 18 0 0Z" fill="#e3b7d1"/><path d="M0 -4 V54 M0 -4 Q-25 -47 -35 -38 M0 -4 Q25 -47 35 -38" fill="none" stroke="#f6e9d6" stroke-width="5"/></g>`,
-      gem: `<g transform="translate(120 105)"><path d="M-55 -25 L-25 -57 H25 L55 -25 0 65Z" fill="#72c4c1" stroke="#d5f0e9" stroke-width="5"/><path d="M-55 -25 H55 L0 65Z" fill="#2f8f91"/><path d="M-25 -57 L-10 -25 0 65 25 -57 M-55 -25 L0 -25 55 -25" fill="none" stroke="#d5f0e9" stroke-width="3"/></g>`,
-      star: `<g transform="translate(120 105)" fill="#f1c96e" stroke="#fff0bb" stroke-width="3"><path d="M0 -70 L17 -20 68 0 17 18 0 70 -18 18 -68 0 -18 -20Z"/><path d="M-58 -50 L-50 -30 -30 -22 -50 -14 -58 6 -66 -14 -86 -22 -66 -30Z" opacity=".8"/><circle cx="58" cy="47" r="8"/></g>`,
-      cloud: `<g transform="translate(120 110)" fill="#f3eee1" stroke="#d4e3dc" stroke-width="4"><path d="M-65 36 Q-87 5 -55 -10 Q-47 -49 -7 -39 Q20 -72 45 -37 Q83 -39 84 0 Q105 35 69 48 H-43Z"/><path d="M-50 62 Q0 47 50 62" fill="none" stroke="#9bc4c5" stroke-width="6"/></g>`
-    };
-    const safeName = String(name).replace(/[<>&"]/g, "");
-    const arabic = artwork.arabic || "";
-    const label = artwork.label.replace(/[<>&"]/g, "");
-    const motif = drawings[artwork.motif] || drawings.flower;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
-      <defs><radialGradient id="bg"><stop stop-color="${artwork.colors[1]}" stop-opacity=".25"/><stop offset="1" stop-color="${base}"/></radialGradient><linearGradient id="panel" x2="0" y2="1"><stop stop-color="#0b3b31"/><stop offset="1" stop-color="#031f1b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>
-      <circle cx="160" cy="160" r="151" fill="#d9a63b"/><circle cx="160" cy="160" r="145" fill="#fff0c8"/><circle cx="160" cy="160" r="139" fill="url(#bg)"/>
-      <circle cx="160" cy="160" r="127" fill="none" stroke="#e6bc62" stroke-width="2"/><circle cx="160" cy="160" r="119" fill="none" stroke="#fff0c8" stroke-opacity=".45"/>
-      <path d="M34 160 Q160 22 286 160 Q160 298 34 160Z" fill="none" stroke="#e7c36f" stroke-opacity=".2"/>
-      <circle cx="160" cy="137" r="84" fill="${gold}" opacity=".14" filter="url(#glow)"/>
-      ${motif}
-      <path d="M25 207 Q160 185 295 207 V287 Q160 315 25 287Z" fill="url(#panel)" stroke="#d9a63b" stroke-width="2"/>
-      <path d="M42 210 Q160 190 278 210" fill="none" stroke="#f1d28a" stroke-opacity=".7"/>
-      <text x="160" y="232" text-anchor="middle" fill="#fff0c8" font-family="Georgia,serif" font-size="24" font-weight="bold">${safeName.slice(0,22)}</text>
-      <text x="160" y="255" text-anchor="middle" fill="#f0d18a" font-family="serif" font-size="19">${arabic}</text>
-      <text x="160" y="278" text-anchor="middle" fill="#fff0c8" font-family="Georgia,serif" font-size="10" letter-spacing=".7">${label.slice(0, 30)}</text>
-      <g fill="#f0d18a"><path d="M45 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M275 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
-    <\/svg>`;
-    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-  }
 
-  function getInitials(name) {
-    return name
-      .replace(/\s*\([^)]*\)/g, "")
-      .split(/\s+/)
-      .filter(Boolean)
-      .map(word => word[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
+  const PHOTO = {
+    lantern:"https://ramadanportal.com/images/cards/card-bg-1.png",
+    rose:"https://images.unsplash.com/photo-1596654524120-2a72f7e335ee?auto=format&fit=crop&w=900&q=85",
+    dove:"https://images.unsplash.com/photo-1768195355020-751b8f3e6799?auto=format&fit=crop&w=900&q=85",
+    olive:"https://images.unsplash.com/photo-1720135495217-0433fb291ad1?auto=format&fit=crop&w=900&q=85",
+    night:"https://images.unsplash.com/photo-1722935972213-789c75d0199f?auto=format&fit=crop&w=900&q=85",
+    tree:"https://images.unsplash.com/photo-1647183214475-a0d1d5a2893a?auto=format&fit=crop&w=900&q=85",
+    sunrise:"https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI1LTA2L3NyLWltYWdlLTIzMDUyNS1udDE4LXMtMTUxLmpwZw.jpg",
+    lavender:"https://images.unsplash.com/photo-1724605948220-ed4db553972d?auto=format&fit=crop&w=900&q=85",
+    book:"https://koala.sh/api/image/v2-gq5eg-hlvq6.jpg?dream=&height=832&width=1216",
+    water:"https://images5.alphacoders.com/544/thumb-1920-544042.jpg"
+  };
+  function photoFor(artwork) {
+    const motif=artwork.motif;
+    if(motif==="rose") return PHOTO.rose;
+    if(motif==="lantern") return PHOTO.lantern;
+    if(motif==="moon"||motif==="stars"||motif==="star") return PHOTO.night;
+    if(motif==="herb"||motif==="blossom"||motif==="daisy"||motif==="lily"||motif==="flower"||motif==="spring"||motif==="lotus") return PHOTO.lavender;
+    if(motif==="palm"||motif==="sunrise"||motif==="sun"||motif==="laurel"||motif==="grain") return PHOTO.sunrise;
+    if(motif==="pearl"||motif==="gem") return PHOTO.olive;
+    if(motif==="dove"||motif==="cloud") return PHOTO.dove;
+    if(motif==="olive") return PHOTO.olive;
+    if(motif==="tree") return PHOTO.tree;
+    if(motif==="water") return PHOTO.water;
+    if(motif==="lion"||motif==="crown") return PHOTO.lantern;
+    return PHOTO.book;
   }
-
-  
-const grid=document.getElementById("ablaGrid");
-function renderAblas(names){grid.replaceChildren();names.forEach(name=>{const figure=document.createElement("figure");figure.className="abla-portrait";const portrait=document.createElement("img");const artwork=getNameArtwork(name);portrait.src=makeNamePortrait(name,artwork);portrait.alt=name+": "+artwork.label;portrait.loading="lazy";portrait.decoding="async";figure.appendChild(portrait);grid.appendChild(figure);});}
-renderAblas(educators);
+  const grid=document.getElementById("ablaGrid");
+  function renderAblas(names){
+    grid.replaceChildren();
+    names.forEach(name=>{
+      const artwork=getNameArtwork(name);
+      const card=document.createElement("article");
+      card.className="abla-card";
+      const medallion=document.createElement("div");
+      medallion.className="abla-medallion";
+      const photo=document.createElement("img");
+      photo.className="abla-photo";
+      photo.src=photoFor(artwork);
+      photo.alt="Photographic motif for "+name;
+      photo.loading="lazy";
+      photo.decoding="async";
+      photo.onerror=()=>{photo.onerror=null;photo.src=PHOTO.lavender;};
+      const rim=document.createElement("span");rim.className="abla-rim";
+      const plaque=document.createElement("div");plaque.className="abla-plaque";
+      const title=document.createElement("div");title.className="abla-name";title.textContent=name;
+      const arabic=document.createElement("div");arabic.className="abla-arabic";arabic.textContent=artwork.arabic||"";
+      const meaning=document.createElement("div");meaning.className="abla-meaning";meaning.textContent=artwork.label;
+      plaque.append(title,arabic,meaning);
+      medallion.append(photo,rim,plaque);
+      card.appendChild(medallion);
+      grid.appendChild(card);
+    });
+  }
+  renderAblas(educators);
 </script><script src="js/navigation.js" defer></script><script src="js/main.js" defer></script>
 </body></html>
