@@ -784,18 +784,18 @@
     const arabic = artwork.arabic || "";
     const label = artwork.label.replace(/[<>&"]/g, "");
     const motif = drawings[artwork.motif] || drawings.flower;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380">
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
       <defs><radialGradient id="bg"><stop stop-color="${artwork.colors[1]}" stop-opacity=".25"/><stop offset="1" stop-color="${base}"/></radialGradient><linearGradient id="panel" x2="0" y2="1"><stop stop-color="#0b3b31"/><stop offset="1" stop-color="#031f1b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>
       <circle cx="160" cy="160" r="151" fill="#d9a63b"/><circle cx="160" cy="160" r="145" fill="#fff0c8"/><circle cx="160" cy="160" r="139" fill="url(#bg)"/>
       <circle cx="160" cy="160" r="127" fill="none" stroke="#e6bc62" stroke-width="2"/><circle cx="160" cy="160" r="119" fill="none" stroke="#fff0c8" stroke-opacity=".45"/>
       <path d="M34 160 Q160 22 286 160 Q160 298 34 160Z" fill="none" stroke="#e7c36f" stroke-opacity=".2"/>
       <circle cx="160" cy="137" r="84" fill="${gold}" opacity=".14" filter="url(#glow)"/>
       ${motif}
-      <path d="M25 276 Q160 246 295 276 V350 Q160 375 25 350Z" fill="url(#panel)" stroke="#d9a63b" stroke-width="2"/>
-      <path d="M42 279 Q160 255 278 279" fill="none" stroke="#f1d28a" stroke-opacity=".7"/>
-      <text x="160" y="306" text-anchor="middle" fill="#fff0c8" font-family="Georgia,serif" font-size="24" font-weight="bold">${safeName.slice(0,22)}</text>
-      <text x="160" y="331" text-anchor="middle" fill="#f0d18a" font-family="serif" font-size="19">${arabic}</text>
-      <text x="160" y="350" text-anchor="middle" fill="#fff0c8" font-family="Georgia,serif" font-size="10" letter-spacing=".7">${label.slice(0, 30)}</text>
+      <path d="M25 207 Q160 185 295 207 V287 Q160 315 25 287Z" fill="url(#panel)" stroke="#d9a63b" stroke-width="2"/>
+      <path d="M42 210 Q160 190 278 210" fill="none" stroke="#f1d28a" stroke-opacity=".7"/>
+      <text x="160" y="232" text-anchor="middle" fill="#fff0c8" font-family="Georgia,serif" font-size="24" font-weight="bold">${safeName.slice(0,22)}</text>
+      <text x="160" y="255" text-anchor="middle" fill="#f0d18a" font-family="serif" font-size="19">${arabic}</text>
+      <text x="160" y="278" text-anchor="middle" fill="#fff0c8" font-family="Georgia,serif" font-size="10" letter-spacing=".7">${label.slice(0, 30)}</text>
       <g fill="#f0d18a"><path d="M45 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M275 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
     <\/svg>`;
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
