@@ -115,32 +115,44 @@ const educators = [
   }
 
 
-  const PHOTO = {
-    lantern:"https://ramadanportal.com/images/cards/card-bg-1.png",
-    rose:"https://images.unsplash.com/photo-1596654524120-2a72f7e335ee?auto=format&fit=crop&w=900&q=85",
-    dove:"https://images.unsplash.com/photo-1768195355020-751b8f3e6799?auto=format&fit=crop&w=900&q=85",
-    olive:"https://images.unsplash.com/photo-1720135495217-0433fb291ad1?auto=format&fit=crop&w=900&q=85",
-    night:"https://images.unsplash.com/photo-1722935972213-789c75d0199f?auto=format&fit=crop&w=900&q=85",
-    tree:"https://images.unsplash.com/photo-1647183214475-a0d1d5a2893a?auto=format&fit=crop&w=900&q=85",
-    sunrise:"https://www.ntla9awfbladna.ma/01JVQ5RAM22G8R71N61ZE1TCVR.webp",
-    lavender:"https://images.unsplash.com/photo-1724605948220-ed4db553972d?auto=format&fit=crop&w=900&q=85",
-    book:"https://images.unsplash.com/photo-1720135495217-0433fb291ad1?auto=format&fit=crop&w=900&q=85",
-    water:"https://images.unsplash.com/photo-1647183214475-a0d1d5a2893a?auto=format&fit=crop&w=900&q=85"
+  // Each educator has her own original portrait file, matched by her full name.
+  const PORTRAITS = {
+    "rayhannah": "assets/abla-portraits/rayhannah.webp",
+    "aishahassan": "assets/abla-portraits/aisha-hassan.webp",
+    "amina": "assets/abla-portraits/amina.webp",
+    "ayan": "assets/abla-portraits/ayan.webp",
+    "aishaniqabi": "assets/abla-portraits/aisha-niqabi.webp",
+    "fauzia": "assets/abla-portraits/fauzia.webp",
+    "maryamyunnus": "assets/abla-portraits/maryam-yunnus.webp",
+    "rabiah": "assets/abla-portraits/rabiah.webp",
+    "sameerabishar": "assets/abla-portraits/sameera-bishar.webp",
+    "sameera": "assets/abla-portraits/sameera.webp",
+    "zeituna": "assets/abla-portraits/zeituna.webp",
+    "fahima": "assets/abla-portraits/fahima.webp",
+    "asmaaiman": "assets/abla-portraits/asmaa-iman.webp",
+    "maryamamer": "assets/abla-portraits/maryam-amer.webp",
+    "sahlan": "assets/abla-portraits/sahlan.webp",
+    "zainabkassim": "assets/abla-portraits/zainab-kassim.webp",
+    "aminabora": "assets/abla-portraits/amina-bora.webp",
+    "hafswa": "assets/abla-portraits/hafswa.webp",
+    "shariffa": "assets/abla-portraits/shariffa.webp",
+    "malyun": "assets/abla-portraits/malyun.webp",
+    "hawahaidar": "assets/abla-portraits/hawa-haidar.webp",
+    "warda": "assets/abla-portraits/warda.webp",
+    "thuraiya": "assets/abla-portraits/thuraiya.webp",
+    "azra": "assets/abla-portraits/azra.webp",
+    "ibtisam": "assets/abla-portraits/ibtisam.webp",
+    "latwifa": "assets/abla-portraits/latwifa.webp",
+    "nasteha": "assets/abla-portraits/nasteha.webp",
+    "asmaaabubakar": "assets/abla-portraits/asmaa-abubakar.webp",
+    "nuhaila": "assets/abla-portraits/nuhaila.webp",
+    "hafsaelmi": "assets/abla-portraits/hafsa-elmi.webp",
+    "ubah": "assets/abla-portraits/ubah.webp",
+    "nasia": "assets/abla-portraits/nasia.webp"
   };
-  function photoFor(artwork) {
-    const motif=artwork.motif;
-    if(motif==="rose") return PHOTO.rose;
-    if(motif==="lantern") return PHOTO.lantern;
-    if(motif==="moon"||motif==="stars"||motif==="star") return PHOTO.night;
-    if(motif==="herb"||motif==="blossom"||motif==="daisy"||motif==="lily"||motif==="flower"||motif==="spring"||motif==="lotus") return PHOTO.lavender;
-    if(motif==="palm"||motif==="sunrise"||motif==="sun"||motif==="laurel"||motif==="grain") return PHOTO.sunrise;
-    if(motif==="pearl"||motif==="gem") return PHOTO.olive;
-    if(motif==="dove"||motif==="cloud") return PHOTO.dove;
-    if(motif==="olive") return PHOTO.olive;
-    if(motif==="tree") return PHOTO.tree;
-    if(motif==="water") return PHOTO.water;
-    if(motif==="lion"||motif==="crown") return PHOTO.lantern;
-    return PHOTO.book;
+  function portraitFor(name) {
+    const key = name.toLowerCase().replace(/[^a-z]/g, "");
+    return PORTRAITS[key] || "assets/abla-portraits/warda.webp";
   }
   const grid=document.getElementById("ablaGrid");
   function renderAblas(names){
@@ -153,11 +165,11 @@ const educators = [
       medallion.className="abla-medallion";
       const photo=document.createElement("img");
       photo.className="abla-photo";
-      photo.src=photoFor(artwork);
-      photo.alt="Photographic motif for "+name;
+      photo.src=portraitFor(name);
+      photo.alt="Unique name-inspired portrait for "+name;
       photo.loading="lazy";
       photo.decoding="async";
-      photo.onerror=()=>{photo.onerror=null;photo.src=PHOTO.lavender;};
+      photo.onerror=()=>{photo.remove();};
       const rim=document.createElement("span");rim.className="abla-rim";
       const plaque=document.createElement("div");plaque.className="abla-plaque";
       const title=document.createElement("div");title.className="abla-name";title.textContent=name;
