@@ -35,10 +35,11 @@ Existing department records were renamed in place where the mapping was clear so
 ## Edge Function
 `send-department-staff-invitation` is deployed with JWT verification. It only sends an invitation when the caller is an approved admin and the invitation has already been approved.
 
-## Frontend work on feature branch
-- Department sign-in now expects the `department_member` role and routes to the existing department workspace.
-- The department workspace rejects student and teacher roles; admin access remains available.
-- Dashboard markup and visual styling were not redesigned.
+## Frontend status
+- The department sign-in, workspace and operations pages are now present in the repository's `main` branch.
+- Department sign-in expects the `department_member` role and routes to the department workspace.
+- The workspace rejects student and teacher roles; administrator access remains available.
+- Department operations UI is present, but separate-account end-to-end permission tests are still outstanding.
 
 ## Remaining integration work
 - Add department-head invitation form and admin invitation review/send controls to the department workspace.
@@ -47,8 +48,8 @@ Existing department records were renamed in place where the mapping was clear so
 - Add project creation, receiving-head approval, project messaging and project task controls to the department workspace.
 - Run authenticated end-to-end tests for all four roles and all account statuses before merging or deploying.
 
-## Safety note
-The Supabase schema and Edge Function changes are live. The website has not been deployed. The frontend changes are isolated on `feature/urwa-roles-admissions-collaboration`.
+## Deployment note
+The Supabase schema and Edge Function changes are live. The public website and department pages are deployed through the Vercel project linked to `Meedraar/Urwa` on `main`. The older feature-branch status in earlier project notes is superseded by the current deployment.
 
 ## Operations workflow UI
 
