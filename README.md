@@ -58,9 +58,9 @@ These are live database counts, not a recommended launch dataset. Confirm the ac
 1. **Finish the Admin workspace.** Attendance, Assignments, Fees, Timetable, Communication, Reports, Library, Programmes and Homework pages still need their database workflows, validation and permission checks. Several currently load only the shared navigation shell.
 2. **Complete mobile QA.** The public pages and all four portal areas need real-device checks. Stylesheet versions are inconsistent across pages; do not assume the whole site is mobile-ready.
 3. **Run role-based end-to-end tests.** Test student, educator, department member, administrator and super-administrator flows using separate accounts, including pending, approved and declined states.
-4. **Resolve Supabase security warnings.** The Security Advisor reports public execution grants on security-definer functions, anonymous-access policy warnings and disabled leaked-password protection. Review and remediate these before real student data is used.
+4. **Finish Supabase security review.** Anonymous execution has been revoked from the nine flagged security-definer functions; authenticated app access is preserved for the eight application functions, and the internal RLS helper is not executable by browser roles. Admin assignment creation and timetable management policies have also been corrected. The remaining Security Advisor anonymous-policy warnings need per-policy validation (many inspected policies are already restricted to `authenticated`, while public enquiry submission and active department directory reads are intentional). Enable leaked-password protection in the Supabase Auth dashboard before launch.
 5. **Finish Auth configuration.** Verify the production Site URL, redirect allowlist, email confirmation, password-reset redirects and a reliable email delivery provider.
-6. **Make database setup reproducible.** The live database has 40 recorded migrations, but this repository currently contains only 10 migration SQL source files. `supabase-schema.sql` is an initial schema, not a complete rebuild of the live database. Recover and commit the missing migration sources before relying on a fresh-project restore.
+6. **Make database setup reproducible.** The live database has 40 recorded migrations; the repository now includes the source for the security/admin policy migration applied on 9 December 2026, but historical migration sources are still incomplete. `supabase-schema.sql` is an initial schema, not a complete rebuild of the live database. Recover and commit the missing migration sources before relying on a fresh-project restore.
 7. **Confirm operational content.** Approve educator profiles and portraits, assign educators to halaqas, publish class timetables, confirm programme descriptions and fees, and verify contact and event information.
 8. **Publish legal and support information.** Add approved Privacy Policy, Terms of Use, safeguarding / student-data handling guidance and a monitored contact channel.
 9. **Complete release checks.** Test every public form, sign-in, sign-out, password reset, protected route, storage upload/view, error state, keyboard navigation and mobile menu on production.
@@ -75,7 +75,7 @@ These are live database counts, not a recommended launch dataset. Confirm the ac
 
 ## Repository notes
 
-- `supabase/migrations/` contains the migration SQL currently committed to source control.
+- `supabase/migrations/` contains the migration SQL currently committed to source control, including `20261209090000_security_and_admin_policy_fixes.sql`.
 - `supabase-schema.sql` is retained as the initial schema reference only.
 - `supabase-live-hardening.sql` is a historical hardening script. Do not rerun it blindly against the live database.
 - The event media upload utility and its dependency manifest are isolated in `assets/URWA_Events_Supabase_Upload_Pack/`. Its local `.env` must remain untracked and private.
