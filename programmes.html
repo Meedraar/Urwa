@@ -674,7 +674,44 @@
         scroll-behavior: auto;
       }
     }
-  </style>
+   
+/* Mobile layout aligned with the URWA phone reference */
+@media(max-width:760px){
+  .site-header{position:sticky;top:0;z-index:500}
+  .site-header .header-inner{min-height:78px!important;height:auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;padding:9px 0!important}
+  .site-header .brand{min-width:0!important;flex:1 1 auto!important;gap:10px!important}
+  .site-header .brand img{width:48px!important;height:48px!important;flex:0 0 48px!important}
+  .site-header .brand-name{font-size:20px!important;letter-spacing:1.5px!important;white-space:nowrap}
+  .site-header .brand-tagline{font-size:9px!important;letter-spacing:1.5px!important;white-space:nowrap}
+  .site-header .header-cta{display:none!important}
+  .site-header .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;margin-left:auto!important;padding:0!important;border:1px solid var(--border)!important;border-radius:10px!important;background:#fff!important;font-size:25px!important;line-height:1!important}
+  .site-header .main-nav{display:flex!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;z-index:601!important;width:min(84vw,340px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:86px 22px 28px!important;background:#fff!important;box-shadow:-18px 0 40px rgba(9,55,47,.16)!important;transform:translateX(110%)!important;visibility:hidden!important;transition:transform .25s ease,visibility .25s ease!important}
+  .site-header .main-nav.open{transform:translateX(0)!important;visibility:visible!important}
+  .site-header .main-nav>a,.site-header .main-nav .nav-dropdown>summary{display:flex!important;align-items:center!important;min-height:50px!important;padding:12px 5px!important;border-bottom:1px solid var(--border)!important;color:var(--green)!important;font-size:15px!important}
+  .site-header .main-nav .nav-dropdown{width:100%!important}
+  .site-header .main-nav .dropdown-menu{position:static!important;min-width:0!important;margin:2px 0 8px 12px!important;padding:5px 8px!important;border:0!important;border-left:2px solid var(--gold)!important;border-radius:0!important;box-shadow:none!important;background:#fbf6e9!important}
+  .site-header .main-nav .dropdown-menu a{padding:10px!important;font-size:14px!important}
+  .urwa-mobile-backdrop{position:fixed;inset:0;z-index:600;background:rgba(5,30,26,.48);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .urwa-mobile-backdrop.is-visible{opacity:1;visibility:visible}
+  body.urwa-menu-open{overflow:hidden}
+  .hero{padding:42px 17px!important}
+  .hero h1{font-size:clamp(30px,8vw,38px)!important}
+  .hero-description{font-size:15px!important;line-height:1.8!important}
+  .section{padding:36px 0!important}
+  .section-heading{padding-inline:4px}
+  .section-heading h2{font-size:clamp(27px,7vw,35px)!important}
+  .section-heading p{font-size:15px!important;line-height:1.8!important}
+  .programme-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+  .programme-card{min-height:0!important;padding:28px 22px!important;border-radius:17px!important}
+  .programme-card h3{font-size:25px!important}
+  .programme-card p{font-size:15px!important;line-height:1.8!important}
+  .programme-link{font-size:14px!important;padding-top:18px!important}
+  .study-grid,.experience-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header .main-nav,.urwa-mobile-backdrop{transition:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -852,27 +889,49 @@
 </main>
 
 <script>
-  // Mobile navigation
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("mainNav");
+  if (!header || !toggle || !nav) return;
 
-  menuToggle.addEventListener("click", function () {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "×" : "☰";
-  });
+  const backdrop = document.createElement("div");
+  backdrop.className = "urwa-mobile-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.appendChild(backdrop);
 
-  // Close mobile menu after selecting a navigation link
-  mainNav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
-    });
+  const closeMenu = () => {
+    nav.classList.remove("open");
+    backdrop.classList.remove("is-visible");
+    document.body.classList.remove("urwa-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+    toggle.textContent = "☰";
+  };
+  const openMenu = () => {
+    nav.classList.add("open");
+    backdrop.classList.add("is-visible");
+    document.body.classList.add("urwa-menu-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close navigation");
+    toggle.textContent = "×";
+  };
+
+  toggle.addEventListener("click", () => {
+    nav.classList.contains("open") ? closeMenu() : openMenu();
   });
+  backdrop.addEventListener("click", closeMenu);
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMenu();
+  });
+})();
 </script>
 
 
-<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+<link rel="stylesheet" href="/css/urwa-unified.css?v=3">
 </body>
 </html>

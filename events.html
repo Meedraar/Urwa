@@ -537,6 +537,7 @@ main {
       <a href="contact.html">Contact</a>
       <a href="enroll.html" class="join-button">Join Us</a>
     </nav>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="urwaMobileNav" aria-expanded="false">☰</button>
   </div>
 </header>
 
@@ -630,6 +631,39 @@ if (year) year.textContent = new Date().getFullYear();
 </script>
 <script type="module" src="js/events-gallery.js"></script>
 
-<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+<link rel="stylesheet" href="/css/urwa-unified.css?v=2">
+<script data-mobile-navigation-shared>
+(() => {
+  const header = document.querySelector(".navbar");
+  const nav = header?.querySelector(".nav-links");
+  const toggle = header?.querySelector(".mobile-menu-toggle");
+  if (!header || !nav || !toggle || toggle.dataset.bound === "true") return;
+  toggle.dataset.bound = "true";
+  const close = () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+    toggle.textContent = "☰";
+  };
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    toggle.textContent = open ? "×" : "☰";
+  });
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) close();
+  });
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") close();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) close();
+  });
+})();
+</script>
 </body>
 </html>
