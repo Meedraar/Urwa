@@ -87,3 +87,58 @@ input,select,textarea{max-width:100%;font-size:16px}
   .site-header .brand small,.navbar .brand-tagline{font-size:7px;letter-spacing:.8px}
   .site-header .brand img,.navbar .brand-logo{width:42px;height:42px;flex-basis:42px}
 }
+
+
+/* URWA PUBLIC NAVIGATION — one responsive pattern across every public page */
+@media (max-width: 760px) {
+  header.site-header, .navbar.site-header { position: sticky; top: 0; z-index: 1000; background: #fff; }
+  header.site-header .bar, .navbar.site-header .nav-inner {
+    width: calc(100% - 28px); min-height: 66px; height: auto; margin-inline: auto;
+    display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 0;
+  }
+  header.site-header .brand, .navbar.site-header .brand {
+    min-width: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 8px;
+  }
+  header.site-header .brand img, .navbar.site-header .brand-logo, .navbar.site-header .brand img {
+    width: 42px; height: 42px; max-width: 42px; flex: 0 0 42px; object-fit: contain;
+  }
+  header.site-header .brand b, .navbar.site-header .brand-name { font-size: 17px; line-height: 1.1; white-space: nowrap; }
+  header.site-header .brand small { font-size: 7px; letter-spacing: .8px; white-space: nowrap; }
+  header.site-header .acts { display:flex; align-items:center; gap:8px; margin-left:auto; }
+  header.site-header .acts > a { display:none !important; }
+  header.site-header #burger {
+    display:inline-flex !important; align-items:center; justify-content:center;
+    width:44px; height:44px; min-width:44px; min-height:44px; padding:0;
+    border:1px solid #e7dfd1; border-radius:10px; background:#fff;
+    color:#0e4a40; font-size:25px; line-height:1; cursor:pointer;
+  }
+  header.site-header #nav {
+    display:none; position:absolute; top:100%; left:0; right:0; z-index:1001;
+    width:100%; max-height:calc(100dvh - 76px); overflow-y:auto;
+    flex-direction:column; align-items:stretch; gap:0; padding:8px 18px 16px;
+    margin:0; background:#fff; border-top:1px solid #e7dfd1;
+    box-shadow:0 14px 28px rgba(8,55,47,.14);
+  }
+  header.site-header #nav.open { display:flex !important; }
+  header.site-header #nav > a, header.site-header #nav > details {
+    display:flex; flex-direction:column; align-items:stretch; width:100%;
+    min-height:46px; padding:0; border-bottom:1px solid rgba(8,55,47,.09);
+  }
+  header.site-header #nav > a { justify-content:center; padding:10px 6px; }
+  header.site-header #nav summary {
+    display:flex; align-items:center; justify-content:space-between;
+    min-height:46px; padding:10px 6px; cursor:pointer;
+  }
+  header.site-header #nav .dd {
+    position:static; display:none; width:100%; min-width:0; margin:0; padding:4px 0 8px 12px;
+    border:0; border-radius:0; box-shadow:none; background:#fbf6e9;
+  }
+  header.site-header #nav details[open] .dd { display:grid; }
+  header.site-header #nav .dd a { display:flex; min-height:42px; align-items:center; padding:9px 10px; white-space:normal; }
+  header.site-header #nav a, header.site-header #nav summary { font-size:15px; color:#0e4a40; }
+}
+@media (min-width: 761px) {
+  header.site-header #burger { display:none !important; }
+  header.site-header #nav { display:flex; }
+}
