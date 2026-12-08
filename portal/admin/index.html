@@ -1,15 +1,55 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>URWA Administration Portal</title><link rel="stylesheet" href="../../css/admin.css">  <link rel="stylesheet" href="/css/urwa-theme.css?v=7">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>URWA Administration Portal</title><link rel="stylesheet" href="../../css/admin.css"><link rel="stylesheet" href="/css/urwa-theme.css?v=7">
+<style>
+body.admin-overview{background:#f8f5eb;color:#143f38;overflow-x:hidden}
+body.admin-overview .staff-shell{grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+body.admin-overview .staff-sidebar{padding:26px 18px;background:linear-gradient(180deg,#104b40,#0b3d35);gap:22px}
+body.admin-overview .brand{padding:0 8px 22px}body.admin-overview .brand img{width:54px;height:54px;border-radius:14px}
+body.admin-overview .brand strong{font-size:21px}
+body.admin-overview .staff-nav{gap:7px}body.admin-overview .staff-nav a{padding:13px 14px;border-radius:12px;font-size:14px}
+body.admin-overview .nav-label{color:#e8c56c;font-size:10px;margin:10px 0 3px}
+body.admin-overview .staff-main{min-width:0;background:#f8f5eb}
+body.admin-overview .topbar{height:78px;padding:0 clamp(22px,3vw,48px);background:#fffcf4;border-bottom:1px solid #e8dfce;position:relative}
+body.admin-overview .topbar-title{font-size:19px;color:#123f37}body.admin-overview .topbar-sub{font-size:13px}
+body.admin-overview .content{width:min(100%,1500px);margin:0 auto;padding:30px clamp(22px,3vw,48px) 42px}
+body.admin-overview .page-heading{margin:0 0 20px}
+body.admin-overview .page-heading .eyebrow{display:inline-block;color:#967328;font-size:10px;font-weight:800;letter-spacing:1.7px;margin-bottom:9px}
+body.admin-overview .page-heading h1{font-family:Georgia,serif;font-size:clamp(26px,2.3vw,34px);line-height:1.15;margin:0 0 7px;color:#104b40}
+body.admin-overview .page-heading p{font-size:14px;color:#68766f;margin:0}
+body.admin-overview .welcome{margin:0 0 20px;padding:25px 30px;min-height:132px;border-radius:20px;background:linear-gradient(115deg,#0c4037,#126454);box-shadow:0 14px 35px #0d41371f}
+body.admin-overview .welcome h2{font-family:Georgia,serif;font-size:clamp(21px,2vw,27px);margin:0 0 9px}
+body.admin-overview .welcome p{font-size:14px;line-height:1.65;max-width:720px;color:#e8f1ed}
+body.admin-overview .arabic{font-size:clamp(22px,2.2vw,31px);color:#f2d17b}
+body.admin-overview .grid{gap:16px}
+body.admin-overview .stat{padding:20px 21px;min-height:174px;border-radius:17px;border:1px solid #e9e1d3;box-shadow:0 8px 24px #27362d0b;transition:transform .2s,box-shadow .2s}
+body.admin-overview .stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px #27362d17}
+body.admin-overview .stat-icon{width:42px;height:42px;margin-bottom:13px;background:#e4f0e9;color:#0e5145}
+body.admin-overview .stat-label{font-size:12px;color:#718078}body.admin-overview .stat-value{font-size:25px;margin:6px 0;color:#104b40}body.admin-overview .stat-note{font-size:12px;color:#78847e}
+body.admin-overview .section-title{font-family:Georgia,serif;font-size:22px;margin:27px 0 14px;color:#104b40}
+body.admin-overview .panel{padding:20px;border-radius:17px;border:1px solid #e9e1d3;box-shadow:0 8px 24px #27362d0a}
+body.admin-overview .panel h3{font-family:Georgia,serif;font-size:17px;color:#104b40}
+body.admin-overview .feature-list{gap:8px;margin-top:14px}
+body.admin-overview .feature{padding:11px 13px;border-radius:11px;background:#f5f0e5;color:#52665e;font-size:13px;line-height:1.45}
+body.admin-overview .feature b{color:#0e5145;min-width:22px}
+body.admin-overview #security{margin-top:16px!important;padding:20px 22px}
+body.admin-overview #security .panel-head{margin-bottom:12px}
+body.admin-overview #security .panel-head p{margin:6px 0 0;max-width:850px;font-size:13px;line-height:1.55}
+body.admin-overview .tag.gold{background:#fff4d9;color:#88641d}
+body.admin-overview .btn{border-radius:11px;padding:12px 18px;background:#0e5145}
+body.admin-overview .btn-outline{background:#fff;color:#0e5145;border-color:#d8b65c}
+body.admin-overview .sidebar-bottom{margin-top:auto}
+@media(max-width:1050px){body.admin-overview .staff-shell{grid-template-columns:235px minmax(0,1fr)}body.admin-overview .content{padding:24px 22px 34px}body.admin-overview .stat{min-height:160px;padding:17px}}
+@media(max-width:760px){body.admin-overview .staff-shell{display:block}body.admin-overview .staff-sidebar{position:relative;left:auto;top:auto;bottom:auto;width:100%;padding:16px;gap:14px}body.admin-overview .staff-sidebar .brand{padding-bottom:13px}body.admin-overview .staff-sidebar .staff-nav{grid-template-columns:repeat(2,minmax(0,1fr))}body.admin-overview .staff-sidebar .nav-label{grid-column:1/-1}body.admin-overview .staff-sidebar .sidebar-bottom{margin-top:0}body.admin-overview .topbar{height:66px;padding:0 16px}body.admin-overview .content{padding:20px 15px 30px}body.admin-overview .welcome{padding:20px;min-height:0;flex-direction:column;align-items:flex-start;gap:10px}body.admin-overview .grid-3,body.admin-overview .grid-2{grid-template-columns:1fr}body.admin-overview .stat{min-height:0}body.admin-overview .section-title{font-size:20px;margin:23px 0 12px}body.admin-overview #security .panel-head{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body class="admin-overview"><div class="staff-shell">
 <aside class="staff-sidebar"><div class="brand"><img src="../../assets/logo.jpg" alt="URWA"><div><strong>URWA</strong><small>ADMIN PORTAL</small></div></div>
 <nav class="staff-nav"><div class="nav-label">Administration</div><a class="active" href="index.html"><span class="nav-icon">⌂</span>Portal Home</a><a href="login.html"><span class="nav-icon">↪</span>Administrator Login</a><div class="nav-label">System overview</div><a href="#management"><span class="nav-icon">▦</span>What you manage</a><a href="#security"><span class="nav-icon">♢</span>Access & security</a><a href="../departments/department-tracker.html"><span class="nav-icon">◎</span>Department Tracker</a><a href="../departments/operations.html"><span class="nav-icon">◇</span>Projects & approvals</a></nav>
 <div class="sidebar-bottom"><a href="../../index.html">⌂ Main URWA Website</a></div></aside>
-<main class="staff-main"><header class="topbar"><div><div class="topbar-title">URWA Administration</div><div class="topbar-sub">Central management portal</div></div><div class="topbar-right"><a class="btn btn-outline" href="login.html">Admin Sign In</a></div></header>
+<main class="staff-main"><header class="topbar"><div><div class="topbar-title">URWA Administration</div><div class="topbar-sub">Central management portal</div></div><div class="topbar-right"><a class="btn btn-outline" href="login.html">Admin Sign In</a></div></header><div class="content"><div class="page-heading"><span class="eyebrow">CENTRAL MANAGEMENT</span><h1>Administration Portal</h1><p>Central oversight for URWA’s learning community.</p></div>
 <section class="welcome"><div><h2>Welcome to URWA Administration</h2><p>Manage the academy's people, programmes and learning operations through one secure administrative workspace.</p></div><div class="arabic" lang="ar" dir="rtl">وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى</div></section>
 <div class="grid grid-3"><article class="stat"><div class="stat-icon">♙</div><span class="stat-label">Students</span><strong class="stat-value">Manage</strong><span class="stat-note">Admissions, profiles and allocations</span></article><article class="stat"><div class="stat-icon">♧</div><span class="stat-label">Ablas & Teachers</span><strong class="stat-value">Oversee</strong><span class="stat-note">Approval and halaqa assignments</span></article><article class="stat"><div class="stat-icon">◎</div><span class="stat-label">Halaqas</span><strong class="stat-value">32</strong><span class="stat-note">Central halaqa administration</span></article></div>
 <h2 class="section-title" id="management">Administration responsibilities</h2><div class="grid grid-2"><section class="panel"><h3>People & halaqa management</h3><div class="feature-list"><div class="feature"><b>01</b><span>Review and approve student applications.</span></div><div class="feature"><b>02</b><span>Approve Abla accounts and assign teaching responsibilities.</span></div><div class="feature"><b>03</b><span>Allocate students to the correct halaqa and Abla.</span></div></div></section><section class="panel"><h3>Academic oversight</h3><div class="feature-list"><div class="feature"><b>04</b><span>Monitor attendance across all halaqas.</span></div><div class="feature"><b>05</b><span>Review learning progress and assignment activity.</span></div><div class="feature"><b>06</b><span>Publish announcements and prepare reports.</span></div></div></section></div>
 <section class="panel" id="security" style="margin-top:18px"><div class="panel-head"><div><h3>Secure administrator access</h3><p>The administrator portal is not part of the public website navigation. Admin accounts must be created or authorised by the platform owner.</p></div><span class="tag gold">Restricted access</span></div><a class="btn" href="login.html">Continue to Admin Login →</a></section>
-</div></main></div>
-<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+</div></div></main></div>
 </body></html>
