@@ -7,13 +7,16 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="/css/urwa-theme.css?v=10"><link rel="stylesheet" href="/css/urwa-unified.css?v=4">
 <style>
-:root{--portrait-cream:#f6eddd}html,body{margin:0;background:var(--portrait-cream)}.site-header{position:relative}
-.abla-gallery{min-height:100vh;padding:34px clamp(16px,3vw,44px) 60px;background:var(--portrait-cream)}
-.abla-grid{width:min(100%,1320px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,3vw,42px);row-gap:clamp(22px,3vw,38px);align-items:start}
-.abla-portrait{display:flex;justify-content:center;align-items:center;min-width:0;margin:0}
-.abla-portrait img{display:block;width:min(100%,390px);aspect-ratio:1;height:auto;object-fit:contain;filter:drop-shadow(0 8px 7px rgba(37,29,12,.15))}
-@media(max-width:760px){.abla-gallery{padding:22px 14px 38px}.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
-@media(max-width:420px){.abla-grid{grid-template-columns:1fr}.abla-portrait img{width:min(100%,340px)}}
+:root{--portrait-cream:#f6eddd;--portrait-green:#07382f;--portrait-gold:#d9a63b}
+html,body{margin:0;background:var(--portrait-cream)}
+.site-header{position:relative}
+.abla-gallery{min-height:100vh;padding:30px clamp(16px,3vw,42px) 54px;background:var(--portrait-cream)}
+.abla-grid{width:min(100%,1240px);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.abla-portrait{display:flex;justify-content:center;align-items:center;min-width:0;margin:0;padding:12px;background:#fffaf0;border:1px solid rgba(190,145,55,.42);border-radius:18px;box-shadow:0 5px 16px rgba(48,38,15,.07);overflow:hidden}
+.abla-portrait img{display:block;width:min(100%,238px);aspect-ratio:1;height:auto;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(37,29,12,.13))}
+@media(max-width:1000px){.abla-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(max-width:700px){.abla-gallery{padding:20px 14px 34px}.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.abla-portrait{padding:8px;border-radius:14px}.abla-portrait img{width:min(100%,210px)}}
+@media(max-width:380px){.abla-grid{grid-template-columns:1fr}.abla-portrait img{width:min(100%,230px)}}
 </style></head><body>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="index.html" aria-label="URWA home"><img src="assets/logo.jpg" alt="URWA logo"><span><b>URWA</b><small>URWATUL WUTHQAA</small></span></a>
