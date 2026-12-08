@@ -1,7 +1,7 @@
 import { supabase } from './supabase.js';
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me, profile, departments=[], memberships=[], people=[], tasks=[], meetings=[], documents=[], admin=false;
+let me, profile, departments=[], memberships=[], people=[], tasks=[], meetings=[], documents=[], goals=[], reports=[], admin=false;
 const active = m => ['active','renewal_pending','under_review','renewed'].includes(m.membership_status);
 const access = id => admin || memberships.some(m=>m.department_id===id&&active(m));
 const lead = id => admin || memberships.some(m=>m.department_id===id&&active(m)&&m.department_positions?.is_leadership);
@@ -22,28 +22,28 @@ function renderDocuments(){
  $('documentList').innerHTML=documents.map(d=>{const url=/^https?:\/\//i.test(d.document_url)?d.document_url:'#';return '<article class="dt-task-row"><div class="dt-meta">'+esc(d.category)+' · '+esc(departments.find(x=>x.id===d.department_id)?.name||'Department')+'</div><h3>'+esc(d.title)+'</h3>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open resource ↗</a></article>';}).join('')||'<div class="dt-empty">No resources have been added yet.</div>';
 }
 function renderSummary(){
- const activeGoals=window.__dtGoals||[];
+ const activeGoals=goals;
  $('statDepartments').textContent=admin?departments.length:available().length;
  $('statGoals').textContent=activeGoals.filter(g=>g.status!=='completed').length;
- $('statReports').textContent=window.__dtReportCount??'—';
- $('statPending').textContent=window.__dtPendingCount??'—';
+ $('statReports').textContent=reports.length;
+ $('statPending').textContent=reports.filter(r=>r.status==='submitted').length;
  const perf=$('departmentPerformance');
  if(perf)perf.innerHTML=available().map(d=>{const ds=tasks.filter(t=>t.department_id===d.id);const pct=ds.length?Math.round(ds.filter(t=>t.status==='completed').length/ds.length*100):0;return '<div style="margin:10px 0"><div class="dt-inline"><strong>'+esc(d.name)+'</strong><span class="dt-muted">'+pct+'% tasks completed · '+ds.length+' tasks</span></div><div class="dt-progress"><span style="width:'+pct+'%"></span></div></div>';}).join('')||'<div class="dt-empty">Performance will appear when departments have tasks.</div>';
 }
 async function loadExtended(){
  const ids=available().map(d=>d.id);
  if(!ids.length){renderDepartments();renderTasks();renderMeetings();renderDocuments();renderSummary();return;}
- const [t,a,m,docs,memberRows]=await Promise.all([
+ const [t,a,m,docs,memberRows,g,r]=await Promise.all([
   supabase.from('department_tasks').select('*').in('department_id',ids).order('created_at',{ascending:false}),
   supabase.from('department_task_assignees').select('*'),
   supabase.from('department_meetings').select('*').in('department_id',ids).order('meeting_date',{ascending:false}),
   supabase.from('department_documents').select('*').in('department_id',ids).order('created_at',{ascending:false}),
   supabase.from('department_memberships').select('profile_id').in('department_id',ids)
  ]);
- for(const x of [t,a,m,docs,memberRows])if(x.error)throw x.error;
+ for(const x of [t,a,m,docs,memberRows,g,r])if(x.error)throw x.error;
  const taskIds=(t.data||[]).map(x=>x.id), assignees=(a.data||[]).filter(x=>taskIds.includes(x.task_id));
  tasks=(t.data||[]).map(x=>({...x,department_task_assignees:assignees.filter(y=>y.task_id===x.id)}));
- meetings=m.data||[];documents=docs.data||[];
+ meetings=m.data||[];documents=docs.data||[];goals=g.data||[];reports=r.data||[];
  const peopleIds=[...new Set([...(memberRows.data||[]).map(x=>x.profile_id),me.id])];
  const p=await supabase.from('profiles').select('id,full_name').in('id',peopleIds);
  people=p.error?[]:(p.data||[]);
