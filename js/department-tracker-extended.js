@@ -38,7 +38,9 @@ async function loadExtended(){
   supabase.from('department_task_assignees').select('*'),
   supabase.from('department_meetings').select('*').in('department_id',ids).order('meeting_date',{ascending:false}),
   supabase.from('department_documents').select('*').in('department_id',ids).order('created_at',{ascending:false}),
-  supabase.from('department_memberships').select('profile_id').in('department_id',ids)
+  supabase.from('department_memberships').select('profile_id').in('department_id',ids),
+  supabase.from('department_goals').select('*').in('department_id',ids),
+  supabase.from('department_reports').select('*').in('department_id',ids)
  ]);
  for(const x of [t,a,m,docs,memberRows,g,r])if(x.error)throw x.error;
  const taskIds=(t.data||[]).map(x=>x.id), assignees=(a.data||[]).filter(x=>taskIds.includes(x.task_id));
