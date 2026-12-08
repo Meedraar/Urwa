@@ -167,19 +167,37 @@
 
     /* PROFILE IMAGE AREA */
     .educator-photo {
-      height: 165px;
-      background: var(--mint);
+      min-height: 178px;
+      padding: 18px 12px 12px;
+      box-sizing: border-box;
+      background: radial-gradient(circle at 50% 30%, #fffdf6 0, #f4edda 55%, #e3f0ea 100%);
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
+      overflow: hidden;
     }
 
+    .educator-photo::before,
+    .educator-photo::after {
+      content: "✦";
+      position: absolute;
+      color: #d5a43a;
+      font-size: 17px;
+      opacity: .8;
+    }
+    .educator-photo::before { top: 17px; left: 18px; }
+    .educator-photo::after { bottom: 15px; right: 20px; }
+
     .educator-photo img {
-      width: 100%;
-      height: 100%;
+      width: 132px;
+      height: 132px;
       object-fit: cover;
       display: block;
+      border-radius: 50%;
+      border: 4px solid #d6a43a;
+      box-shadow: 0 5px 16px rgba(14, 74, 64, .16);
+      background: #0e4a40;
     }
 
     .educator-initials {
@@ -677,6 +695,79 @@
   const search = document.getElementById("educatorSearch");
   const noResults = document.getElementById("noResults");
 
+  function getNameArtwork(name) {
+    const key = name.toLowerCase().replace(/[^a-z]/g, "");
+    const art = {
+      warda: { symbol: "🌹", accent: "rose", label: "rose", caption: "A rose: a gentle reminder of beauty, tenderness and resilience." },
+      thuraiya: { symbol: "✨", accent: "stars", label: "star constellation", caption: "A constellation: many lights gathered into one radiant whole." },
+      rayhannah: { symbol: "🌿", accent: "leaf", label: "fragrant greenery", caption: "Fragrant greenery: freshness, fragrance and a gentle presence." },
+      fahima: { symbol: "🦪", accent: "pearl", label: "pearl", caption: "A pearl: a symbol of insight, depth and treasured understanding." },
+      asmaa: { symbol: "🏛️", accent: "arch", label: "ornate arch", caption: "An elevated arch: a visual nod to loftiness and nobility." },
+      asmaaiman: { symbol: "🏛️", accent: "arch", label: "ornate arch", caption: "An elevated arch: a visual nod to loftiness and nobility." },
+      asmaaabubakar: { symbol: "🏛️", accent: "arch", label: "ornate arch", caption: "An elevated arch: a visual nod to loftiness and nobility." },
+      layla: { symbol: "🌙", accent: "moon", label: "moonlit night", caption: "A moonlit night: calm, quiet beauty and reflection." },
+      rehana: { symbol: "🌿", accent: "leaf", label: "fragrant greenery", caption: "Fragrant greenery: freshness, fragrance and a gentle presence." },
+      reyhannah: { symbol: "🌿", accent: "leaf", label: "fragrant greenery", caption: "Fragrant greenery: freshness, fragrance and a gentle presence." },
+      hafsa: { symbol: "🦁", accent: "lion", label: "lioness motif", caption: "A graceful lioness motif: courage and strength." },
+      hafswa: { symbol: "🦁", accent: "lion", label: "lioness motif", caption: "A graceful lioness motif: courage and strength." },
+      maryam: { symbol: "🤍", accent: "lily", label: "white blossom", caption: "A white blossom: devotion, grace and purity." },
+      aisha: { symbol: "🌸", accent: "blossom", label: "blossom", caption: "A delicate blossom: life, vitality and flourishing." },
+      amina: { symbol: "🕊️", accent: "dove", label: "dove", caption: "A dove: peace, trust and a gentle spirit." },
+      ayan: { symbol: "🌅", accent: "dawn", label: "dawn horizon", caption: "A dawn horizon: a new beginning and fresh possibility." },
+      fauzia: { symbol: "🏆", accent: "victory", label: "golden laurel", caption: "A golden laurel: success, achievement and flourishing." },
+      rabiah: { symbol: "🌷", accent: "spring", label: "spring flowers", caption: "Spring flowers: renewal, growth and new life." },
+      sameera: { symbol: "🪷", accent: "lotus", label: "lotus flower", caption: "A lotus: serenity, grace and beauty." },
+      zeituna: { symbol: "🫒", accent: "olive", label: "olive branch", caption: "An olive branch: peace, blessing and rootedness." },
+      sahlan: { symbol: "🌾", accent: "grain", label: "golden grain", caption: "Golden grain: nourishment, generosity and growth." },
+      zainab: { symbol: "🌺", accent: "flower", label: "fragrant flower", caption: "A flowering branch: beauty, fragrance and strength." },
+      azra: { symbol: "🌼", accent: "daisy", label: "white daisy", caption: "A bright white flower: freshness and simplicity." },
+      ibtisam: { symbol: "🌞", accent: "sunshine", label: "sunshine", caption: "Sunshine: warmth, joy and a welcoming presence." },
+      latwifa: { symbol: "🦋", accent: "butterfly", label: "butterfly", caption: "A butterfly: delicacy, gentleness and transformation." },
+      lateefa: { symbol: "🦋", accent: "butterfly", label: "butterfly", caption: "A butterfly: delicacy, gentleness and transformation." },
+      nasteha: { symbol: "💎", accent: "gem", label: "precious gem", caption: "A precious gem: value, sincerity and clarity." },
+      nuhail a: { symbol: "🌟", accent: "star", label: "guiding star", caption: "A guiding star: hope, direction and aspiration." },
+      nuhaila: { symbol: "🌟", accent: "star", label: "guiding star", caption: "A guiding star: hope, direction and aspiration." },
+      ubah: { symbol: "☁️", accent: "cloud", label: "soft cloud", caption: "A soft cloud: gentleness and quiet grace." },
+      nasia: { symbol: "🌺", accent: "bloom", label: "flowering bloom", caption: "A flowering bloom: beauty and flourishing." },
+      shariffa: { symbol: "👑", accent: "crown", label: "golden crown", caption: "A golden crown: honour, dignity and nobility." },
+      malyun: { symbol: "🌊", accent: "water", label: "flowing water", caption: "Flowing water: calm, movement and renewal." },
+      hawa: { symbol: "🌳", accent: "tree", label: "green tree", caption: "A flourishing tree: life, roots and growth." },
+      sumeyah: { symbol: "🌟", accent: "star", label: "rising star", caption: "A rising star: dignity, strength and distinction." },
+      thureyah: { symbol: "✨", accent: "stars", label: "star constellation", caption: "A constellation: many lights gathered into one radiant whole." }
+    };
+    return art[key] || { symbol: "🌷", accent: "botanical", label: "botanical emblem", caption: "A thoughtful botanical emblem created for her URWA profile." };
+  }
+
+  function makeNamePortrait(name, meaning, accent) {
+    const palettes = {
+      rose: ["#123f35", "#b94b55"], stars: ["#102f3b", "#e7c66e"], leaf: ["#0e4a40", "#a7bd79"],
+      pearl: ["#17443d", "#f3e6c8"], arch: ["#0e4a40", "#dcae4c"], moon: ["#172d48", "#e8d39a"],
+      lion: ["#4b3928", "#e4b75c"], lily: ["#17483d", "#f4ead7"], blossom: ["#17483d", "#e6a6a9"],
+      dove: ["#315b56", "#f6f1e5"], dawn: ["#5b493c", "#e6b76a"], victory: ["#17483d", "#e0ad43"],
+      spring: ["#285746", "#e9a6a0"], lotus: ["#164b43", "#d8a9bb"], olive: ["#254d3c", "#c2b56b"],
+      grain: ["#34513b", "#e2c078"], flower: ["#17483d", "#e8a1a0"], daisy: ["#315b48", "#f4e9b8"],
+      sunshine: ["#17483d", "#f0c45f"], butterfly: ["#234b46", "#d8b3d0"], gem: ["#183c4b", "#8dc8c2"],
+      star: ["#183b49", "#e9c66c"], cloud: ["#315b61", "#f4eee1"], bloom: ["#17483d", "#d8a2a6"],
+      crown: ["#17483d", "#e0ad43"], water: ["#173d50", "#91c9c4"], tree: ["#17483d", "#a9c18b"],
+      botanical: ["#17483d", "#d9b76a"]
+    };
+    const [base, gold] = palettes[accent] || palettes.botanical;
+    const safeName = String(name).replace(/[<>&"]/g, "");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+      <defs><radialGradient id="bg"><stop stop-color="${gold}" stop-opacity=".34"/><stop offset="1" stop-color="${base}"/></radialGradient>
+      <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#f7e9c7" opacity=".35"/></pattern></defs>
+      <circle cx="120" cy="120" r="118" fill="url(#bg)"/><circle cx="120" cy="120" r="111" fill="url(#dots)"/>
+      <circle cx="120" cy="120" r="99" fill="none" stroke="#e7c36f" stroke-width="2.5"/>
+      <circle cx="120" cy="120" r="90" fill="none" stroke="#fff4d8" stroke-opacity=".48" stroke-width="1"/>
+      <path d="M32 120 Q120 18 208 120 Q120 222 32 120Z" fill="none" stroke="#e7c36f" stroke-opacity=".3" stroke-width="1.5"/>
+      <text x="120" y="139" text-anchor="middle" font-size="76" font-family="serif">${meaning}</text>
+      <text x="120" y="190" text-anchor="middle" fill="#fff4d8" font-size="11" letter-spacing="2" font-family="Georgia,serif">${safeName.toUpperCase().slice(0,18)}</text>
+      <text x="120" y="54" text-anchor="middle" fill="#f4d98e" font-size="15">✦</text>
+      <text x="53" y="120" text-anchor="middle" fill="#f4d98e" font-size="13">✧</text><text x="187" y="120" text-anchor="middle" fill="#f4d98e" font-size="13">✧</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
   function getInitials(name) {
     return name
       .replace(/\s*\([^)]*\)/g, "")
@@ -698,10 +789,10 @@
       const photo = document.createElement("div");
       photo.className = "educator-photo";
 
-      const educatorIndex = educators.indexOf(name) + 1;
       const portrait = document.createElement("img");
-      portrait.src = `assets/abla-images/abla-${String(educatorIndex).padStart(2, "0")}.webp`;
-      portrait.alt = `Still-life profile image for Abla ${name}`;
+      const meaning = getNameArtwork(name);
+      portrait.src = makeNamePortrait(name, meaning.symbol, meaning.accent);
+      portrait.alt = `Decorative ${meaning.label} illustration inspired by the name ${name}; no human portrait`;
       portrait.loading = "lazy";
       portrait.decoding = "async";
       photo.appendChild(portrait);
@@ -718,8 +809,7 @@
 
       const description = document.createElement("p");
       description.className = "educator-description";
-      description.textContent =
-        "Part of the URWA teaching team, supporting students in their Qur’an and Islamic learning journey.";
+      description.textContent = meaning.caption;
 
       const link = document.createElement("a");
       link.className = "profile-link";
