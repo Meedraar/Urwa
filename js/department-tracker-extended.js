@@ -22,6 +22,22 @@ function renderDocuments(){
  $('documentList').innerHTML=documents.map(d=>{const url=/^https?:\/\//i.test(d.document_url)?d.document_url:'#';return '<article class="dt-task-row"><div class="dt-meta">'+esc(d.category)+' · '+esc(departments.find(x=>x.id===d.department_id)?.name||'Department')+'</div><h3>'+esc(d.title)+'</h3>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open resource ↗</a></article>';}).join('')||'<div class="dt-empty">No resources have been added yet.</div>';
 }
 function renderSummary(){
+ // Overview dashboard summaries use the same live data as the department workspace.
+ const total=tasks.length,done=tasks.filter(t=>t.status==='completed').length,open=tasks.filter(t=>t.status!=='completed').length;
+ const pct=total?Math.round(done/total*100):0;
+ $('dashCompletion').innerHTML=pct+'%<small>Completed</small>';
+ $('dashActivityNote').textContent=total?done+' of '+total+' tasks completed across '+available().length+' departments.':'Add department tasks to start tracking activity.';
+ $('dashTaskTotal').textContent=total;$('dashTaskOpen').textContent=open;
+ $('dashGoalTotal').textContent=goals.filter(g=>g.status!=='completed').length;
+ $('dashReportTotal').textContent=reports.length;
+ const trend=$('dashTrend');
+ if(trend){const vals=available().map(d=>{const list=tasks.filter(t=>t.department_id===d.id);return list.length?Math.round(list.filter(t=>t.status==='completed').length/list.length*100):0;}).slice(0,8);trend.innerHTML=(vals.length?vals:[0,0,0,0,0,0]).map(v=>'<i title="'+v+'% complete" style="height:'+Math.max(8,v)+'%"></i>').join('');}
+ $('dashProgressNote').textContent=total?pct+'% of recorded tasks are complete. Keep goals and task owners up to date.':'Department progress will appear once tasks have been assigned.';
+ const recent=$('dashRecentReports');
+ if(recent)recent.innerHTML=reports.slice(0,5).map(r=>'<div class="dt-inline" style="padding:9px 2px;border-bottom:1px solid #f0f1ee"><div><strong style="font-size:.78rem">'+esc(r.title)+'</strong><div class="dt-dash-sub">'+esc(departments.find(d=>d.id===r.department_id)?.name||'Department')+' · '+esc(r.created_at?new Date(r.created_at).toLocaleDateString():'Recently')+'</div></div><span class="dt-status '+(r.status==='submitted'?'pending':'')+'">'+esc(r.status||'submitted')+'</span></div>').join('')||'<div class="dt-empty">No reports submitted yet.</div>';
+ const performance=$('dashDepartmentPerformance');
+ if(performance)performance.innerHTML=available().slice(0,6).map(d=>{const list=tasks.filter(t=>t.department_id===d.id),rate=list.length?Math.round(list.filter(t=>t.status==='completed').length/list.length*100):0;return '<div><div class="dt-inline"><strong style="font-size:.78rem">'+esc(d.name)+'</strong><span class="dt-dash-sub">'+rate+'%</span></div><div class="dt-progress"><span style="width:'+rate+'%"></span></div></div>';}).join('')||'<div class="dt-dash-sub">No departments available.</div>';
+
  const activeGoals=goals;
  $('statDepartments').textContent=admin?departments.length:available().length;
  $('statGoals').textContent=activeGoals.filter(g=>g.status!=='completed').length;
