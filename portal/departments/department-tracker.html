@@ -98,6 +98,27 @@ body[data-view="access"] [dt-view]:not(#access){display:none!important}
 .dt-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:620px){.dt-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+
+<style id="dt-page-heading-and-form-polish">
+/* The sticky page header already names the current workspace page. */
+.dt-section-head{display:none!important}
+#submit>.dt-panel>h2{display:none!important}
+/* Use the available width for the report form instead of leaving a blank half-column. */
+#submit.dt-grid{display:block!important}
+#submit>.dt-panel{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#submit form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important;align-items:start}
+#submit form>.dt-field{min-width:0}
+#submit form>.dt-field:nth-of-type(5),
+#submit form>.dt-field:nth-of-type(7){grid-column:1/-1}
+#submit form>.dt-grid{grid-column:1/-1}
+#submit form>.dt-btn{justify-self:start}
+@media(max-width:680px){
+ #submit form{grid-template-columns:minmax(0,1fr)!important}
+ #submit form>.dt-field:nth-of-type(5),
+ #submit form>.dt-field:nth-of-type(7){grid-column:auto}
+ #submit form>.dt-grid{grid-column:auto}
+}
+</style>
 </head>
 <body>
 <div class="urwa-app"><div class="urwa-layout">
@@ -226,6 +247,74 @@ body,.urwa-app,.urwa-layout,.urwa-main,.urwa-content,.dt-wrap{height:auto!import
  .dt-grid{grid-template-columns:minmax(0,1fr)!important}
  .dt-hero{padding:16px!important}
  .dt-panel{padding:11px!important}
+}
+</style>
+
+<style id="dt-all-pages-finish">
+/* One page title only: the top bar is the title for every sidebar view. */
+.dt-section-head{display:none!important}
+#submit>h2,#access>h2{display:none!important}
+#performance>.dt-section-head,#goals>.dt-section-head,#departments>.dt-section-head,
+#tasks>.dt-section-head,#meetings>.dt-section-head,#documents>.dt-section-head,
+#reports>.dt-section-head{display:none!important}
+/* Give every view a consistent, polished dashboard surface. */
+[dt-view]{box-sizing:border-box;width:100%;max-width:100%;margin:14px 0 22px!important}
+.dt-panel,.dt-card,.dt-dept-card,.dt-task-row,.dt-dash-card{
+ box-shadow:0 5px 18px rgba(14,74,64,.045)!important;
+ border:1px solid #e8e9e3!important;border-radius:14px!important;
+}
+.dt-grid{align-items:start!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.dt-panel{min-width:0!important;background:#fff!important;padding:18px!important}
+.dt-panel h2{font-family:Georgia,serif!important;font-size:1.08rem!important;line-height:1.3!important;color:#0e4a40!important;margin:0 0 13px!important}
+.dt-field{gap:6px!important;margin-bottom:12px!important}
+.dt-field label{font-size:.84rem!important;color:#344b43!important}
+.dt-field input,.dt-field select,.dt-field textarea{
+ box-sizing:border-box!important;width:100%!important;min-height:42px!important;
+ border:1px solid #dce3dc!important;border-radius:10px!important;background:#fff!important;
+ padding:10px 12px!important;color:#203a32!important;font-size:.92rem!important;
+ transition:border-color .15s,box-shadow .15s!important
+}
+.dt-field textarea{min-height:90px!important;line-height:1.5!important}
+.dt-field input:focus,.dt-field select:focus,.dt-field textarea:focus{
+ outline:none!important;border-color:#c6a75e!important;box-shadow:0 0 0 3px #c6a75e2b!important
+}
+.dt-btn{border-radius:10px!important;padding:10px 16px!important;background:#0e4a40!important;box-shadow:0 3px 9px #0e4a4020!important}
+.dt-btn:hover{background:#176253!important}
+.dt-btn.secondary{background:#e3f0ea!important;color:#0e4a40!important;box-shadow:none!important}
+.dt-task-row{padding:15px!important;background:#fff!important;margin-bottom:10px!important}
+.dt-dept-grid{gap:14px!important}
+.dt-dept-card{padding:16px!important;transition:transform .15s,box-shadow .15s!important}
+.dt-dept-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(14,74,64,.09)!important}
+.dt-empty{background:#fbfcfa!important;border-color:#dce5dd!important;padding:24px!important}
+.dt-table-wrap{width:100%;overflow-x:auto;border:1px solid #e8e9e3;border-radius:12px;background:#fff}
+.dt-table{min-width:620px!important;font-size:.84rem!important}
+.dt-table th{background:#f3f7f3!important;color:#0e4a40!important;font-weight:700!important}
+.dt-table th,.dt-table td{padding:11px 12px!important}
+.dt-progress{background:#edf2ee!important;border-radius:99px!important;height:8px!important}
+.dt-progress span{background:linear-gradient(90deg,#c6a75e,#0e8b69)!important;border-radius:99px!important}
+#submit.dt-panel{max-width:900px!important;margin-left:auto!important;margin-right:auto!important}
+#submit form{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 16px!important}
+#submit form>.dt-field:nth-of-type(4),
+#submit form>.dt-field:nth-of-type(5),
+#submit form>.dt-grid{grid-column:1/-1!important}
+#submit form>.dt-btn{grid-column:1/-1!important;justify-self:start!important}
+#access.dt-panel{max-width:100%!important}
+#access form{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#overview .dt-stats{margin-top:0!important}
+#overview .dt-stat{background:#fff!important;border-radius:13px!important;box-shadow:0 4px 16px rgba(14,74,64,.04)!important}
+#overview .dt-dashboard{margin-top:12px!important}
+@media(max-width:900px){
+ .dt-grid{grid-template-columns:minmax(0,1fr)!important}
+ .dt-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ [dt-view]{margin:10px 0 16px!important}
+ .dt-panel{padding:14px!important}
+ #submit form,#access form{grid-template-columns:minmax(0,1fr)!important}
+ #submit form>.dt-field,#submit form>.dt-grid,#submit form>.dt-btn{grid-column:1!important}
+ .dt-dashboard,.dt-bottom-grid{grid-template-columns:minmax(0,1fr)!important}
+ .dt-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .dt-table{font-size:.78rem!important}
 }
 </style>
 </body></html>
