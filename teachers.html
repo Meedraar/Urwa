@@ -12,18 +12,18 @@ html,body{margin:0;background:var(--portrait-cream)}
 .site-header{position:relative}
 .abla-gallery{min-height:100vh;padding:24px clamp(14px,2.2vw,30px) 44px;background:var(--portrait-cream)}
 .abla-grid{width:100%;max-width:none;margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:stretch}
-.abla-card{min-width:0;display:flex;align-items:center;justify-content:center;padding:8px;background:linear-gradient(145deg,#fffaf0,#f4ead8);border:1px solid rgba(190,145,55,.55);border-radius:16px;box-shadow:0 6px 15px rgba(48,38,15,.08)}
-.abla-medallion{position:relative;width:min(100%,218px);aspect-ratio:1;border-radius:50%;isolation:isolate}
-.abla-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--portrait-gold);box-shadow:inset 0 0 0 4px #fff1c9,0 5px 14px rgba(25,30,19,.18)}
+.abla-card{min-width:0;display:flex;align-items:center;justify-content:center;padding:6px;background:linear-gradient(145deg,#fffaf0,#f4ead8);border:1px solid rgba(190,145,55,.55);border-radius:16px;box-shadow:0 6px 15px rgba(48,38,15,.08)}
+.abla-medallion{position:relative;width:min(100%,176px);aspect-ratio:1;border-radius:50%;isolation:isolate}
+.abla-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;border:6px solid var(--portrait-gold);box-shadow:inset 0 0 0 4px #fff1c9,0 5px 14px rgba(25,30,19,.18)}
 .abla-rim{position:absolute;inset:7px;border:2px solid rgba(255,230,166,.95);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(4,48,40,.65);pointer-events:none}
-.abla-plaque{position:absolute;z-index:2;left:4%;right:4%;bottom:3%;min-height:34%;padding:9px 9px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff0c8;background:linear-gradient(180deg,#064337,#021f1a);border:2px solid var(--portrait-gold);border-radius:14px 14px 22px 22px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.abla-name{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(14px,1.2vw,19px);line-height:1.15}
-.abla-arabic{font-family:serif;color:#f0ce80;font-size:clamp(13px,1.1vw,17px);line-height:1.3;margin-top:3px}
-.abla-meaning{font-family:Georgia,serif;font-size:clamp(8px,.72vw,10px);line-height:1.25;letter-spacing:.1px;margin-top:4px;max-width:98%}
-@media(max-width:1200px){.abla-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.abla-medallion{width:min(100%,210px)}}
+.abla-plaque{position:absolute;z-index:2;left:4%;right:4%;bottom:2%;min-height:30%;padding:7px 5px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff0c8;background:linear-gradient(180deg,#064337,#021f1a);border:2px solid var(--portrait-gold);border-radius:14px 14px 22px 22px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.abla-name{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px;line-height:1.15;min-height:1.15em;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.abla-arabic{font-family:serif;color:#f0ce80;font-size:13px;line-height:1.3;margin-top:3px}
+.abla-meaning{font-family:Georgia,serif;font-size:9px;line-height:1.25;letter-spacing:.1px;margin-top:4px;max-width:98%}
+@media(max-width:1200px){.abla-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.abla-medallion{width:min(100%,190px)}}
 @media(max-width:900px){.abla-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media(max-width:700px){.abla-gallery{padding:18px 12px 30px}.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.abla-card{padding:7px;border-radius:13px}.abla-medallion{width:100%;max-width:190px}.abla-plaque{padding:8px 6px 9px;min-height:37%}.abla-name{font-size:clamp(13px,3vw,16px)}.abla-arabic{font-size:14px}.abla-meaning{font-size:8px}}
-@media(max-width:380px){.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.abla-medallion{width:100%}.abla-name{font-size:13px}.abla-meaning{font-size:7px}}
+@media(max-width:700px){.abla-gallery{padding:18px 12px 30px}.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.abla-card{padding:7px;border-radius:13px}.abla-medallion{width:100%;max-width:190px}.abla-plaque{padding:8px 6px 9px;min-height:37%}.abla-name{font-size:15px}.abla-arabic{font-size:14px}.abla-meaning{font-size:8px}}
+@media(max-width:380px){.abla-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.abla-medallion{width:100%}.abla-name{font-size:14px}.abla-meaning{font-size:7px}}
 </style></head><body>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="index.html" aria-label="URWA home"><img src="assets/logo.jpg" alt="URWA logo"><span><b>URWA</b><small>URWATUL WUTHQAA</small></span></a>
@@ -182,6 +182,6 @@ const educators = [
       grid.appendChild(card);
     });
   }
-  renderAblas(educators);
+  renderAblas([...educators].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base",numeric:true})));
 </script><script src="js/navigation.js" defer></script><script src="js/main.js" defer></script>
 </body></html>
