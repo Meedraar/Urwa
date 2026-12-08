@@ -735,7 +735,8 @@
       sumeyah: { symbol: "🌟", accent: "star", label: "rising star", caption: "A rising star: dignity, strength and distinction." },
       thureyah: { symbol: "✨", accent: "stars", label: "star constellation", caption: "A constellation: many lights gathered into one radiant whole." }
     };
-    return art[key] || { symbol: "🌷", accent: "botanical", label: "botanical emblem", caption: "A thoughtful botanical emblem created for her URWA profile." };
+    const matchedKey = Object.keys(art).sort((a, b) => b.length - a.length).find(candidate => key.includes(candidate));
+    return art[key] || art[matchedKey] || { symbol: "🌷", accent: "botanical", label: "botanical emblem", caption: "A thoughtful botanical emblem created for her URWA profile." };
   }
 
   function makeNamePortrait(name, meaning, accent) {
