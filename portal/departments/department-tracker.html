@@ -106,25 +106,49 @@ body[data-view="access"] [dt-view]:not(#access){display:none!important}
 <div class="urwa-sidebar-bottom"><a href="../../departments.html">Our Departments</a><a href="../../index.html">Main Website</a><a href="#" data-urwa-logout>↪ Logout</a></div></aside>
 <main class="urwa-main"><header class="urwa-topbar"><div class="urwa-topbar-left"><button class="urwa-menu-button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><div class="urwa-topbar-title">Department Management</div><div class="urwa-user-role">Goals, accountability and reporting</div></div></div><div class="urwa-topbar-right"><span class="urwa-user-name" data-profile-name></span></div></header>
 <div id="pageMessage" aria-live="polite"></div>
-<section class="dt-overview-extra" id="overview" aria-label="Overview shortcuts">
+<section class="dt-dashboard" id="overview" aria-label="Department dashboard">
 <style>
-.dt-overview-extra{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:12px 0 18px}
-.dt-overview-box{background:#fff;border:1px solid #e7e4dc;border-radius:13px;padding:15px 17px}
-.dt-overview-box h2{margin:0 0 6px;color:#0e4a40;font:600 1.08rem Georgia,serif}
-.dt-overview-box p{margin:0;color:#68756f;font-size:.86rem;line-height:1.5}
-.dt-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.dt-shortcuts a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:8px;background:#e3f0ea;color:#0e4a40;text-decoration:none;font-size:.82rem;font-weight:700;border:1px solid #d1e3d9}
-.dt-shortcuts a:hover{background:#d6e9df}
-.dt-overview-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.dt-overview-step{background:#fbf6e9;border-radius:9px;padding:10px}
-.dt-overview-step strong{display:block;color:#0e4a40;font-size:.82rem;margin-bottom:3px}
-.dt-overview-step span{display:block;color:#68756f;font-size:.76rem;line-height:1.4}
-@media(max-width:700px){.dt-overview-extra{grid-template-columns:1fr}.dt-overview-steps{grid-template-columns:1fr 1fr}}
+/* Dashboard-inspired URWA overview */
+.dt-dashboard{display:grid;grid-template-columns:185px minmax(260px,1.2fr) minmax(260px,1.1fr);gap:12px;margin:12px 0 18px}
+.dt-dash-card{background:#fff;border:1px solid #edf0ed;border-radius:15px;padding:15px;min-width:0;box-shadow:0 3px 14px rgba(14,74,64,.035)}
+.dt-dash-card h2{margin:0 0 6px;color:#18342d;font:600 1.02rem "DM Sans",Arial,sans-serif}
+.dt-dash-sub{font-size:.76rem;color:#718078}
+.dt-gauge-wrap{display:grid;place-items:center;padding:12px 0 4px}
+.dt-gauge{width:128px;height:68px;position:relative;overflow:hidden}
+.dt-gauge:before{content:"";position:absolute;inset:0 0 auto;width:128px;height:128px;border-radius:50%;background:conic-gradient(from 270deg,#0e4a40 0 24%,#2b9c79 24% 48%,#30c9a4 48% 72%,#e8efeb 72% 100%);mask:radial-gradient(circle,transparent 55%,#000 57%);-webkit-mask:radial-gradient(circle,transparent 55%,#000 57%)}
+.dt-gauge-label{position:absolute;inset:28px 0 auto;text-align:center;color:#18342d;font-size:1.3rem;font-weight:700}
+.dt-gauge-label small{display:block;font-size:.65rem;font-weight:500;color:#718078}
+.dt-legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.68rem;color:#68756f;margin:8px 0}
+.dt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2b9c79;margin-right:4px}
+.dt-dot.gold{background:#e0a526}
+.dt-dash-note{font-size:.75rem;color:#718078;line-height:1.45;margin:9px 0}
+.dt-dash-link{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:8px;background:#b9f0c1;color:#0e4a40;font-size:.72rem;font-weight:700}
+.dt-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.dt-metric strong{display:block;color:#18342d;font-size:1.55rem;line-height:1.2}
+.dt-metric span{font-size:.72rem;color:#718078}
+.dt-trend{display:flex;align-items:end;gap:5px;height:102px;padding:8px 2px 0;border-bottom:1px solid #edf0ed}
+.dt-trend i{display:block;flex:1;min-width:8px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#a7ecae,#65c987)}
+.dt-trend-labels{display:flex;justify-content:space-between;font-size:.65rem;color:#8a9690;margin-top:5px}
+.dt-bottom-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin:12px 0 18px}
+.dt-dash-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.dt-dash-table th,.dt-dash-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #f0f1ee;white-space:normal}
+.dt-dash-table th{color:#18342d;font-weight:700;background:transparent}
+.dt-status{display:inline-block;border-radius:99px;padding:4px 8px;background:#c8f2cf;color:#17613a;font-size:.68rem;font-weight:700}
+.dt-status.pending{background:#fff0c9;color:#805d10}
+.dt-dept-performance{display:grid;gap:12px;margin-top:12px}
+.dt-dept-performance .dt-progress{margin:6px 0 0;height:7px}
+.dt-overview-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.dt-overview-actions a{font-size:.73rem;text-decoration:none;color:#0e4a40;background:#e3f0ea;padding:7px 10px;border-radius:8px;font-weight:700}
+@media(max-width:1050px){.dt-dashboard{grid-template-columns:1fr 1fr}.dt-dashboard .dt-dash-card:last-child{grid-column:1/-1}}
+@media(max-width:700px){.dt-dashboard,.dt-bottom-grid{grid-template-columns:1fr}.dt-dashboard .dt-dash-card:last-child{grid-column:auto}.dt-metrics{gap:9px}}
 </style>
-<div class="dt-overview-box"><h2>Your department workspace</h2><p>Keep your team organised, track responsibilities and share progress with URWA administration. Use the shortcuts below to get straight to the work you need.</p>
-<div class="dt-shortcuts"><a href="?view=tasks">☑ Manage tasks</a><a href="?view=goals">◎ View goals</a><a href="?view=meetings">▣ Record a meeting</a><a href="?view=submit">＋ Submit an update</a></div></div>
-<div class="dt-overview-box"><h2>A simple workflow</h2><p>Use these three steps to keep every department moving forward.</p>
-<div class="dt-overview-steps"><div class="dt-overview-step"><strong>1. Plan</strong><span>Set clear goals and targets</span></div><div class="dt-overview-step"><strong>2. Organise</strong><span>Assign tasks and record decisions</span></div><div class="dt-overview-step"><strong>3. Report</strong><span>Share progress and evidence</span></div></div></div>
+<div class="dt-dash-card"><h2>Department activity</h2><div class="dt-dash-sub">Overall task completion</div><div class="dt-gauge-wrap"><div class="dt-gauge"><div class="dt-gauge-label" id="dashCompletion">0%<small>Completed</small></div></div></div><div class="dt-legend"><span><i class="dt-dot"></i>Completed</span><span><i class="dt-dot gold"></i>In progress</span></div><p class="dt-dash-note" id="dashActivityNote">Your team's activity will appear as tasks are added.</p><a class="dt-dash-link" href="?view=tasks">View tasks</a></div>
+<div class="dt-dash-card"><div class="dt-inline"><div><h2>Team workload</h2><div class="dt-dash-sub">Tasks, goals and reports at a glance</div></div><a class="dt-dash-sub" href="?view=performance">View all</a></div><div class="dt-metrics"><div class="dt-metric"><strong id="dashTaskTotal">0</strong><span>Total tasks</span></div><div class="dt-metric"><strong id="dashTaskOpen">0</strong><span>Open tasks</span></div><div class="dt-metric"><strong id="dashGoalTotal">0</strong><span>Active goals</span></div><div class="dt-metric"><strong id="dashReportTotal">0</strong><span>Reports shared</span></div></div><div class="dt-overview-actions"><a href="?view=goals">◎ Goals</a><a href="?view=meetings">▣ Meetings</a><a href="?view=submit">＋ Submit update</a></div></div>
+<div class="dt-dash-card"><div class="dt-inline"><div><h2>Department progress</h2><div class="dt-dash-sub">Tasks completed by your teams</div></div><a class="dt-dash-sub" href="?view=departments">All teams</a></div><div class="dt-trend" id="dashTrend"><i style="height:22%"></i><i style="height:38%"></i><i style="height:32%"></i><i style="height:55%"></i><i style="height:68%"></i><i style="height:84%"></i></div><div class="dt-trend-labels"><span>Team activity</span><span>Completion</span></div><p class="dt-dash-note" id="dashProgressNote">Progress will update when teams begin recording tasks.</p></div>
+</section>
+<section class="dt-bottom-grid" id="overview-bottom">
+<div class="dt-dash-card"><div class="dt-inline"><h2>Recent department reports</h2><a class="dt-dash-sub" href="?view=reports">Show all</a></div><div id="dashRecentReports"><div class="dt-empty">No reports submitted yet.</div></div></div>
+<div class="dt-dash-card"><div class="dt-inline"><h2>Team performance</h2><a class="dt-dash-sub" href="?view=performance">Show all</a></div><div class="dt-dept-performance" id="dashDepartmentPerformance"><div class="dt-dash-sub">Performance appears as tasks are completed.</div></div></div>
 </section>
 <div class="dt-stats"><div class="dt-stat"><small>Departments assigned</small><strong id="statDepartments">—</strong></div><div class="dt-stat"><small>Active goals</small><strong id="statGoals">—</strong></div><div class="dt-stat"><small>Reports submitted</small><strong id="statReports">—</strong></div><div class="dt-stat"><small>Awaiting review</small><strong id="statPending">—</strong></div></div>
 <section class="dt-panel dt-section" id="performance" dt-view><div class="dt-section-head"><h2>Department performance</h2><span class="dt-muted">Calculated from task completion</span></div><div id="departmentPerformance"><div class="dt-muted">Loading performance…</div></div></section>
