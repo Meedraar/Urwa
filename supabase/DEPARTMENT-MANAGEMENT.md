@@ -58,8 +58,8 @@ The Supabase migration history is the applied database record. Do not rerun thes
 - Workspace logic: `js/departments-portal.js`
 - Workspace styles: `css/departments-portal.css`
 
-## Deployment boundary
-This work is being prepared on GitHub branch `feature/department-management`. Do not deploy or merge to `main` until the user explicitly approves.
+## Deployment status
+This document began as work on `feature/department-management`. The department-management pages and related database objects are now present in the `main` branch and the live Supabase project. The remaining work is operational verification: test department-head, department-member and administrator permissions with separate approved accounts before treating the workspace as launch-ready.
 
 
 ## Workspace completion update
