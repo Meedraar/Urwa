@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URWA | Access &amp; Security</title>
+<link rel="stylesheet" href="../../css/admin.css">
+<link rel="stylesheet" href="../../css/admin-shell.css">
+<link rel="stylesheet" href="/css/urwa-theme.css?v=7">
+<style>
+:root{--as-green:#0e4a40;--as-gold:#e0a526;--as-cream:#fbf6e9;--as-line:#e7dfcf;--as-muted:#71817c}
+body{margin:0;background:var(--as-cream);color:#173c37;font:13px/1.5 Inter,system-ui,Arial,sans-serif}
+.app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.sidebar{background:var(--as-green);color:#fff;padding:16px 12px;display:flex;flex-direction:column;min-height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 4px 16px;border-bottom:1px solid #ffffff30}
+.brand img{width:42px;height:42px;object-fit:cover;border-radius:10px;background:#fff}
+.brand-name{font-weight:800;letter-spacing:.12em;font-size:16px}.brand-sub{font-size:8px;color:#c9ded7}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:10px}.nav-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--as-gold);font-weight:800;padding:12px 9px 4px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px;border-radius:8px;color:#e3f0ea;text-decoration:none;font-size:12px}.nav a.active{background:#e3f0ea;color:var(--as-green);font-weight:700}
+.main{min-width:0}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--as-line);display:flex;align-items:center;padding:0 22px;gap:12px}.top-title{font-weight:700;color:var(--as-green)}.top-spacer{flex:1}.user{display:flex;align-items:center;gap:8px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e3f0ea;color:var(--as-green);font-weight:800}
+.content{max-width:1450px;margin:auto;padding:22px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.page-head h1{font:500 27px Georgia,serif;color:var(--as-green);margin:0 0 5px}.page-head p{margin:0;color:var(--as-muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:16px}.kpi,.panel{background:#fff;border:1px solid var(--as-line);border-radius:13px}.kpi{padding:15px}.kpi small{color:var(--as-muted)}.kpi strong{display:block;font:26px Georgia,serif;color:var(--as-green);margin-top:5px}
+.panel{padding:17px;margin-bottom:14px}.panel h2{font-size:14px;margin:0 0 5px;color:var(--as-green)}.muted{color:var(--as-muted);font-size:11px;margin:0 0 13px}
+.security-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.security-item{border:1px solid var(--as-line);border-radius:10px;padding:12px;background:#fffdf8}.security-item b{display:block;margin-bottom:4px;color:var(--as-green)}.security-item p{margin:0;color:var(--as-muted);font-size:11px}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#e3f0ea;color:#0e4a40;font-size:10px;font-weight:700}.pill.pending{background:#fff3d9;color:#89671e}.pill.suspended,.pill.cancelled{background:#fae9e7;color:#a64b43}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filters input,.filters select{padding:9px 10px;border:1px solid var(--as-line);border-radius:8px;background:white;color:#173c37;font:inherit;min-width:150px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:var(--as-muted);font-size:10px;padding:10px;border-bottom:1px solid var(--as-line)}td{padding:11px 10px;border-bottom:1px solid #f1ede2;font-size:11px}td small{display:block;color:var(--as-muted)}.empty{text-align:center;color:var(--as-muted);padding:25px}
+.note{border-left:3px solid var(--as-gold);background:#fff9e9;padding:11px 13px;border-radius:0 9px 9px 0;color:#66542d;font-size:11px}
+@media(max-width:950px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.security-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:40;left:0;top:0;bottom:0;width:250px;height:100dvh;transform:translateX(-105%);transition:transform .2s}.admin-menu-open .sidebar{transform:none}.topbar{position:sticky;top:0;z-index:30;padding:0 12px}.content{padding:15px}.page-head{display:block}.kpis{grid-template-columns:1fr 1fr}.security-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr 1fr}.page-head h1{font-size:23px}}
+</style>
+</head>
+<body data-urwa-role="admin">
+<div class="app">
+<aside class="sidebar" id="admin-sidebar">
+<div class="brand"><img src="../../assets/logo.jpg" alt="URWA logo"><div><div class="brand-name">URWA</div><div class="brand-sub">THE FIRMEST HANDHOLD</div></div></div>
+<nav class="nav" aria-label="Admin navigation">
+<a href="admin-dashboard.html">▦ Dashboard</a><div class="nav-label">Learning</div><a href="halaqas.html">▤ Halaqas</a><a href="programmes.html">▣ Programmes</a><a href="attendance.html">♧ Attendance</a><a href="assignments.html">✎ Assignments</a><a href="timetable.html">◷ Timetable</a><div class="nav-label">People</div><a href="students.html">♙ Students</a><a href="ablas.html">♙ Educators</a><a href="admissions.html">✚ Admissions</a><a href="users.html">♙ User management</a><div class="nav-label">Operations</div><a href="fees.html">$ Fees</a><a href="communication.html">▢ Communication</a><a href="reports.html">▧ Reports</a><a class="active" href="access-security.html" aria-current="page">♢ Access &amp; Security</a><a href="settings.html">⚙ Settings</a></nav>
+<div class="sidebar-bottom"><a href="../../index.html" style="color:#e3f0ea;text-decoration:none">⌂ Back to website</a></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu-btn" type="button" aria-label="Open navigation" aria-controls="admin-sidebar">☰</button><span class="top-title">Access &amp; Security</span><div class="top-spacer"></div><div class="user"><div class="avatar">A</div><div><b>URWA Admin</b><small style="display:block;color:var(--as-muted)">Restricted workspace</small></div></div></header>
+<div class="content">
+<div class="page-head"><div><h1>Access &amp; Security</h1><p>Oversee account access, role assignments and platform protection.</p></div><a href="users.html" class="btn" style="text-decoration:none">Manage users →</a></div>
+<section class="kpis" aria-label="Account overview">
+<article class="kpi"><small>Total accounts</small><strong id="count-total">—</strong></article><article class="kpi"><small>Approved accounts</small><strong id="count-approved">—</strong></article><article class="kpi"><small>Pending approval</small><strong id="count-pending">—</strong></article><article class="kpi"><small>Suspended accounts</small><strong id="count-suspended">—</strong></article>
+</section>
+<section class="panel"><h2>Security controls</h2><p class="muted">Current platform controls and the areas administrators should monitor.</p><div class="security-grid">
+<div class="security-item"><b>Account approval</b><p>New student, educator and administrator access is reviewed through the approved admission workflows.</p></div>
+<div class="security-item"><b>Role-based access</b><p>Admin, educator, student and department-member roles determine access to protected areas.</p></div>
+<div class="security-item"><b>Anonymous sign-in</b><p><span class="pill">Disabled in project settings</span><br>Anonymous sign-in was switched off in Supabase Auth settings.</p></div>
+<div class="security-item"><b>Password requirements</b><p><span class="pill">Configured</span><br>Use the password strength requirements configured in Supabase Auth.</p></div>
+<div class="security-item"><b>Leaked-password checks</b><p>Not available on the current Supabase Free plan. Review again if the project plan changes.</p></div>
+<div class="security-item"><b>Login audit history</b><p>Not currently connected to an audit-log data source. Do not treat this page as a login-history report.</p></div>
+</div></section>
+<section class="panel"><h2>Account directory</h2><p class="muted">Read-only overview of profile records. Use User Management for authorised approvals and account workflows.</p>
+<div class="filters"><input id="account-search" type="search" placeholder="Search name, email or phone" aria-label="Search accounts"><select id="account-role" aria-label="Filter by role"><option value="">All roles</option><option value="admin">Administrators</option><option value="teacher">Ablas / Educators</option><option value="student">Students</option><option value="department_member">Department members</option></select><select id="account-status" aria-label="Filter by status"><option value="">All statuses</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="suspended">Suspended</option><option value="cancelled">Cancelled</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Account status</th><th>Created</th></tr></thead><tbody id="account-rows"><tr><td colspan="5" class="empty">Loading accounts…</td></tr></tbody></table></div>
+<p class="note" id="access-status" role="status">Checking administrator access…</p>
+</section>
+</div></main></div>
+<script type="module" src="../../js/admin-access-security.js"></script>
+<script src="../../js/admin-shell.js" defer></script>
+<link rel="stylesheet" href="/css/urwa-unified.css?v=1">
+</body></html>
