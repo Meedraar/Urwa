@@ -43,8 +43,8 @@ function renderGoals() {
     (g.target_value != null ? ' · ' + esc(g.target_value) + ' ' + esc(g.unit || '') : '') +
     '</div>' + (canHead(g.department_id) ? '<label class="dt-muted">Goal status: <select data-goal-status="' + g.id +
     '"><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="on_hold">On hold</option></select></label>' : '') +
-    '</article>').join('') : '<div class="dt-card dt-muted">No goals have been added yet.</div>';
-  document.querySelectorAll('[data-goal-status]').forEach(el => {
+    '</article>').join('') : '';
+  $('goals').classList.toggle('dt-hidden', goals.length === 0);\n  document.querySelectorAll('[data-goal-status]').forEach(el => {
     const goal = goals.find(g => g.id === el.dataset.goalStatus);
     el.value = goal.status;
     el.addEventListener('change', async () => {
