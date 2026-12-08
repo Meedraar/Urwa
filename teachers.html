@@ -230,7 +230,15 @@
       margin: 0 0 7px;
     }
 
-    .educator-arabic-name {\n      color: #b58a3b;\n      font-family: Georgia, serif;\n      font-size: 18px;\n      line-height: 1.3;\n      margin: 0 0 7px;\n    }\n\n    .educator-role {
+    .educator-arabic-name {
+      color: #b58a3b;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      line-height: 1.3;
+      margin: 0 0 7px;
+    }
+
+    .educator-role {
       color: #a47e35;
       font-size: 11px;
       font-weight: 700;
@@ -828,7 +836,11 @@
       const heading = document.createElement("h3");
       heading.textContent = "Abla " + name;
 
-      const arabicName = document.createElement("div");\n      arabicName.className = "educator-arabic-name";\n      arabicName.textContent = meaning.arabic;\n\n      const role = document.createElement("div");
+      const arabicName = document.createElement("div");
+      arabicName.className = "educator-arabic-name";
+      arabicName.textContent = meaning.arabic;
+
+      const role = document.createElement("div");
       role.className = "educator-role";
       role.textContent = "URWA Educator";
 
