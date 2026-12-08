@@ -22,6 +22,7 @@
     <a href="ablas.html" data-admin-nav><span class="ico">♙</span>Educators</a>
     <a href="admissions.html" data-admin-nav><span class="ico">✚</span>Admissions</a>
     <a href="users.html" data-admin-nav><span class="ico">♙</span>User management</a>
+    <a href="access-security.html" data-admin-nav><span class="ico">♢</span>Access &amp; Security</a>
     <div class="nav-label">Operations</div>
     <a href="fees.html" data-admin-nav><span class="ico">$</span>Fees</a>
     <a href="communication.html" data-admin-nav><span class="ico">▢</span>Communication</a>
