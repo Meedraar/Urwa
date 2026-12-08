@@ -106,6 +106,26 @@ body[data-view="access"] [dt-view]:not(#access){display:none!important}
 <div class="urwa-sidebar-bottom"><a href="../../departments.html">Our Departments</a><a href="../../index.html">Main Website</a><a href="#" data-urwa-logout>↪ Logout</a></div></aside>
 <main class="urwa-main"><header class="urwa-topbar"><div class="urwa-topbar-left"><button class="urwa-menu-button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><div class="urwa-topbar-title">Department Management</div><div class="urwa-user-role">Goals, accountability and reporting</div></div></div><div class="urwa-topbar-right"><span class="urwa-user-name" data-profile-name></span></div></header>
 <div id="pageMessage" aria-live="polite"></div>
+<section class="dt-overview-extra" id="overview" aria-label="Overview shortcuts">
+<style>
+.dt-overview-extra{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:12px 0 18px}
+.dt-overview-box{background:#fff;border:1px solid #e7e4dc;border-radius:13px;padding:15px 17px}
+.dt-overview-box h2{margin:0 0 6px;color:#0e4a40;font:600 1.08rem Georgia,serif}
+.dt-overview-box p{margin:0;color:#68756f;font-size:.86rem;line-height:1.5}
+.dt-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dt-shortcuts a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:8px;background:#e3f0ea;color:#0e4a40;text-decoration:none;font-size:.82rem;font-weight:700;border:1px solid #d1e3d9}
+.dt-shortcuts a:hover{background:#d6e9df}
+.dt-overview-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dt-overview-step{background:#fbf6e9;border-radius:9px;padding:10px}
+.dt-overview-step strong{display:block;color:#0e4a40;font-size:.82rem;margin-bottom:3px}
+.dt-overview-step span{display:block;color:#68756f;font-size:.76rem;line-height:1.4}
+@media(max-width:700px){.dt-overview-extra{grid-template-columns:1fr}.dt-overview-steps{grid-template-columns:1fr 1fr}}
+</style>
+<div class="dt-overview-box"><h2>Your department workspace</h2><p>Keep your team organised, track responsibilities and share progress with URWA administration. Use the shortcuts below to get straight to the work you need.</p>
+<div class="dt-shortcuts"><a href="?view=tasks">☑ Manage tasks</a><a href="?view=goals">◎ View goals</a><a href="?view=meetings">▣ Record a meeting</a><a href="?view=submit">＋ Submit an update</a></div></div>
+<div class="dt-overview-box"><h2>A simple workflow</h2><p>Use these three steps to keep every department moving forward.</p>
+<div class="dt-overview-steps"><div class="dt-overview-step"><strong>1. Plan</strong><span>Set clear goals and targets</span></div><div class="dt-overview-step"><strong>2. Organise</strong><span>Assign tasks and record decisions</span></div><div class="dt-overview-step"><strong>3. Report</strong><span>Share progress and evidence</span></div></div></div>
+</section>
 <div class="dt-stats"><div class="dt-stat"><small>Departments assigned</small><strong id="statDepartments">—</strong></div><div class="dt-stat"><small>Active goals</small><strong id="statGoals">—</strong></div><div class="dt-stat"><small>Reports submitted</small><strong id="statReports">—</strong></div><div class="dt-stat"><small>Awaiting review</small><strong id="statPending">—</strong></div></div>
 <section class="dt-panel dt-section" id="performance" dt-view><div class="dt-section-head"><h2>Department performance</h2><span class="dt-muted">Calculated from task completion</span></div><div id="departmentPerformance"><div class="dt-muted">Loading performance…</div></div></section>
 <section class="dt-section" id="goals" dt-view><div class="dt-section-head"><h2>Goals & targets</h2><span class="dt-muted">Owned by department heads</span></div><div class="dt-list" id="goalList"><div class="dt-card">Loading goals…</div></div></section>
