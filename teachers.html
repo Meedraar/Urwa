@@ -173,7 +173,7 @@ const educators = [
       photo.onerror=()=>{photo.remove();};
       const rim=document.createElement("span");rim.className="abla-rim";
       const plaque=document.createElement("div");plaque.className="abla-plaque";
-      const title=document.createElement("div");title.className="abla-name";title.textContent=name;
+      const title=document.createElement("div");title.className="abla-name";title.textContent=`Abla ${name.replace(/^Abla\\s+/i, "")}`;
       const arabic=document.createElement("div");arabic.className="abla-arabic";arabic.textContent=artwork.arabic||"";
       const meaning=document.createElement("div");meaning.className="abla-meaning";meaning.textContent=artwork.label;
       plaque.append(title,arabic,meaning);
