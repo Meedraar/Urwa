@@ -347,4 +347,111 @@ body[data-view="goals"] #goalForm .dt-field select{min-height:39px!important;pad
 }
 </style>
 
+
+<style id="dt-matching-compact-workspaces">
+/* Match the compact single-screen Goals & Targets layout across workspace pages. */
+body[data-view="departments"] #departments .dt-dept-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important
+}
+body[data-view="departments"] #departments .dt-dept-card{
+ padding:13px!important;min-height:112px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important
+}
+body[data-view="departments"] #departments .dt-dept-card p{font-size:.82rem!important;line-height:1.35!important;margin:5px 0 8px!important}
+body[data-view="departments"] #tasks>.dt-grid,
+body[data-view="meetings"]>.dt-grid,
+body[data-view="documents"]>.dt-grid{
+ display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr)!important;gap:14px!important;align-items:stretch!important
+}
+body[data-view="tasks"] #tasks .dt-panel,
+body[data-view="meetings"] #meetings .dt-panel,
+body[data-view="documents"] #documents .dt-panel{padding:15px!important;min-width:0!important}
+body[data-view="tasks"] #taskForm{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 12px!important;align-items:start!important
+}
+body[data-view="tasks"] #taskForm>.dt-field:nth-of-type(1),
+body[data-view="tasks"] #taskForm>.dt-field:nth-of-type(2),
+body[data-view="tasks"] #taskForm>.dt-field:nth-of-type(3),
+body[data-view="tasks"] #taskForm>.dt-field:nth-of-type(4){grid-column:span 1!important}
+body[data-view="tasks"] #taskForm>.dt-field:nth-of-type(3){grid-column:1/-1!important}
+body[data-view="tasks"] #taskForm>.dt-grid{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body[data-view="tasks"] #taskForm>.dt-btn{grid-column:1/-1!important;justify-self:start!important}
+body[data-view="meetings"] #meetingForm{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 12px!important;align-items:start!important
+}
+body[data-view="meetings"] #meetingForm>.dt-field:nth-of-type(4),
+body[data-view="meetings"] #meetingForm>.dt-field:nth-of-type(5),
+body[data-view="meetings"] #meetingForm>.dt-field:nth-of-type(6),
+body[data-view="meetings"] #meetingForm>.dt-field:nth-of-type(7){grid-column:span 1!important}
+body[data-view="meetings"] #meetingForm>.dt-btn{grid-column:1/-1!important;justify-self:start!important}
+body[data-view="documents"] #documentForm{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 12px!important;align-items:start!important
+}
+body[data-view="documents"] #documentForm>.dt-field:nth-of-type(5){grid-column:1/-1!important}
+body[data-view="documents"] #documentForm>.dt-btn{grid-column:1/-1!important;justify-self:start!important}
+body[data-view="submit"] #submit.dt-grid{
+ display:block!important;margin:8px 0!important
+}
+body[data-view="submit"] #submit>.dt-panel{
+ display:block!important;width:100%!important;max-width:none!important;padding:16px 18px!important
+}
+body[data-view="submit"] #reportForm{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 14px!important;align-items:start!important
+}
+body[data-view="submit"] #reportForm>.dt-field{min-width:0!important;margin:0 0 9px!important}
+body[data-view="submit"] #reportForm>.dt-field:nth-of-type(5){grid-column:1/-1!important}
+body[data-view="submit"] #reportForm>.dt-grid{grid-column:1/3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body[data-view="submit"] #reportForm>.dt-btn{grid-column:3!important;align-self:end!important;justify-self:start!important;margin-bottom:8px!important}
+body[data-view="tasks"] #taskForm .dt-field textarea,
+body[data-view="meetings"] #meetingForm .dt-field textarea,
+body[data-view="documents"] #documentForm .dt-field textarea,
+body[data-view="submit"] #reportForm .dt-field textarea{
+ min-height:56px!important;height:56px!important;resize:vertical!important
+}
+body[data-view="tasks"] #taskForm .dt-field input,
+body[data-view="tasks"] #taskForm .dt-field select,
+body[data-view="meetings"] #meetingForm .dt-field input,
+body[data-view="meetings"] #meetingForm .dt-field select,
+body[data-view="documents"] #documentForm .dt-field input,
+body[data-view="documents"] #documentForm .dt-field select,
+body[data-view="submit"] #reportForm .dt-field input,
+body[data-view="submit"] #reportForm .dt-field select{min-height:39px!important;padding:8px 10px!important}
+body[data-view="tasks"] #taskList,
+body[data-view="meetings"] #meetingList,
+body[data-view="documents"] #documentList{gap:8px!important}
+body[data-view="tasks"] #taskList .dt-empty,
+body[data-view="meetings"] #meetingList .dt-empty,
+body[data-view="documents"] #documentList .dt-empty{padding:16px!important}
+@media(max-width:1050px){
+ body[data-view="departments"] #departments .dt-dept-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body[data-view="tasks"] #tasks>.dt-grid,
+ body[data-view="meetings"] #meetings>.dt-grid,
+ body[data-view="documents"] #documents>.dt-grid{grid-template-columns:minmax(0,1fr)!important}
+ body[data-view="meetings"] #meetingForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ body[data-view="departments"] #departments .dt-dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-view="tasks"] #taskForm,
+ body[data-view="meetings"] #meetingForm,
+ body[data-view="documents"] #documentForm,
+ body[data-view="submit"] #reportForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-view="meetings"] #meetingForm>.dt-field:nth-of-type(n+4),
+ body[data-view="documents"] #documentForm>.dt-field:nth-of-type(5),
+ body[data-view="submit"] #reportForm>.dt-field:nth-of-type(5){grid-column:1/-1!important}
+ body[data-view="submit"] #reportForm>.dt-grid{grid-column:1/-1!important}
+ body[data-view="submit"] #reportForm>.dt-btn{grid-column:1/-1!important}
+}
+@media(max-width:520px){
+ body[data-view="departments"] #departments .dt-dept-grid{grid-template-columns:1fr!important}
+ body[data-view="tasks"] #taskForm,
+ body[data-view="meetings"] #meetingForm,
+ body[data-view="documents"] #documentForm,
+ body[data-view="submit"] #reportForm{grid-template-columns:minmax(0,1fr)!important}
+ body[data-view="tasks"] #taskForm>*,
+ body[data-view="meetings"] #meetingForm>*,
+ body[data-view="documents"] #documentForm>*,
+ body[data-view="submit"] #reportForm>*{grid-column:1!important}
+ body[data-view="submit"] #reportForm>.dt-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
 </body></html>
