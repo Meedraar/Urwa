@@ -98,6 +98,27 @@ body[data-view="access"] [dt-view]:not(#access){display:none!important}
 .dt-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:620px){.dt-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+
+<style id="dt-page-heading-and-form-polish">
+/* The sticky page header already names the current workspace page. */
+.dt-section-head{display:none!important}
+#submit>.dt-panel>h2{display:none!important}
+/* Use the available width for the report form instead of leaving a blank half-column. */
+#submit.dt-grid{display:block!important}
+#submit>.dt-panel{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#submit form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important;align-items:start}
+#submit form>.dt-field{min-width:0}
+#submit form>.dt-field:nth-of-type(5),
+#submit form>.dt-field:nth-of-type(7){grid-column:1/-1}
+#submit form>.dt-grid{grid-column:1/-1}
+#submit form>.dt-btn{justify-self:start}
+@media(max-width:680px){
+ #submit form{grid-template-columns:minmax(0,1fr)!important}
+ #submit form>.dt-field:nth-of-type(5),
+ #submit form>.dt-field:nth-of-type(7){grid-column:auto}
+ #submit form>.dt-grid{grid-column:auto}
+}
+</style>
 </head>
 <body>
 <div class="urwa-app"><div class="urwa-layout">
