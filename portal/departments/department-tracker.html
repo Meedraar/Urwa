@@ -10,6 +10,63 @@
 @media(max-width:850px){.dt-stats{grid-template-columns:repeat(2,1fr)}.dt-grid{grid-template-columns:1fr}}@media(max-width:520px){.dt-stats{grid-template-columns:1fr 1fr}.dt-panel{padding:14px}.dt-hero{padding:22px}}
 </style>
   <link rel="stylesheet" href="/css/urwa-theme.css?v=7">
+
+<style id="department-tracker-layout-fix">
+/* Department tracker: fixed, readable sidebar + one natural document scroll */
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;overflow-y:auto!important;background:#fbf6e9}
+.urwa-app,.urwa-layout{min-height:100vh;height:auto;overflow:visible}
+.urwa-sidebar{position:fixed!important;inset:0 auto 0 0!important;width:322px!important;height:100vh!important;height:100dvh!important;max-height:100dvh;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;background:#0e4a40!important;color:#fff!important;z-index:100!important;border-right:1px solid #ffffff22!important}
+.urwa-brand{flex:0 0 auto;border-bottom:1px solid #ffffff35!important;padding:16px 22px!important}
+.urwa-brand-name,.urwa-brand-tagline,.urwa-profile strong,.urwa-profile span{color:#fff!important;opacity:1!important}
+.urwa-brand-tagline{color:#f2d68d!important}
+.urwa-profile{flex:0 0 auto;border-bottom:1px solid #ffffff35!important}
+.urwa-profile strong{font-size:1rem!important}
+.urwa-profile span{color:#e4eee9!important}
+.urwa-nav{flex:1 0 auto;padding:18px 15px!important;gap:6px!important}
+.urwa-nav-label{color:#f2d68d!important;opacity:1!important;font-weight:800!important}
+.urwa-nav a,.urwa-sidebar .urwa-nav a{color:#f2f6f3!important;opacity:1!important;font-weight:500}
+.urwa-nav a:hover,.urwa-nav a:focus-visible{background:#ffffff20!important;color:#fff!important}
+.urwa-nav a.active{background:#e3f0ea!important;color:#0e4a40!important;font-weight:800!important}
+.urwa-sidebar-bottom{flex:0 0 auto;margin-top:auto!important;border-top:1px solid #ffffff35!important;padding:15px 12px 18px!important}
+.urwa-sidebar-bottom a{color:#fff!important;opacity:1!important}
+.urwa-sidebar-bottom a:hover{background:#ffffff20!important;color:#fff!important}
+.urwa-main{width:calc(100% - 322px)!important;min-height:100vh;margin-left:322px!important;overflow:visible!important}
+.urwa-topbar{position:relative!important;top:auto!important;z-index:2;min-height:76px}
+.urwa-content{width:100%;max-width:1500px;padding:24px clamp(18px,2.3vw,34px) 42px!important;overflow:visible!important}
+.dt-wrap{max-width:none!important;width:100%}
+.dt-hero{margin-bottom:18px;padding:24px 28px}
+.dt-stats{margin:14px 0 18px;gap:10px}
+.dt-stat{padding:15px 18px}
+.dt-section{margin:16px 0}
+.dt-section-head{margin-bottom:10px}
+.dt-panel,.dt-card{padding:16px}
+.dt-grid{gap:14px}
+.dt-field{margin-bottom:10px}
+.dt-field textarea{min-height:74px}
+#reports{margin-top:16px}
+#access{margin-top:16px}
+.dt-list{gap:9px}
+.dt-message{margin:8px 0}
+@media(max-width:900px){
+ .urwa-sidebar{width:min(322px,86vw)!important;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 35px #092c2540}
+ .urwa-sidebar.open{transform:translateX(0)}
+ .urwa-main{width:100%!important;margin-left:0!important}
+ .urwa-menu-button{display:inline-flex!important;align-items:center;justify-content:center}
+ .urwa-topbar{position:sticky!important;top:0!important;padding:10px 16px!important;background:#fff!important}
+ .urwa-content{padding:18px 16px 32px!important}
+}
+@media(max-width:650px){
+ .dt-hero{padding:20px;border-radius:14px}
+ .dt-hero h1{font-size:1.55rem}
+ .dt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dt-grid{grid-template-columns:minmax(0,1fr)}
+ .dt-section-head{align-items:flex-start;flex-direction:column}
+ .dt-panel{padding:14px}
+ .dt-field input,.dt-field select,.dt-field textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.urwa-sidebar{transition:none}}
+</style>
 </head>
 <body>
 <div class="urwa-app"><div class="urwa-layout">
