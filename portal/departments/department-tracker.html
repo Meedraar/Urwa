@@ -82,16 +82,16 @@ body[data-view="overview"] #tasks,
 body[data-view="overview"] #meetings,
 body[data-view="overview"] #documents,
 body[data-view="overview"] #access{display:none!important}
-body[data-view="performance"] .dt-view:not(#performance),
-body[data-view="goals"] .dt-view:not(#goals):not(#createGoalPanel),
-body[data-view="reports"] .dt-view:not(#reports),
-body[data-view="submit"] .dt-view:not(#submit),
-body[data-view="departments"] .dt-view:not(#departments),
-body[data-view="tasks"] .dt-view:not(#tasks),
-body[data-view="meetings"] .dt-view:not(#meetings),
-body[data-view="documents"] .dt-view:not(#documents),
-body[data-view="access"] .dt-view:not(#access){display:none!important}
-.dt-view{margin-top:12px!important}
+body[data-view="performance"] [dt-view]:not(#performance),
+body[data-view="goals"] [dt-view]:not(#goals):not(#createGoalPanel),
+body[data-view="reports"] [dt-view]:not(#reports),
+body[data-view="submit"] [dt-view]:not(#submit),
+body[data-view="departments"] [dt-view]:not(#departments),
+body[data-view="tasks"] [dt-view]:not(#tasks),
+body[data-view="meetings"] [dt-view]:not(#meetings),
+body[data-view="documents"] [dt-view]:not(#documents),
+body[data-view="access"] [dt-view]:not(#access){display:none!important}
+[dt-view]{margin-top:12px!important}
 .dt-hero{padding:15px 20px!important}
 .dt-hero h1{font-size:1.55rem!important}
 .dt-hero p{font-size:.9rem!important}
