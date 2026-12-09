@@ -5,6 +5,7 @@ let me, profile, departments=[], memberships=[], people=[], tasks=[], meetings=[
 const departmentFilters={tasks:'all',meetings:'all',documents:'all'};
 const filtered=(rows,view)=>departmentFilters[view]==='all'?rows:rows.filter(row=>row.department_id===departmentFilters[view]);
 function renderDepartmentTabs(){
+ return; // Department filter bars are intentionally removed from this interface.
  const views=[['tasks','taskDepartmentFilters'],['meetings','meetingDepartmentFilters'],['documents','documentDepartmentFilters']];
  for(const [view,id] of views){
   const el=$(id);if(!el)continue;
@@ -29,13 +30,16 @@ function renderDepartments(){
  $('departmentDirectory').innerHTML=available().map(d=>'<article class="dt-dept-card"><h3>'+esc(d.name)+'</h3><p>'+esc(d.description||d.purpose||'Department workspace and accountability.')+'</p><div class="dt-meta" style="margin-top:10px"><span class="dt-pill">'+(lead(d.id)?'Head access':'Member access')+'</span></div></article>').join('')||'<div class="dt-empty">No department access has been assigned.</div>';
 }
 function renderTasks(){
+ if(!$('taskList')) return;
  $('taskList').innerHTML=filtered(tasks,'tasks').map(t=>{const a=t.department_task_assignees?.[0];const who=people.find(p=>p.id===a?.profile_id)?.full_name||'Unassigned';const canEdit=admin||lead(t.department_id)||a?.profile_id===me.id;return '<article class="dt-task-row"><div class="dt-inline"><span class="dt-pill">'+esc(t.status.replace('_',' '))+'</span><span class="dt-meta">'+esc(t.priority)+' priority · '+esc(departments.find(d=>d.id===t.department_id)?.name||'Department')+'</span></div><h3>'+esc(t.title)+'</h3><p class="dt-muted">'+esc(t.description||'No additional instructions')+'</p><div class="dt-meta">Assigned: '+esc(who)+' · Due: '+esc(t.due_at?new Date(t.due_at).toLocaleDateString():'Not set')+'</div>'+(canEdit?'<div style="margin-top:9px"><label class="dt-muted">Update status <select data-task-status="'+t.id+'"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option></select></label></div>':'')+'</article>';}).join('')||'<div class="dt-empty">No tasks yet. Create the first task for this department.</div>';
  document.querySelectorAll('[data-task-status]').forEach(el=>{const t=tasks.find(x=>x.id===el.dataset.taskStatus);el.value=t.status;el.addEventListener('change',async()=>{const old=t.status;try{const {error}=await supabase.from('department_tasks').update({status:el.value,updated_at:new Date().toISOString()}).eq('id',t.id);if(error)throw error;t.status=el.value;notice('Task status updated.');renderSummary();}catch(e){el.value=old;notice(e.message,true);}});});
 }
 function renderMeetings(){
+ if(!$('meetingList')) return;
  $('meetingList').innerHTML=filtered(meetings,'meetings').map(m=>'<article class="dt-task-row"><div class="dt-meta">'+esc(departments.find(d=>d.id===m.department_id)?.name||'Department')+' · '+esc(new Date(m.meeting_date).toLocaleString())+'</div><h3>'+esc(m.title)+'</h3>'+(m.attendees?'<p><strong>Attendees:</strong> '+esc(m.attendees)+'</p>':'')+(m.minutes?'<p><strong>Minutes:</strong> '+esc(m.minutes)+'</p>':'')+(m.decisions?'<p><strong>Decisions:</strong> '+esc(m.decisions)+'</p>':'')+(m.action_points?'<p><strong>Action points:</strong> '+esc(m.action_points)+'</p>':'')+'</article>').join('')||'<div class="dt-empty">No meeting records have been added.</div>';
 }
 function renderDocuments(){
+ if(!$('documentList')) return;
  $('documentList').innerHTML=filtered(documents,'documents').map(d=>{const url=/^https?:\/\//i.test(d.document_url)?d.document_url:'#';return '<article class="dt-task-row"><div class="dt-meta">'+esc(d.category)+' · '+esc(departments.find(x=>x.id===d.department_id)?.name||'Department')+'</div><h3>'+esc(d.title)+'</h3>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open resource ↗</a></article>';}).join('')||'<div class="dt-empty">No resources have been added yet.</div>';
 }
 function renderSummary(){
