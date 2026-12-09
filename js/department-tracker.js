@@ -139,6 +139,15 @@ async function init() {
   ]);
   if (d.error) throw d.error;
   departments = d.data || [];
+  // Resolve the Team Access view before the no-department-access early return.
+  // Admins must still be able to see/manage access even when no departments exist yet.
+  if (isAdmin) {
+    await setupAdmin();
+  } else if (document.body.dataset.view === 'access') {
+    const panel = $('access');
+    panel.classList.remove('dt-hidden');
+    panel.innerHTML = '<h2>Team Access</h2><p class="dt-muted">This page is available to URWA administrators only. If you need department access, please contact the administration team.</p>';
+  }
   const available = availableDepartments();
   if (!available.length) {
     msg('No department access has been assigned. Contact administration.', true);
@@ -150,7 +159,6 @@ async function init() {
   fillDepartments('reportDepartment', available);
   $('createGoalPanel').classList.toggle('dt-hidden', !isAdmin && !memberships.some(m => canHead(m.department_id)));
   await loadData();
-  if (isAdmin) await setupAdmin();
   $('reportDepartment').addEventListener('change', refreshGoals);
   $('goalForm').addEventListener('submit', saveGoal);
   $('reportForm').addEventListener('submit', saveReport);
