@@ -519,6 +519,67 @@ body[data-view="submit"] #submit #reportForm>button{
  body[data-view="submit"] #submit #reportForm>.dt-grid{grid-template-columns:1fr!important}
 }
 </style>
+<style id="submit-update-layout-actual">
+/* Submit Update: override earlier width and grid rules in this page. */
+body[data-view="submit"] .urwa-main .urwa-content,
+body[data-view="submit"] .urwa-main .dt-wrap{
+  width:100%!important;max-width:none!important;min-width:0!important;
+}
+body[data-view="submit"] #submit.dt-panel{
+  display:block!important;float:none!important;position:relative!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:12px 0 20px!important;padding:16px 18px!important;
+  box-sizing:border-box!important;
+}
+body[data-view="submit"] #submit>h2{display:none!important}
+body[data-view="submit"] #submit #reportForm{
+  display:grid!important;width:100%!important;max-width:none!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px 14px!important;align-items:end!important;box-sizing:border-box!important;
+}
+body[data-view="submit"] #submit #reportForm>.dt-field{
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+  width:100%!important;min-width:0!important;margin:0!important;
+}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(1),
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(2),
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(3){grid-column:span 1!important}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(4),
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(5){grid-column:1/-1!important}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(6){grid-column:1!important}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(7){grid-column:2/4!important}
+body[data-view="submit"] #submit #reportForm>.dt-grid{
+  grid-column:1/3!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;margin:0!important;min-width:0!important;
+}
+body[data-view="submit"] #submit #reportForm>.dt-grid .dt-field{margin:0!important;min-width:0!important}
+body[data-view="submit"] #submit #reportForm input,
+body[data-view="submit"] #submit #reportForm select{
+  width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;
+  padding:7px 10px!important;box-sizing:border-box!important;
+}
+body[data-view="submit"] #submit #reportForm #reportDetails{
+  width:100%!important;height:58px!important;min-height:58px!important;
+  padding:8px 10px!important;box-sizing:border-box!important;
+}
+body[data-view="submit"] #submit #reportForm>button{
+  grid-column:3!important;justify-self:start!important;align-self:end!important;
+  margin:0 0 1px!important;min-height:38px!important;padding:8px 16px!important;
+}
+@media(max-width:850px){
+ body[data-view="submit"] #submit #reportForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(7){grid-column:1/-1!important}
+ body[data-view="submit"] #submit #reportForm>.dt-grid,
+ body[data-view="submit"] #submit #reportForm>button{grid-column:1/-1!important}
+}
+@media(max-width:560px){
+ body[data-view="submit"] #submit.dt-panel{padding:12px!important}
+ body[data-view="submit"] #submit #reportForm{grid-template-columns:minmax(0,1fr)!important}
+ body[data-view="submit"] #submit #reportForm>*{grid-column:1!important}
+ body[data-view="submit"] #submit #reportForm>.dt-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 </body></html>
 <style id="department-entry-only-layout">
 body[data-view="tasks"] #tasks .dt-grid,
