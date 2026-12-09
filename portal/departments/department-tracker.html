@@ -126,6 +126,78 @@ body[data-view="access"] [dt-view]:not(#access){display:none!important}
 .dt-department-tabs button[aria-pressed="true"]{background:#0e4a40;border-color:#0e4a40;color:#fff;box-shadow:0 2px 7px #0e4a4020}
 .dt-department-tabs button:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
 @media(max-width:650px){.dt-department-tabs{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 11px;scrollbar-width:thin}.dt-department-tabs button{flex:0 0 auto}}
+</style><style id="submit-update-match-goals">
+/* Give Submit Update the same full-width panel treatment as Create a department goal. */
+body[data-view="submit"] .dt-grid.dt-section:has(> #submit){
+  display:block!important;grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;max-width:none!important;
+}
+body[data-view="submit"] #submit.dt-panel{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:12px 0 20px!important;
+  padding:20px 26px!important;box-sizing:border-box!important;
+}
+body[data-view="submit"] #submit>h2{
+  display:block!important;margin:0 0 22px!important;
+  font-family:Georgia,serif!important;font-size:1.75rem!important;
+  line-height:1.25!important;color:#0e4a40!important;
+}
+body[data-view="submit"] #submit #reportForm{
+  display:grid!important;width:100%!important;max-width:none!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:16px 20px!important;align-items:end!important;box-sizing:border-box!important;
+}
+body[data-view="submit"] #submit #reportForm>.dt-field{
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  width:100%!important;min-width:0!important;margin:0!important;
+}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(1),
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(2),
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(3){grid-column:span 2!important}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(4),
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(5){grid-column:1/-1!important}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(6){grid-column:span 2!important}
+body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(7){grid-column:span 4!important}
+body[data-view="submit"] #submit #reportForm>.dt-grid{
+  grid-column:span 4!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px 20px!important;margin:0!important;min-width:0!important;
+}
+body[data-view="submit"] #submit #reportForm>.dt-grid .dt-field{margin:0!important;min-width:0!important}
+body[data-view="submit"] #submit #reportForm label{
+  font-size:1rem!important;font-weight:700!important;color:#304d47!important;
+}
+body[data-view="submit"] #submit #reportForm input,
+body[data-view="submit"] #submit #reportForm select{
+  width:100%!important;min-width:0!important;height:60px!important;min-height:60px!important;
+  padding:12px 16px!important;box-sizing:border-box!important;
+  border-radius:15px!important;font-size:1.05rem!important;
+}
+body[data-view="submit"] #submit #reportForm #reportDetails{
+  width:100%!important;height:88px!important;min-height:88px!important;
+  padding:14px 16px!important;box-sizing:border-box!important;border-radius:15px!important;
+}
+body[data-view="submit"] #submit #reportForm>button{
+  grid-column:span 2!important;justify-self:start!important;align-self:end!important;
+  margin:0 0 1px!important;min-height:64px!important;padding:12px 24px!important;
+  border-radius:15px!important;font-size:1.05rem!important;
+}
+@media(max-width:850px){
+ body[data-view="submit"] #submit #reportForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(1),
+ body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(2),
+ body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(3),
+ body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(6),
+ body[data-view="submit"] #submit #reportForm>.dt-field:nth-of-type(7),
+ body[data-view="submit"] #submit #reportForm>.dt-grid,
+ body[data-view="submit"] #submit #reportForm>button{grid-column:1/-1!important}
+}
+@media(max-width:560px){
+ body[data-view="submit"] #submit.dt-panel{padding:16px!important}
+ body[data-view="submit"] #submit #reportForm{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ body[data-view="submit"] #submit #reportForm>*{grid-column:1!important}
+ body[data-view="submit"] #submit #reportForm>.dt-grid{grid-template-columns:minmax(0,1fr)!important}
+}
 </style></head>
 <body>
 <div class="urwa-app"><div class="urwa-layout">
