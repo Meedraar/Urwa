@@ -2,6 +2,23 @@ import { supabase } from './supabase.js';
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let me, profile, departments=[], memberships=[], people=[], tasks=[], meetings=[], documents=[], goals=[], reports=[], admin=false;
+const departmentFilters={tasks:'all',meetings:'all',documents:'all'};
+const filtered=(rows,view)=>departmentFilters[view]==='all'?rows:rows.filter(row=>row.department_id===departmentFilters[view]);
+function renderDepartmentTabs(){
+ const views=[['tasks','taskDepartmentFilters'],['meetings','meetingDepartmentFilters'],['documents','documentDepartmentFilters']];
+ for(const [view,id] of views){
+  const el=$(id);if(!el)continue;
+  const current=departmentFilters[view];
+  el.innerHTML='<button type="button" data-department-filter="'+view+'" data-department-id="all" aria-pressed="'+(current==='all')+'">All departments</button>'+available().map(d=>'<button type="button" data-department-filter="'+view+'" data-department-id="'+d.id+'" aria-pressed="'+(current===d.id)+'">'+esc(d.name)+'</button>').join('');
+  el.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+   departmentFilters[view]=btn.dataset.departmentId;
+   renderDepartmentTabs();
+   if(view==='tasks')renderTasks();
+   if(view==='meetings')renderMeetings();
+   if(view==='documents')renderDocuments();
+  }));
+ }
+}
 const active = m => ['active','renewal_pending','under_review','renewed'].includes(m.membership_status);
 const access = id => admin || memberships.some(m=>m.department_id===id&&active(m));
 const lead = id => admin || memberships.some(m=>m.department_id===id&&active(m)&&m.department_positions?.is_leadership);
@@ -12,14 +29,14 @@ function renderDepartments(){
  $('departmentDirectory').innerHTML=available().map(d=>'<article class="dt-dept-card"><h3>'+esc(d.name)+'</h3><p>'+esc(d.description||d.purpose||'Department workspace and accountability.')+'</p><div class="dt-meta" style="margin-top:10px"><span class="dt-pill">'+(lead(d.id)?'Head access':'Member access')+'</span></div></article>').join('')||'<div class="dt-empty">No department access has been assigned.</div>';
 }
 function renderTasks(){
- $('taskList').innerHTML=tasks.map(t=>{const a=t.department_task_assignees?.[0];const who=people.find(p=>p.id===a?.profile_id)?.full_name||'Unassigned';const canEdit=admin||lead(t.department_id)||a?.profile_id===me.id;return '<article class="dt-task-row"><div class="dt-inline"><span class="dt-pill">'+esc(t.status.replace('_',' '))+'</span><span class="dt-meta">'+esc(t.priority)+' priority · '+esc(departments.find(d=>d.id===t.department_id)?.name||'Department')+'</span></div><h3>'+esc(t.title)+'</h3><p class="dt-muted">'+esc(t.description||'No additional instructions')+'</p><div class="dt-meta">Assigned: '+esc(who)+' · Due: '+esc(t.due_at?new Date(t.due_at).toLocaleDateString():'Not set')+'</div>'+(canEdit?'<div style="margin-top:9px"><label class="dt-muted">Update status <select data-task-status="'+t.id+'"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option></select></label></div>':'')+'</article>';}).join('')||'<div class="dt-empty">No tasks yet. Create the first task for this department.</div>';
+ $('taskList').innerHTML=filtered(tasks,'tasks').map(t=>{const a=t.department_task_assignees?.[0];const who=people.find(p=>p.id===a?.profile_id)?.full_name||'Unassigned';const canEdit=admin||lead(t.department_id)||a?.profile_id===me.id;return '<article class="dt-task-row"><div class="dt-inline"><span class="dt-pill">'+esc(t.status.replace('_',' '))+'</span><span class="dt-meta">'+esc(t.priority)+' priority · '+esc(departments.find(d=>d.id===t.department_id)?.name||'Department')+'</span></div><h3>'+esc(t.title)+'</h3><p class="dt-muted">'+esc(t.description||'No additional instructions')+'</p><div class="dt-meta">Assigned: '+esc(who)+' · Due: '+esc(t.due_at?new Date(t.due_at).toLocaleDateString():'Not set')+'</div>'+(canEdit?'<div style="margin-top:9px"><label class="dt-muted">Update status <select data-task-status="'+t.id+'"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option></select></label></div>':'')+'</article>';}).join('')||'<div class="dt-empty">No tasks yet. Create the first task for this department.</div>';
  document.querySelectorAll('[data-task-status]').forEach(el=>{const t=tasks.find(x=>x.id===el.dataset.taskStatus);el.value=t.status;el.addEventListener('change',async()=>{const old=t.status;try{const {error}=await supabase.from('department_tasks').update({status:el.value,updated_at:new Date().toISOString()}).eq('id',t.id);if(error)throw error;t.status=el.value;notice('Task status updated.');renderSummary();}catch(e){el.value=old;notice(e.message,true);}});});
 }
 function renderMeetings(){
- $('meetingList').innerHTML=meetings.map(m=>'<article class="dt-task-row"><div class="dt-meta">'+esc(departments.find(d=>d.id===m.department_id)?.name||'Department')+' · '+esc(new Date(m.meeting_date).toLocaleString())+'</div><h3>'+esc(m.title)+'</h3>'+(m.attendees?'<p><strong>Attendees:</strong> '+esc(m.attendees)+'</p>':'')+(m.minutes?'<p><strong>Minutes:</strong> '+esc(m.minutes)+'</p>':'')+(m.decisions?'<p><strong>Decisions:</strong> '+esc(m.decisions)+'</p>':'')+(m.action_points?'<p><strong>Action points:</strong> '+esc(m.action_points)+'</p>':'')+'</article>').join('')||'<div class="dt-empty">No meeting records have been added.</div>';
+ $('meetingList').innerHTML=filtered(meetings,'meetings').map(m=>'<article class="dt-task-row"><div class="dt-meta">'+esc(departments.find(d=>d.id===m.department_id)?.name||'Department')+' · '+esc(new Date(m.meeting_date).toLocaleString())+'</div><h3>'+esc(m.title)+'</h3>'+(m.attendees?'<p><strong>Attendees:</strong> '+esc(m.attendees)+'</p>':'')+(m.minutes?'<p><strong>Minutes:</strong> '+esc(m.minutes)+'</p>':'')+(m.decisions?'<p><strong>Decisions:</strong> '+esc(m.decisions)+'</p>':'')+(m.action_points?'<p><strong>Action points:</strong> '+esc(m.action_points)+'</p>':'')+'</article>').join('')||'<div class="dt-empty">No meeting records have been added.</div>';
 }
 function renderDocuments(){
- $('documentList').innerHTML=documents.map(d=>{const url=/^https?:\/\//i.test(d.document_url)?d.document_url:'#';return '<article class="dt-task-row"><div class="dt-meta">'+esc(d.category)+' · '+esc(departments.find(x=>x.id===d.department_id)?.name||'Department')+'</div><h3>'+esc(d.title)+'</h3>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open resource ↗</a></article>';}).join('')||'<div class="dt-empty">No resources have been added yet.</div>';
+ $('documentList').innerHTML=filtered(documents,'documents').map(d=>{const url=/^https?:\/\//i.test(d.document_url)?d.document_url:'#';return '<article class="dt-task-row"><div class="dt-meta">'+esc(d.category)+' · '+esc(departments.find(x=>x.id===d.department_id)?.name||'Department')+'</div><h3>'+esc(d.title)+'</h3>'+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open resource ↗</a></article>';}).join('')||'<div class="dt-empty">No resources have been added yet.</div>';
 }
 function renderSummary(){
  // Overview dashboard summaries use the same live data as the department workspace.
@@ -48,7 +65,7 @@ function renderSummary(){
 }
 async function loadExtended(){
  const ids=available().map(d=>d.id);
- if(!ids.length){renderDepartments();renderTasks();renderMeetings();renderDocuments();renderSummary();return;}
+ if(!ids.length){renderDepartments();renderDepartmentTabs();renderTasks();renderMeetings();renderDocuments();renderSummary();return;}
  const [t,a,m,docs,memberRows,g,r]=await Promise.all([
   supabase.from('department_tasks').select('*').in('department_id',ids).order('created_at',{ascending:false}),
   supabase.from('department_task_assignees').select('*'),
@@ -65,7 +82,7 @@ async function loadExtended(){
  const peopleIds=[...new Set([...(memberRows.data||[]).map(x=>x.profile_id),me.id])];
  const p=await supabase.from('profiles').select('id,full_name').in('id',peopleIds);
  people=p.error?[]:(p.data||[]);
- renderDepartments();renderTasks();renderMeetings();renderDocuments();renderSummary();
+ renderDepartments();renderDepartmentTabs();renderTasks();renderMeetings();renderDocuments();renderSummary();
 }
 async function submit(form,work,success){
  const btn=form.querySelector('[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Saving…';
