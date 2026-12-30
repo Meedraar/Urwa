@@ -441,7 +441,6 @@ main {
       <a href="contact.html">Contact</a>
       <a href="enroll.html" class="join-button">Join Us</a>
     </nav>
-    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="urwaMobileNav" aria-expanded="false">☰</button>
 
   </div>
 </header>
@@ -449,7 +448,7 @@ main {
 <main>
   <!-- Introduction -->
   <section class="intro">
-    <h2>Connected by the Qur’an. United in purpose.</h2>
+    <h1>Connected by the Qur’an.<br> United in purpose.</h1>
     <p>
       At Urwatul Wuthqaa, we bring together students, educators and
       dedicated teams with one shared purpose: growing closer to Allah
@@ -588,39 +587,65 @@ main {
 
 
 <link rel="stylesheet" href="/css/urwa-unified.css?v=4">
-<script data-mobile-navigation-shared>
-(() => {
-  const header = document.querySelector(".navbar");
-  const nav = header?.querySelector(".nav-links");
-  const toggle = header?.querySelector(".mobile-menu-toggle");
-  if (!header || !nav || !toggle || toggle.dataset.bound === "true") return;
-  toggle.dataset.bound = "true";
-  const close = () => {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open navigation");
-    toggle.textContent = "☰";
-  };
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    toggle.textContent = open ? "×" : "☰";
-  });
-  nav.addEventListener("click", event => {
-    if (event.target.closest("a")) close();
-  });
-  document.addEventListener("click", event => {
-    if (!header.contains(event.target)) close();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") close();
-  });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) close();
-  });
-})();
-</script>
+<style>
+/* Community page refinements; shared navigation remains the only menu controller. */
+.page main{width:min(1160px,calc(100% - 48px));margin-inline:auto;padding:32px 0 44px;gap:24px}
+.page .intro{padding:42px 24px;border-radius:16px;background:linear-gradient(120deg,#09372f,#0e4a40)}
+.page .intro h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.5vw,42px);line-height:1.2;margin-bottom:16px;color:#fff}
+.page .intro p{max-width:760px;font-size:15px;line-height:1.8;color:#f2f7f4}
+.page .community-section{padding:32px;border-radius:16px}
+.page .section-heading{margin-bottom:24px}
+.page .section-heading h2{font-size:clamp(24px,3vw,32px);line-height:1.25}
+.page .section-heading p{font-size:14px;margin-top:8px;color:#50645b}
+.page .community-grid{gap:16px}
+.page .community-card{display:flex;flex-direction:column;padding:22px;border-radius:12px;min-width:0}
+.page .card-top{gap:12px;margin-bottom:12px}
+.page .card-icon{width:38px;height:38px;font-size:19px}
+.page .community-card h3{font-size:19px;line-height:1.3}
+.page .community-card p{font-size:14px;line-height:1.7;color:#50645b;flex:1}
+.page .card-link{font-size:13px;line-height:1.5;color:#795208;margin-top:14px;min-height:24px}
+.page .card-link:hover{text-decoration:underline}
+.page .support-section{gap:16px}
+.page .support-card{padding:24px;border-radius:12px;scroll-margin-top:90px}
+.page .support-card h2,.page .closing h2{font-size:23px}
+.page .support-card p,.page .closing p{font-size:14px;color:#50645b}
+.page .team-list{gap:8px;margin-top:14px}
+.page .team-list span{font-size:12px;padding:6px 12px}
+.page .footer{padding:18px;font-size:12px}
+.page .navbar.site-header .nav-inner{gap:18px}
+.page .navbar.site-header .brand{min-width:0}
+.page .navbar.site-header .nav-links{margin-left:auto}
+@media(min-width:761px){
+.page .navbar.site-header #nav{display:flex;align-items:center;gap:18px;font-size:13px}
+.page .navbar.site-header #nav>details{position:relative}
+.page .navbar.site-header #nav summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px}
+.page .navbar.site-header #nav summary::-webkit-details-marker{display:none}
+.page .navbar.site-header #nav summary::after{content:"▾";font-size:10px}
+.page .navbar.site-header #nav .dd{display:none;position:absolute;top:100%;left:0;min-width:190px;padding:8px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px #09372f20;z-index:10}
+.page .navbar.site-header #nav details[open] .dd{display:grid}
+.page .navbar.site-header #nav .dd a{padding:8px 10px;border-radius:4px}
+.page .navbar.site-header #nav .dd a:hover{background:var(--mint)}
+.page .navbar.site-header .acts{display:none}
+}
+@media(max-width:760px){
+.page main{width:calc(100% - 32px);padding:22px 0 32px;gap:16px}
+.page .intro{padding:30px 18px}
+.page .intro p{font-size:14px}
+.page .community-section{padding:20px 14px}
+.page .community-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.page .community-card{padding:16px 12px}
+.page .card-top{gap:7px;align-items:flex-start}
+.page .card-icon{width:28px;height:28px;font-size:15px}
+.page .community-card h3{font-size:16px}
+.page .community-card p{font-size:13px}
+.page .support-section{gap:12px}
+.page .support-card{padding:20px}
+}
+@media(max-width:420px){
+.page .community-grid{grid-template-columns:1fr}
+.page .community-card{padding:18px}
+}
+</style>
 <script src="/js/navigation.js" defer></script>
 </body>
 </html>
